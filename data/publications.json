@@ -1,0 +1,32 @@
+{
+ "_note": "Publications et recherches mises en valeur par le CIAP. Ajouter une entrée ici fait apparaître la fiche sur la page Publications & recherches. Types : manuel, ouvrage, actes, revue, projet.",
+ "publications": [
+  {"id": "manuel-interafricain", "type": "manuel", "titre": "Philosophie. Manuel interafricain, classes des lycées",
+   "auteurs": "Souleymane Bachir Diagne, Yacouba Konaté, Charles Zacharie Bowao, Danièle Dona-Fologo, Abel Kouvouama",
+   "editeur": "Les Classiques africains (Côte d’Ivoire)", "annee": "2025", "couverture": "assets/publications/manuel-interafricain.jpg",
+   "resume": "Né des colloques interafricains de Dakar (1985) et de Yamoussoukro (1988), le premier manuel interafricain de philosophie pour les lycées, dédié à Paulin J. Hountondji.",
+   "lien": "manuel-interafricain.html", "lien_libelle": "Présentation et plaquette (PDF)", "date_annonce": "2026-12-05"},
+  {"id": "panafricanisme-nkrumah", "type": "ouvrage", "titre": "Le Panafricanisme de Kwame Nkrumah. Consciencisme, Unité et Développement",
+   "auteurs": "Bilakani Tonyeme et Patrice Yengo (dir.)", "editeur": "PAARI Éditeur, Paris", "annee": "2026",
+   "couverture": "assets/publications/panafricanisme-nkrumah.jpg",
+   "resume": "Les actes d’un colloque consacré au panafricanisme de Kwame Nkrumah, pensé comme outil du progrès structurel de l’Afrique : 524 pages, 37 contributeurs.",
+   "details": "Parution : 2 décembre 2026 · 524 pages · ISBN 978-2-84220-185-2 · 38,00 €",
+   "lien": "https://paari-editeur.com/produit/le_panafricanisme_de_kwame_nkrumah/", "lien_libelle": "Commander chez l’éditeur", "externe": true, "date_annonce": "2026-12-05"},
+  {"id": "penser-la-formation", "type": "actes", "titre": "Penser la formation et l’éducation face aux défis du XXIe siècle",
+   "auteurs": "Alfred Romuald Gambou, Stéphanie Péraud-Puigségur, Aloh Hillarion Benié, Koko Siaka Koné, Claude N’Guessan Koutou (dir.)",
+   "editeur": "L’Harmattan, collection « Évaluer »", "annee": "", "couverture": "assets/publications/penser-la-formation.jpg",
+   "resume": "Issu de la 3e édition de la Biennale (Abidjan, novembre 2024). Préface de Jean-François Dupeyron, postface de Christophe Miqueu.",
+   "details": "ISBN 978-2-336-57911-5 · 37 €", "lien": "biennale.html#publications", "lien_libelle": "La Biennale et ses publications"},
+  {"id": "emancipation-de-soi", "type": "actes", "titre": "L’émancipation de soi par le savoir. L’école est-elle encore le lieu d’émancipation de l’Homme ?",
+   "auteurs": "Alfred Gambou et Charles Bowao (dir.)", "editeur": "L’Harmattan, collection « Évaluer »", "annee": "",
+   "couverture": "assets/publications/emancipation-de-soi.jpg",
+   "resume": "Issu de la 1re édition de la Biennale (Brazzaville, novembre 2020).", "details": "ISBN 978-2-343-24989-6 · 23,50 €",
+   "lien": "biennale.html#publications", "lien_libelle": "La Biennale et ses publications"},
+  {"id": "ethique-formation-professionnelle", "type": "ouvrage", "titre": "L’éthique et les enjeux de la formation professionnelle. Éducation et santé",
+   "auteurs": "Alfred Romuald Gambou, Stéphanie Péraud-Puigségur, Laurent Gankama, Jean-François Dupeyron (dir.)",
+   "editeur": "L’Harmattan, collection « Évaluer »", "annee": "", "couverture": "assets/publications/ethique-formation-professionnelle.jpg",
+   "resume": "Préface de Charles Zacharie Bowao, postface d’Abel Kouvouama.", "details": "ISBN 978-2-336-41784-4 · 27 €",
+   "lien": "biennale.html#publications", "lien_libelle": "La Biennale et ses publications"}
+ ],
+ "projets": []
+}

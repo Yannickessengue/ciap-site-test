@@ -11,6 +11,7 @@ import json, re, html, pathlib, datetime, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / 'tools'))
 from commun import esc, ital, fdate, fperiode, STATUT, TYPES, sort_ev
+import publications
 
 SITE = 'https://ciapphilo.org'
 MAIL = 'contact@ciapphilo.org'
@@ -26,8 +27,8 @@ MENU = [
  ('Le CIAP', 'le-ciap.html', [('Histoire &amp; gouvernance', 'le-ciap.html'), ('Statuts', 'statuts.html'), ('Documents', 'documents.html'), ('Partenaires', 'partenaires.html')]),
  ('Actualités', 'actualites.html', [('Actualités', 'actualites.html'), ('Agenda scientifique', 'agenda.html'), ('African Philosophy Diffusion', 'diffusion.html'), ('Médias', 'medias.html')]),
  ('Observatoire', 'observatoire.html', [('Carte et répertoire', 'observatoire.html'), ('Sociétés membres', 'societes.html'), ('Enregistrer sa société', 'societes.html#enregistrer')]),
- ('Tokyo 2028', 'tokyo-2028.html', [('Cap sur Tokyo 2028', 'tokyo-2028.html'), ('Congrès &amp; rencontres', 'congres.html'), ('Éthiopie 2032', 'congres.html#ethiopie-2032')]),
- ('Revue', 'revue.html', [('<i>Conséquence</i>', 'revue.html'), ('Enseignement', 'enseignement.html')]),
+ ('Tokyo 2028', 'tokyo-2028.html', [('Cap sur Tokyo 2028', 'tokyo-2028.html'), ('Congrès &amp; rencontres', 'congres.html'), ('Biennale de philosophie (BIPSEFA)', 'biennale.html'), ('Éthiopie 2032', 'congres.html#ethiopie-2032')]),
+ ('Publications', 'publications.html', [('Revue <i>Conséquence</i>', 'revue.html'), ('Publications &amp; recherches', 'publications.html'), ('Manuel interafricain', 'manuel-interafricain.html'), ('Proposer un projet de recherche', 'publications.html#projets'), ('Enseignement', 'enseignement.html')]),
  ('Mémoire', 'espace-hountondji.html', [('Espace Hountondji', 'espace-hountondji.html'), ('Hommage à Tanella Boni', 'index.html#hommage'), ('Cotonou 2025 en images', 'medias.html#gal')]),
 ]
 def section_of(name):
@@ -205,6 +206,7 @@ def accueil():
   </div>
 </section>'''
     s = s.replace(hero, new_hero + ajout, 1)
+    s = re.sub(r'<div class="une">.*?</div>\s*</div>\s*</section>', lambda m: publications.UNE + '\n  </div>\n</section>', s, count=1, flags=re.S)
     s = s.replace('<section class="eth-sec">', '<section class="eth-sec" id="ethiopie-2032">', 1)
     finir(s, 'index.html')
 
@@ -337,6 +339,7 @@ def anciennes():
         ld = None
         if p.name == 'revue.html':
             ld = {"@context": "https://schema.org", "@type": "Periodical", "name": "Conséquence", "url": SITE + "/revue.html", "inLanguage": ["fr", "en"], "publisher": {"@id": SITE + "/#ciap"}}
+        if p.name == 'actualites.html': s = publications.actualites_html(s)
         if p.name == 'congres.html' and 'id="ethiopie-2032"' not in s:
             s = s.replace('<section class="eth-sec">', '<section class="eth-sec" id="ethiopie-2032">', 1)
         finir(s, p.name, ld=ld, noindex=(p.name == 'espace-membres.html'))
@@ -348,5 +351,5 @@ def techniques():
     (R / 'robots.txt').write_text(f'User-agent: *\nDisallow: /espace-membres.html\nDisallow: /src/\nDisallow: /tools/\nDisallow: /imports/\nDisallow: /lettres/\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
 
 if __name__ == '__main__':
-    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); techniques()
+    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero); techniques()
     print(len(PAGES), 'pages')

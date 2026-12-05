@@ -1,6 +1,27 @@
 {
  "actualites": [
   {
+   "date": "2026-12-05",
+   "rubrique": "Publication",
+   "titre": "<i>Le Panafricanisme de Kwame Nkrumah</i> vient de paraître",
+   "resume": "Les actes d’un colloque consacré au consciencisme, à l’unité et au développement, sous la direction de Bilakani Tonyeme et Patrice Yengo (PAARI Éditeur).",
+   "lien": "publications.html#panafricanisme-nkrumah"
+  },
+  {
+   "date": "2026-12-05",
+   "rubrique": "Publication",
+   "titre": "Le <i>Manuel interafricain de philosophie</i> pour les lycées",
+   "resume": "Le manuel né des colloques de Dakar (1985) et de Yamoussoukro (1988), dédié à Paulin J. Hountondji, est paru aux Classiques africains.",
+   "lien": "manuel-interafricain.html"
+  },
+  {
+   "date": "2026-11-08",
+   "rubrique": "Rencontre",
+   "titre": "Le CIAP partenaire de la 4e Biennale de philosophie et des sciences de l’éducation à Tunis",
+   "resume": "Du 4 au 8 novembre 2026 : « Former au commun et à l’universel. Éduquer l’humanité qui vient au risque de l’humain ».",
+   "lien": "biennale.html"
+  },
+  {
    "date": "2026-11-12",
    "rubrique": "Annonce",
    "titre": "Le site du CIAP est en ligne : ciapphilo.org",
