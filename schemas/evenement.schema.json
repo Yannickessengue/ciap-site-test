@@ -1,0 +1,30 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "https://ciapphilo.org/schemas/evenement.schema.json",
+ "title": "Événement ou opportunité scientifique (Agenda, PALABRE, CIAP DIFFUSION)",
+ "type": "object",
+ "required": ["titre", "type", "organisateur", "sources", "date_verification"],
+ "properties": {
+  "id": {"type": "string", "description": "Identifiant stable (attribué à l'import si absent)"},
+  "titre": {"type": "string"},
+  "type": {"enum": ["colloque", "congres", "conference", "seminaire", "journee_etude", "soutenance", "atelier", "ecole", "appel", "bourse", "mobilite", "vie_du_conseil", "autre"]},
+  "organisateur": {"type": "string"},
+  "date_debut": {"type": ["string", "null"], "format": "date"},
+  "date_fin": {"type": ["string", "null"], "format": "date"},
+  "date_texte": {"type": ["string", "null"], "description": "Date approximative quand la date exacte est inconnue"},
+  "lieu": {"type": ["string", "null"]},
+  "pays": {"type": ["string", "null"]},
+  "modalite": {"enum": ["presentiel", "en_ligne", "mixte", null]},
+  "langues": {"type": "array", "items": {"type": "string"}},
+  "presentation": {"type": "string"},
+  "echeance": {"type": ["string", "null"], "format": "date", "description": "Date limite (appel, bourse, inscription)"},
+  "sources": {"type": "array", "minItems": 1, "items": {"type": "object", "required": ["url"], "properties": {"url": {"type": "string"}, "libelle": {"type": "string"}, "plateforme": {"enum": ["site", "facebook", "instagram", "tiktok", "linkedin", "youtube", "x", "whatsapp", "telegram", "courriel", "correspondant", "autre"]}, "capture_le": {"type": "string"}}}},
+  "affiche": {"type": ["object", "null"], "properties": {"url": {"type": "string"}, "reproduction_autorisee": {"type": "boolean"}}},
+  "lien_inscription": {"type": ["string", "null"]},
+  "statut_evenement": {"enum": ["confirme", "en_preparation", "programme_a_venir", "date_a_fixer", "a_annoncer", "reporte", "annule"]},
+  "statut_publication": {"enum": ["en_attente", "publie", "refuse", "archive"], "description": "Seul un modérateur passe un élément à 'publie'"},
+  "date_verification": {"type": "string", "format": "date"},
+  "origine": {"enum": ["observatory_agent", "formulaire", "correspondant", "secretariat"]},
+  "historique": {"type": "array", "items": {"type": "object", "properties": {"date": {"type": "string"}, "action": {"type": "string"}, "par": {"type": "string"}}}}
+ }
+}

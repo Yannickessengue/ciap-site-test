@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /espace-membres.html
+Disallow: /recherche.html
+Disallow: /imports/
+Disallow: /src/
+Disallow: /tools/
+
+Sitemap: https://ciapphilo.org/sitemap.xml
