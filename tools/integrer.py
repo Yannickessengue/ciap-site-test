@@ -105,7 +105,10 @@ def ev_row(e):
 
 # La liste African Philosophy Diffusion est gérée hors du site : le site ne fait qu'y renvoyer.
 LISTE_URL = 'https://groups.google.com/g/african-philosophy-diffusion'   # adresse provisoire, à remplacer par celle de la liste
-LISTE_BTN = f'<a class="btn red" href="{LISTE_URL}" target="_blank" rel="noopener">Rejoindre la liste African Philosophy Diffusion ' + ARROW + '</a>'
+LISTE_PRETE = False   # passer à True quand la liste existe à LISTE_URL
+LISTE_BTN = (f'<a class="btn red" href="{LISTE_URL}" target="_blank" rel="noopener">Rejoindre la liste African Philosophy Diffusion ' + ARROW + '</a>') if LISTE_PRETE else \
+    (f'<a class="btn red" href="mailto:{MAIL}?subject=Inscription%20%C3%A0%20African%20Philosophy%20Diffusion">Demander mon inscription à la liste ' + ARROW + '</a>'
+     f'<span class="note" style="display:block;margin-top:8px">Ouverture de la liste en cours. En attendant, écrivez à {MAIL}.</span>')
 
 DIF_FORM = '''<form class="dif-f" data-dif>
   <label class="sr" for="{id}">Adresse électronique</label>
