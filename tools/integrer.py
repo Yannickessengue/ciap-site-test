@@ -103,16 +103,16 @@ def ev_row(e):
             f'<span class="ev-t"><b>{ital(esc(e["titre"]))}</b><small>{esc(lieu)} · {esc(TYPES.get(e["type"], ""))}</small></span>'
             f'<span class="ev-s s-{e["statut_evenement"]}">{st}</span></a></li>')
 
+# La liste African Philosophy Diffusion est gérée hors du site : le site ne fait qu'y renvoyer.
+LISTE_URL = 'https://groups.google.com/g/african-philosophy-diffusion'   # adresse provisoire, à remplacer par celle de la liste
+LISTE_BTN = f'<a class="btn red" href="{LISTE_URL}" target="_blank" rel="noopener">Rejoindre la liste African Philosophy Diffusion ' + ARROW + '</a>'
+
 DIF_FORM = '''<form class="dif-f" data-dif>
   <label class="sr" for="{id}">Adresse électronique</label>
   <input id="{id}" type="email" required placeholder="votre@courriel" autocomplete="email">
-  <button class="btn red" type="submit">S’abonner</button>
-  <fieldset class="abo"><legend class="sr">Je m’abonne à</legend>
-    <label class="cons"><input type="checkbox" name="liste" checked> <span><b>African Philosophy Diffusion</b> — la liste des annonces scientifiques, reçues au fil de l’eau</span></label>
-    <label class="cons"><input type="checkbox" name="nouvelles"> <span><b>Nouvelles du CIAP</b> — la lettre d’information du Conseil</span></label>
-  </fieldset>
-  <p class="cons fine">Gratuit, indépendant de l’adhésion au CIAP. Désinscription en un clic ; adresse jamais cédée.</p>
-  <p class="dif-ok" role="status" hidden>Les inscriptions ouvriront dès que les outils d’envoi seront branchés. Vous recevrez alors un courriel de confirmation.</p>
+  <button class="btn dark" type="submit">S’abonner</button>
+  <p class="cons fine">Gratuit. Désinscription en un clic ; adresse jamais cédée.</p>
+  <p class="dif-ok" role="status" hidden>Les inscriptions ouvriront dès que l’outil d’envoi sera branché. Vous recevrez alors un courriel de confirmation.</p>
 </form>'''
 
 def carte_obs():
@@ -173,8 +173,9 @@ def accueil():
 <section class="difband" id="diffusion" aria-labelledby="dif-h">
   <div class="wrap difband-in">
     <div><div class="eyebrow">African Philosophy Diffusion</div><h2 id="dif-h">Donner de la visibilité <em>à la philosophie africaine</em></h2>
-      <p>La liste de diffusion des annonces scientifiques : colloques, appels à contributions, bourses, soutenances et publications, vérifiés par le CIAP et envoyés directement dans votre messagerie. Et, si vous le souhaitez, les <i>Nouvelles du CIAP</i>.</p></div>
-    <div>{DIF_FORM.format(id="em-acc")}<a class="lk" href="diffusion.html#proposer">Proposer une annonce →</a></div>
+      <p>La liste de diffusion des annonces scientifiques : colloques, appels à contributions, bourses, soutenances et publications, vérifiés par le CIAP et envoyés directement dans votre messagerie.</p>
+      <div class="cta2" style="margin:22px 0 0">{LISTE_BTN}</div></div>
+    <div class="nouv"><h3><i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil.</p>{DIF_FORM.format(id="em-acc")}<a class="lk" href="diffusion.html#proposer">Proposer une annonce →</a></div>
   </div>
 </section>
 <section class="evobs" aria-labelledby="ev-h">
@@ -238,8 +239,9 @@ def diffusion():
     main = phero('African Philosophy Diffusion', 'Donner de la visibilité <em>à la philosophie africaine</em>', 'La liste de diffusion gratuite du CIAP : chaque annonce validée — colloque, appel, bourse, soutenance, parution — arrive directement dans votre messagerie, sur le continent comme dans les diasporas.', 'African Philosophy Diffusion') + f'''
 <section>
   <div class="wrap two">
-    <div><h2>S’abonner</h2><p class="lead">Deux abonnements gratuits, ouverts à toutes et à tous : <b>African Philosophy Diffusion</b>, les annonces au fil de l’eau, une par courriel ; les <b>Nouvelles du CIAP</b>, la lettre d’information du Conseil. Un courriel de confirmation vous sera envoyé.</p>
-      {DIF_FORM.format(id="em-dif")}<p class="note">Votre adresse n’est ni publiée ni cédée (<a href="confidentialite.html">confidentialité</a>).</p></div>
+    <div><h2>Rejoindre la liste</h2><p class="lead">Gratuite, ouverte à toutes et à tous, indépendante de l’adhésion au CIAP : chaque annonce validée arrive directement dans votre messagerie. L’inscription et la désinscription se font sur la page de la liste.</p>
+      <div class="cta2">{LISTE_BTN}</div>
+      <div class="nouv box"><h3>Et les <i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil : vie du CIAP, revue <i>Conséquence</i>, rendez-vous.</p>{DIF_FORM.format(id="em-dif")}</div></div>
     <div><h2>Ce que vous recevrez</h2><ul class="tick"><li>Colloques, congrès, séminaires, journées d’étude</li><li>Appels à contributions</li><li>Bourses, financements et mobilités</li><li>Soutenances, écoles scientifiques, ateliers</li><li>Parutions des communautés philosophiques</li></ul>
       <p>Toutes les aires : Afrique, Maghreb, Madagascar et océan Indien, Caraïbes et Haïti, Brésil et Amérique latine, diasporas, Suds globaux.</p></div>
   </div>
@@ -264,7 +266,7 @@ def diffusion():
     </form>
   </div>
 </section>'''
-    nouvelle('diffusion.html', 'African Philosophy Diffusion — la liste de diffusion de la philosophie africaine', 'Abonnez-vous gratuitement à African Philosophy Diffusion, la liste de diffusion du CIAP qui donne de la visibilité à la philosophie africaine, et aux Nouvelles du CIAP ; ou proposez une annonce.', main)
+    nouvelle('diffusion.html', 'African Philosophy Diffusion — la liste de diffusion de la philosophie africaine', 'Rejoignez African Philosophy Diffusion, la liste de diffusion gratuite qui donne de la visibilité à la philosophie africaine, abonnez-vous aux Nouvelles du CIAP ou proposez une annonce.', main)
 
 def observatoire():
     REG = {'ouest': 'Afrique de l’Ouest', 'centre': 'Afrique centrale', 'est': 'Afrique de l’Est', 'australe': 'Afrique australe', 'nord': 'Afrique du Nord et Maghreb', 'pan': 'Réseaux panafricains, internationaux et diasporiques'}
