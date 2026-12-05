@@ -1,7 +1,7 @@
 {
  "$schema": "https://json-schema.org/draft/2020-12/schema",
  "$id": "https://ciapphilo.org/schemas/evenement.schema.json",
- "title": "Événement ou opportunité scientifique (Agenda, PALABRE, CIAP DIFFUSION)",
+ "title": "Événement ou opportunité scientifique (Agenda, PALABRE, African Philosophy Diffusion)",
  "type": "object",
  "required": ["titre", "type", "organisateur", "sources", "date_verification"],
  "properties": {

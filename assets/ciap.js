@@ -8,7 +8,7 @@
     else{ /* site.js (contenus existants) bascule déjà #menu.open : on synchronise seulement */
       bg.addEventListener('click',function(){setTimeout(function(){var o=menu.classList.contains('open');hd.classList.toggle('ouvert',o);bg.setAttribute('aria-expanded',o)},0)});}
   }
-  /* CIAP DIFFUSION : formulaire d'inscription (préversion, gestionnaire de liste à brancher) */
+  /* African Philosophy Diffusion : formulaire d'inscription (préversion, gestionnaire de liste à brancher) */
   document.querySelectorAll('form[data-dif]').forEach(function(f){
     f.addEventListener('submit',function(e){
       var action=f.getAttribute('data-action');
@@ -19,7 +19,7 @@
   var pf=document.getElementById('pf');
   if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(pf),b='Annonce proposée via ciapphilo.org\n\n';
     pf.querySelectorAll('label').forEach(function(l){var i=l.querySelector('input,select,textarea');if(i&&i.name){b+=l.firstChild.textContent.replace('*','').trim()+' : '+(d.get(i.name)||'')+'\n';}});
-    location.href='mailto:contact@ciapphilo.org?subject='+encodeURIComponent('CIAP DIFFUSION — '+d.get('titre'))+'&body='+encodeURIComponent(b);});
+    location.href='mailto:contact@ciapphilo.org?subject='+encodeURIComponent('African Philosophy Diffusion — '+d.get('titre'))+'&body='+encodeURIComponent(b);});
   /* filtre de l'agenda */
   var evf=document.getElementById('evf');
   if(evf)evf.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var t=b.dataset.t;

@@ -53,7 +53,7 @@ NAV = [
      ('Adhérer', 'adherer.html'), ('Partenaires', 'partenaires.html'), ('Documents', 'documents.html')]),
  ('Observatoire', 'observatoire.html', [('Cartographie', 'observatoire.html#carte'), ('Répertoire des institutions', 'observatoire.html#repertoire'),
      ('Sociétés philosophiques', 'societes.html')]),
- ('Vie philosophique', 'actualites.html', [('Actualités', 'actualites.html'), ('Agenda scientifique', 'agenda.html'), ('CIAP DIFFUSION', 'diffusion.html'),
+ ('Vie philosophique', 'actualites.html', [('Actualités', 'actualites.html'), ('Agenda scientifique', 'agenda.html'), ('African Philosophy Diffusion', 'diffusion.html'),
      ('PALABRE', 'palabre.html'), ('Proposer une annonce', 'diffusion.html#proposer'), ('Médias', 'medias.html')]),
  ('Publications', 'publications.html', [('Revue <i>Conséquence</i>', 'revue.html'), ('Ouvrages et actes', 'publications.html'), ('Enseignement', 'enseignement.html')]),
  ('Mémoire', 'memoire.html', [('Espace Hountondji', 'espace-hountondji.html'), ('Histoire du CIAP', 'le-ciap.html#histoire'),
@@ -104,7 +104,7 @@ def footer(b, en=False):
     <div class="ft-id"><img src="{b}assets/logo-white.png" alt="CIAP" width="300" height="214" loading="lazy">
       <div><p class="notranslate">Conseil Inter-Africain de Philosophie<br>Inter-African Council for Philosophy</p>
       <p class="sig">Fédérer · Représenter · Informer · Relier · Préserver</p></div></div>
-    <div class="ft-dif"><h4>CIAP DIFFUSION</h4><p>{"Free scientific announcements, by e-mail." if en else "Les annonces scientifiques, gratuitement, par courriel."}</p>
+    <div class="ft-dif"><h4>African Philosophy Diffusion</h4><p>{"Free scientific announcements, by e-mail." if en else "Les annonces scientifiques, gratuitement, par courriel."}</p>
       <a class="btn red" href="{b}diffusion.html">{"Subscribe" if en else "S’inscrire"}</a>
       <p class="ft-c"><a href="mailto:{MAIL}">{MAIL}</a> · <a href="{FB}" target="_blank" rel="noopener">Facebook</a></p></div>
   </div>
@@ -199,9 +199,9 @@ DIFF_FORM = '''<form class="dif-f" action="#" method="post" data-dif>
 </form>'''
 def dif_form(id_, en=False):
     if en:
-        return DIFF_FORM.format(id=id_, ph='your@email', btn='Subscribe', cons='I agree to receive CIAP DIFFUSION announcements. One-click unsubscribe; address never shared.',
+        return DIFF_FORM.format(id=id_, ph='your@email', btn='Subscribe', cons='I agree to receive African Philosophy Diffusion announcements. One-click unsubscribe; address never shared.',
                                 ok='Preview: subscriptions will open once the list manager is connected. You will receive a confirmation e-mail.')
-    return DIFF_FORM.format(id=id_, ph='votre@courriel', btn='S’inscrire', cons='J’accepte de recevoir les annonces de CIAP DIFFUSION. Désinscription en un clic ; adresse jamais cédée.',
+    return DIFF_FORM.format(id=id_, ph='votre@courriel', btn='S’inscrire', cons='J’accepte de recevoir les annonces de African Philosophy Diffusion. Désinscription en un clic ; adresse jamais cédée.',
                             ok='Préversion : les inscriptions ouvriront dès que le gestionnaire de liste sera branché. Un courriel de confirmation vous sera envoyé.')
 
 # ------------------------------------------------------------------ carte de l'Observatoire
@@ -243,7 +243,7 @@ TXT = {
   h1='L’Afrique des philosophies', sig='Fédérer. Représenter. Relier.',
   lead='Le CIAP se donne pour projet de fédérer les sociétés et communautés philosophiques d’Afrique, des Caraïbes et des diasporas, de les représenter auprès des instances internationales et de relier les personnes, les institutions et les espaces intellectuels.',
   b1='Recevoir les annonces', b2='Découvrir le Conseil',
-  dif_t='CIAP DIFFUSION', dif_h='Les annonces scientifiques africaines et internationales, dans votre boîte aux lettres.',
+  dif_t='African Philosophy Diffusion', dif_h='Donner de la visibilité à la philosophie africaine : les annonces, validées par le CIAP, dans votre boîte aux lettres.',
   dif_p='Colloques, appels à contributions, bourses, soutenances : une liste de diffusion gratuite, ouverte à toutes et à tous, indépendante de l’adhésion au CIAP.',
   dif_l='Proposer une annonce',
   act_e='Vie du Conseil', act_h='Actualités institutionnelles', act_all='Toutes les actualités',
@@ -272,7 +272,7 @@ TXT = {
   h1='Africa of philosophies', sig='Federate. Represent. Connect.',
   lead='CIAP aims to bring together the philosophical societies and communities of Africa, the Caribbean and the diasporas, to represent them in international bodies, and to connect people, institutions and intellectual spaces.',
   b1='Get the announcements', b2='About the Council',
-  dif_t='CIAP DIFFUSION', dif_h='African and international scientific announcements, in your inbox.',
+  dif_t='African Philosophy Diffusion', dif_h='Giving visibility to African philosophy: announcements, validated by CIAP, in your inbox.',
   dif_p='Conferences, calls for papers, grants, defences: a free mailing list, open to all, independent of CIAP membership.',
   dif_l='Submit an announcement',
   act_e='Council news', act_h='Institutional news', act_all='All news (in French)',
@@ -457,8 +457,8 @@ def agenda():
 <section class="blk"><div class="wrap">
   <div class="filt" id="evf" role="group" aria-label="Filtrer par type">{filt}</div>
   <ul class="evs" id="evl">{rows.replace('<li class="ev', '<li data-t="X" class="ev')}</ul>
-  <div class="callout"><h3>Annoncer un événement</h3><p>Une seule validation suffit : l’annonce publiée dans l’agenda alimente aussi CIAP DIFFUSION et PALABRE.</p>
-   <p class="acts"><a class="btn red" href="diffusion.html#proposer">Proposer une annonce</a><a class="lk" href="diffusion.html">S’inscrire à CIAP DIFFUSION →</a></p></div>
+  <div class="callout"><h3>Annoncer un événement</h3><p>Une seule validation suffit : l’annonce publiée dans l’agenda alimente aussi African Philosophy Diffusion et PALABRE.</p>
+   <p class="acts"><a class="btn red" href="diffusion.html#proposer">Proposer une annonce</a><a class="lk" href="diffusion.html">S’inscrire à African Philosophy Diffusion →</a></p></div>
 </div></section>'''
     # type par ligne
     for e in sort_ev(EVTS): body = body.replace('data-t="X"', f'data-t="{e["type"]}"', 1)
@@ -494,7 +494,7 @@ def agenda():
              cur=2, crumbs=[('Agenda', 'agenda.html'), (esc(e['titre']), f'evenements/{e["id"]}.html')], ld=ld, og_type='article')
 
 def diffusion():
-    body = hero_inner('Vie philosophique', 'CIAP <em>DIFFUSION</em>', 'La liste de diffusion scientifique gratuite du CIAP : les annonces africaines et internationales utiles aux communautés philosophiques, vérifiées avant envoi.') + f'''
+    body = hero_inner('Vie philosophique', 'African Philosophy <em>Diffusion</em>', 'La lettre gratuite qui donne de la visibilité à la philosophie africaine : colloques, appels, bourses et publications, validés par le Conseil Inter-Africain de Philosophie avant envoi.') + f'''
 <section class="blk dif2"><div class="wrap two">
   <div><h2>S’inscrire</h2><p class="lead2">Inscription gratuite, indépendante de l’adhésion au CIAP. Vous recevrez un courriel de confirmation ; chaque envoi comporte un lien de désinscription.</p>
    {dif_form("em-dif")}
@@ -523,15 +523,15 @@ def diffusion():
    <p class="note">Préversion : l’envoi prépare un courriel structuré vers {MAIL}, en attendant la file de modération en ligne.</p>
   </form>
 </div></section>'''
-    page('diffusion.html', 'CIAP DIFFUSION — Liste de diffusion scientifique gratuite', 'Inscrivez-vous gratuitement à CIAP DIFFUSION, la liste des annonces scientifiques africaines et internationales en philosophie, ou proposez une annonce.',
-         body, cur=2, crumbs=[('Vie philosophique', 'actualites.html'), ('CIAP DIFFUSION', 'diffusion.html')])
+    page('diffusion.html', 'African Philosophy Diffusion — Liste de diffusion scientifique gratuite', 'Inscrivez-vous gratuitement à African Philosophy Diffusion, la liste des annonces scientifiques africaines et internationales en philosophie, ou proposez une annonce.',
+         body, cur=2, crumbs=[('Vie philosophique', 'actualites.html'), ('African Philosophy Diffusion', 'diffusion.html')])
 
 def palabre():
     body = hero_inner('Vie philosophique', '<em>PALABRE</em>', 'Un espace de circulation et d’interaction autour de la vie scientifique — pas un réseau social généraliste.') + f'''
 <section class="blk"><div class="wrap two">
   <div><h2>Ce que PALABRE permettra</h2><ul class="tick"><li>Soumettre une annonce scientifique ou un événement</li><li>Partager un appel à contributions ou une publication</li><li>Commenter une annonce</li><li>Enregistrer une information</li><li>Signaler une erreur ou une information obsolète</li></ul>
    <p>Les annonces resteront publiques ; contribuer et commenter demanderont un compte. Pas de messagerie privée, de compteurs de popularité ni d’algorithme de recommandation.</p></div>
-  <div class="callout"><h3>Ouverture prévue en phase 3</h3><p>PALABRE s’appuiera sur la même base que l’agenda et CIAP DIFFUSION, avec une modération éditoriale et une charte de participation.</p>
+  <div class="callout"><h3>Ouverture prévue en phase 3</h3><p>PALABRE s’appuiera sur la même base que l’agenda et African Philosophy Diffusion, avec une modération éditoriale et une charte de participation.</p>
    <p class="acts"><a class="btn red" href="diffusion.html#proposer">Proposer une annonce dès maintenant</a></p></div>
 </div></section>
 <section class="blk alt"><div class="wrap narrow"><h2>Règles de participation (projet)</h2>
@@ -601,7 +601,7 @@ def horizons():
  <p class="note">Seuls les partenariats signés sont présentés comme effectifs ; les autres lignes décrivent des projets ou des démarches.</p></div></section>
 {eth}
 <section class="blk alt" id="diasporas"><div class="wrap two">
-  <div><h2>Diasporas, Caraïbes et Haïti</h2><p class="lead2">Africana Philosophy, philosophies caribéennes, haïtiennes et afrodescendantes : l’Observatoire et CIAP DIFFUSION couvriront ces espaces, dans le respect de la diversité et de l’autonomie de chaque tradition.</p></div>
+  <div><h2>Diasporas, Caraïbes et Haïti</h2><p class="lead2">Africana Philosophy, philosophies caribéennes, haïtiennes et afrodescendantes : l’Observatoire et African Philosophy Diffusion couvriront ces espaces, dans le respect de la diversité et de l’autonomie de chaque tradition.</p></div>
   <div id="suds"><h2>Suds globaux et coopérations Sud-Sud</h2><p class="lead2">Brésil et Amérique latine, mondes lusophone, hispanophone et arabophone, Asie : des dialogues philosophiques entre les Suds à documenter et à relier.</p>
    <p class="acts"><a class="btn red" href="mailto:{MAIL}?subject=Horizons%20%E2%80%94%20coop%C3%A9ration">Proposer une coopération</a></p></div>
 </div></section>'''
