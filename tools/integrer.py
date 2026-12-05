@@ -20,6 +20,7 @@ ORIG = R / 'src/origine'
 SILH = (R / 'assets/afrique-silhouette.svg').read_text(encoding='utf-8')
 EVTS = [x for x in json.loads((R / 'data/evenements.json').read_text(encoding='utf-8'))['evenements'] if x['statut_publication'] == 'publie']
 INST = [x for x in json.loads((R / 'data/institutions.json').read_text(encoding='utf-8'))['institutions'] if x['statut_publication'] == 'publie']
+LOCK = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>'
 ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
 
 # ------------------------------------------------------------------ menu
@@ -44,6 +45,7 @@ def menu(name):
         on = ' class="on"' if i == cur else ''
         sub = ''.join(f'<li><a href="{h}">{l}</a></li>' for l, h in subs)
         li.append(f'      <li class="dd"><a href="{href}"{on}>{lab}</a><ul class="sub">{sub}</ul></li>')
+    li.append(f'      <li><a class="mbr{" on" if name == "espace-membres.html" else ""}" href="espace-membres.html">{LOCK}<span>Espace membres</span></a></li>')
     li.append(f'      <li><a class="cta{" on" if name == "adherer.html" else ""}" href="adherer.html">Adhérer</a></li>')
     return '<ul class="menu" id="menu">\n' + '\n'.join(li) + '\n    </ul>'
 
@@ -76,6 +78,8 @@ def finir(s, name, title=None, desc=None, ld=None, noindex=False):
     s = s.replace('<link rel="stylesheet" href="assets/style.css">', '<link rel="stylesheet" href="assets/style.css">\n' + seo(name, html.unescape(t), html.unescape(d), ld, noindex))
     s = re.sub(r'<ul class="menu" id="menu">.*?</ul>', lambda m: menu(name), s, count=1, flags=re.S)
     s = re.sub(r'<svg class="afmap foot".*?</svg>', '<img class="afmap foot" src="assets/carte-pied.svg" alt="Carte de l’Afrique : le réseau du CIAP" width="600" height="640" loading="lazy">', s, flags=re.S)
+    s = re.sub(r'(Suivre le CIAP sur Facebook</a>)(</div></div>)', lambda m: m.group(1) + f'<a class="fmbr" href="espace-membres.html">{LOCK}<span>Espace membres</span></a>' + m.group(2), s, count=1)
+    s = s.replace('<span><a href="mentions-legales.html">Mentions légales</a>', '<span><a href="espace-membres.html">Espace membres</a> · <a href="mentions-legales.html">Mentions légales</a>', 1)
     s = s.replace('<section class="phero">', f'<section class="phero"><div class="ph-af" aria-hidden="true">{SILH}</div>', 1)
     s = s.replace('<script src="assets/site.js"></script>', '<script src="assets/site.js"></script>\n<script src="assets/ciap-plus.js"></script>')
     s = s.replace('<a href="espace-membres.html">Espace membres</a>', '<a class="tb-x" href="agenda.html">Agenda</a><a class="tb-x" href="diffusion.html">S’abonner aux annonces</a><a href="espace-membres.html">Espace membres</a>', 1)

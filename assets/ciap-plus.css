@@ -156,3 +156,12 @@ section:not([style]) .pb{background:var(--paper)}
 .two.top{align-items:start}
 .notions{columns:2 220px;column-gap:32px;padding-left:22px;margin:0}.notions li{padding:3px 0;break-inside:avoid}
 .tbl2{border-collapse:collapse;width:100%;font-size:15.5px;margin-bottom:14px}.tbl2 th{text-align:left;padding:10px 16px 10px 0;color:#9C6A12;font-weight:700;white-space:nowrap;border-bottom:1px solid var(--line)}.tbl2 td{padding:10px 0;border-bottom:1px solid var(--line)}
+
+/* Espace membres : bouton visible dans le menu et le pied de page */
+.menu a.mbr{display:inline-flex;align-items:center;gap:7px;border:1.5px solid var(--ink);border-radius:30px;padding:9px 15px!important;line-height:1}
+.menu a.mbr:hover,.menu a.mbr.on{background:var(--ink);color:#fff!important}
+.menu a.mbr svg{flex:none}
+.fmbr{display:inline-flex;align-items:center;gap:9px;margin-top:14px;padding:11px 18px;border:1.5px solid var(--ocre);border-radius:30px;color:#fff!important;font:700 12.5px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.fmbr:hover{background:var(--ocre);color:var(--ink)!important}
+.fbrand>div{display:flex;flex-direction:column;align-items:flex-start}
+@media (max-width:1320px){.menu a.mbr{margin-top:6px}}
