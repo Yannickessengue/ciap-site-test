@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:congres-mondial-philosophie-tokyo-2028@ciapphilo.org
+DTSTAMP:20261205T000000Z
+DTSTART;VALUE=DATE:20280816
+DTEND;VALUE=DATE:20280824
+SUMMARY:XXVIe Congrès mondial de philosophie
+LOCATION:Université de Tokyo, Japon
+URL:https://ciapphilo.org/evenements/congres-mondial-philosophie-tokyo-2028.html
+END:VEVENT
+END:VCALENDAR

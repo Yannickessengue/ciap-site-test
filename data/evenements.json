@@ -1,0 +1,179 @@
+{
+ "_note": "Base commune de l'Agenda, de PALABRE et de African Philosophy Diffusion. Seuls les éléments 'statut_publication' = 'publie' apparaissent sur le site.",
+ "evenements": [
+  {
+   "id": "congres-mondial-philosophie-tokyo-2028",
+   "titre": "XXVIe Congrès mondial de philosophie",
+   "type": "congres",
+   "organisateur": "Fédération internationale des sociétés de philosophie (FISP)",
+   "date_debut": "2028-08-16",
+   "date_fin": "2028-08-23",
+   "date_texte": null,
+   "lieu": "Université de Tokyo",
+   "pays": "Japon",
+   "modalite": "presentiel",
+   "langues": [
+    "multilingue"
+   ],
+   "presentation": "Le CIAP se donne pour projet d’y porter une présence africaine fédérée.",
+   "echeance": null,
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/tokyo-2028.html",
+     "libelle": "Page Cap sur Tokyo 2028 du CIAP"
+    }
+   ],
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "statut_publication": "publie",
+   "date_verification": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'agenda existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "congres-panafricain-addis-abeba-2028",
+   "titre": "Congrès panafricain de philosophie",
+   "type": "congres",
+   "organisateur": "CIAP et partenaires",
+   "date_debut": null,
+   "date_fin": null,
+   "date_texte": "2028",
+   "lieu": "Addis-Abeba",
+   "pays": "Éthiopie",
+   "modalite": "presentiel",
+   "langues": [
+    "fr",
+    "en"
+   ],
+   "presentation": "Rencontre préparatoire à la participation africaine au Congrès mondial de Tokyo.",
+   "echeance": null,
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/actualites.html",
+     "libelle": "Agenda du site du CIAP"
+    }
+   ],
+   "lien_inscription": null,
+   "statut_evenement": "en_preparation",
+   "statut_publication": "publie",
+   "date_verification": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'agenda existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "seminaires-preparatoires-2026-2028",
+   "titre": "Séminaires préparatoires continentaux",
+   "type": "seminaire",
+   "organisateur": "CIAP",
+   "date_debut": null,
+   "date_fin": null,
+   "date_texte": "2026 – 2028",
+   "lieu": "Afrique et diasporas",
+   "pays": null,
+   "modalite": "mixte",
+   "langues": [
+    "fr",
+    "en"
+   ],
+   "presentation": "Cycle de séminaires préparatoires au Congrès mondial de 2028. Programme à venir.",
+   "echeance": null,
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/actualites.html",
+     "libelle": "Agenda du site du CIAP"
+    }
+   ],
+   "lien_inscription": null,
+   "statut_evenement": "programme_a_venir",
+   "statut_publication": "publie",
+   "date_verification": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'agenda existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "assemblee-generale-ciap-2027",
+   "titre": "Assemblée générale du CIAP",
+   "type": "vie_du_conseil",
+   "organisateur": "CIAP",
+   "date_debut": null,
+   "date_fin": null,
+   "date_texte": "2027",
+   "lieu": "À préciser",
+   "pays": null,
+   "modalite": null,
+   "langues": [
+    "fr",
+    "en"
+   ],
+   "presentation": "Assemblée générale du Conseil. Date et lieu à fixer.",
+   "echeance": null,
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/actualites.html",
+     "libelle": "Agenda du site du CIAP"
+    }
+   ],
+   "lien_inscription": null,
+   "statut_evenement": "date_a_fixer",
+   "statut_publication": "publie",
+   "date_verification": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'agenda existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "appel-consequence-3",
+   "titre": "Appel à contributions — Conséquence n° 3",
+   "type": "appel",
+   "organisateur": "Revue Conséquence",
+   "date_debut": null,
+   "date_fin": null,
+   "date_texte": "2027",
+   "lieu": "En ligne",
+   "pays": null,
+   "modalite": "en_ligne",
+   "langues": [
+    "fr",
+    "en"
+   ],
+   "presentation": "Thème à annoncer.",
+   "echeance": null,
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/actualites.html",
+     "libelle": "Agenda du site du CIAP"
+    }
+   ],
+   "lien_inscription": null,
+   "statut_evenement": "a_annoncer",
+   "statut_publication": "publie",
+   "date_verification": "2026-12-05",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'agenda existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  }
+ ]
+}

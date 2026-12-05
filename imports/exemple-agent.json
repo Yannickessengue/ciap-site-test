@@ -1,0 +1,12 @@
+{
+ "_note": "Exemple de fichier déposé par le CIAP Observatory Agent. Ne pas importer tel quel : données fictives de démonstration.",
+ "evenements": [
+  {"titre": "Exemple — Journée d'étude (démonstration)", "type": "journee_etude", "organisateur": "Département de philosophie (exemple)",
+   "date_debut": "2027-03-12", "date_fin": null, "lieu": "Ville (exemple)", "pays": "Pays (exemple)", "modalite": "mixte", "langues": ["fr"],
+   "presentation": "Annonce de démonstration du circuit d'import.", "echeance": null,
+   "sources": [{"url": "https://example.org/annonce", "plateforme": "facebook", "capture_le": "2026-12-05"}],
+   "affiche": {"url": "https://example.org/affiche.jpg", "reproduction_autorisee": false},
+   "lien_inscription": null, "statut_evenement": "confirme", "date_verification": "2026-12-05"}
+ ],
+ "institutions": []
+}

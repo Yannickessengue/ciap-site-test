@@ -1,0 +1,32 @@
+{
+ "actualites": [
+  {
+   "date": "2026-11-12",
+   "rubrique": "Annonce",
+   "titre": "Le site du CIAP est en ligne : ciapphilo.org",
+   "resume": "Le nouveau site du Conseil Inter-Africain de Philosophie est accessible à l’adresse ciapphilo.org.",
+   "lien": "actualites.html"
+  },
+  {
+   "date": "2026-11-07",
+   "rubrique": "Appel",
+   "titre": "Soutenir la candidature de l’Éthiopie pour le Congrès mondial de 2032",
+   "resume": "Le CIAP invite sociétés, départements et chercheurs à soutenir la première candidature africaine à l’organisation du Congrès mondial de philosophie.",
+   "lien": "horizons.html#ethiopie-2032"
+  },
+  {
+   "date": "2026-10-07",
+   "rubrique": "Hommage",
+   "titre": "Veillée académique « La femme monde » en hommage à Tanella Boni",
+   "resume": "Les départements de philosophie et de lettres modernes de l’Université Félix Houphouët-Boigny ont rendu un hommage pluridisciplinaire à Tanella Boni, à Abidjan.",
+   "lien": "memoire.html#hommage"
+  },
+  {
+   "date": "2026-09-15",
+   "rubrique": "Hommage",
+   "titre": "Disparition de Tanella Boni (1954-2026)",
+   "resume": "Philosophe, poète et romancière, directrice de publication de <i>Conséquence</i>, Tanella Boni a joué un rôle capital dans la relance du CIAP.",
+   "lien": "memoire.html#hommage"
+  }
+ ]
+}

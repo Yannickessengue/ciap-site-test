@@ -1,0 +1,491 @@
+{
+ "_note": "Répertoire de l'Observatoire. Une organisation recensée n'est jamais présentée comme membre du CIAP sans validation (affiliation_ciap = 'membre_valide'). Affiliations FISP reprises de l'annuaire existant : à vérifier auprès de la FISP.",
+ "institutions": [
+  {
+   "id": "societe-senegalaise-de-philosophie-sosephi",
+   "nom": "Société sénégalaise de philosophie (SOSEPHI)",
+   "pays": "Sénégal",
+   "region": "ouest",
+   "type": "societe_nationale",
+   "presentation": "Société nationale, séance inaugurale à Dakar en 2011.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societe-ivoirienne-de-philosophie",
+   "nom": "Société ivoirienne de philosophie",
+   "pays": "Côte d’Ivoire",
+   "region": "ouest",
+   "type": "societe_nationale",
+   "presentation": "Membre historique de l’Association des sociétés de philosophie de langue française.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "nigerian-philosophical-association-npa",
+   "nom": "Nigerian Philosophical Association (NPA)",
+   "pays": "Nigeria",
+   "region": "ouest",
+   "type": "societe_nationale",
+   "presentation": "Société nationale ; conférences biennales.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societes-et-departements-de-philosophie",
+   "nom": "Sociétés et départements de philosophie",
+   "pays": "Bénin",
+   "region": "ouest",
+   "type": "departements",
+   "presentation": "Pays fondateur du CIAP (Cotonou, 1973) ; Université d’Abomey-Calavi. Contacts en cours.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "contacts_en_cours",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societes-et-departements-de-philosophie",
+   "nom": "Sociétés et départements de philosophie",
+   "pays": "Ghana",
+   "region": "ouest",
+   "type": "departements",
+   "presentation": "Pays de Kwasi Wiredu, vice-président fondateur. Contacts en cours.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "contacts_en_cours",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societes-et-departements-de-philosophie",
+   "nom": "Sociétés et départements de philosophie",
+   "pays": "Burkina Faso · Togo · Mali · Niger · Guinée",
+   "region": "ouest",
+   "type": "departements",
+   "presentation": "Contacts en cours d’identification.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "contacts_en_cours",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societe-congolaise-de-philosophie-sophia",
+   "nom": "Société congolaise de philosophie (Sophia)",
+   "pays": "Congo",
+   "region": "centre",
+   "type": "societe_nationale",
+   "presentation": "Congrès extraordinaire à Brazzaville en 2024.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societes-et-departements-de-philosophie",
+   "nom": "Sociétés et départements de philosophie",
+   "pays": "Cameroun",
+   "region": "centre",
+   "type": "departements",
+   "presentation": "Contacts en cours d’identification.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "contacts_en_cours",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societes-et-facultes-de-philosophie-kinshasa-lubumbashi",
+   "nom": "Sociétés et facultés de philosophie (Kinshasa, Lubumbashi)",
+   "pays": "RD Congo",
+   "region": "centre",
+   "type": "departements",
+   "presentation": "Un foyer historique de la philosophie africaine. Contacts en cours.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "contacts_en_cours",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "departement-de-philosophie-universite-omar-bongo",
+   "nom": "Département de philosophie, Université Omar Bongo",
+   "pays": "Gabon",
+   "region": "centre",
+   "type": "departements",
+   "presentation": "Contacts en cours d’identification.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "contacts_en_cours",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "philosophical-association-of-kenya",
+   "nom": "Philosophical Association of Kenya",
+   "pays": "Kenya",
+   "region": "est",
+   "type": "societe_nationale",
+   "presentation": "Éditrice de la revue Thought and Practice. Pays d’Henry Odera Oruka, membre fondateur.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societes-et-departements-de-philosophie",
+   "nom": "Sociétés et départements de philosophie",
+   "pays": "Éthiopie",
+   "region": "est",
+   "type": "departements",
+   "presentation": "Addis-Abeba, ville pressentie pour le Congrès panafricain de 2028. Candidature au Congrès mondial de 2032 : Pr Workineh Kelbessa.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "contacts_en_cours",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "philosophical-society-of-southern-africa-pssa",
+   "nom": "Philosophical Society of Southern Africa (PSSA)",
+   "pays": "Afrique du Sud",
+   "region": "australe",
+   "type": "societe_nationale",
+   "presentation": "Membre de la FISP ; conférence annuelle et South African Journal of Philosophy.",
+   "site_web": "https://www.philsafrica.org.za/",
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "membre_declare",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "association-marocaine-de-philosophie-amp",
+   "nom": "Association marocaine de philosophie (AMP)",
+   "pays": "Maroc",
+   "region": "nord",
+   "type": "societe_nationale",
+   "presentation": "Membre de la FISP.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "membre_declare",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "societe-tunisienne-des-etudes-philosophiques",
+   "nom": "Société tunisienne des études philosophiques",
+   "pays": "Tunisie",
+   "region": "nord",
+   "type": "societe_nationale",
+   "presentation": "Membre historique de l’Association des sociétés de philosophie de langue française.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "african-philosophy-society-aps",
+   "nom": "African Philosophy Society (APS)",
+   "pays": "Panafricain · anglophone",
+   "region": "pan",
+   "type": "reseau",
+   "presentation": "Versant anglophone du CIAP ; philosophes d’Afrique et de la diaspora.",
+   "site_web": "https://africanphilosophysociety.org/",
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "international-society-for-african-philosophical-studies-isap",
+   "nom": "International Society for African Philosophical Studies (ISAPS)",
+   "pays": "International",
+   "region": "pan",
+   "type": "reseau",
+   "presentation": "Société savante consacrée aux études philosophiques africaines.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "association-des-societes-de-philosophie-de-langue-francaise-",
+   "nom": "Association des sociétés de philosophie de langue française (ASPLF)",
+   "pays": "Francophonie",
+   "region": "pan",
+   "type": "reseau",
+   "presentation": "Fédération internationale réunissant plusieurs sociétés africaines.",
+   "site_web": null,
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "inconnu",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/societes.html",
+     "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
+    }
+   ],
+   "date_verification": null,
+   "statut_publication": "publie",
+   "historique": [
+    {
+     "date": "2026-12-05",
+     "action": "reprise depuis l'annuaire existant",
+     "par": "refonte PR 01"
+    }
+   ]
+  }
+ ]
+}
