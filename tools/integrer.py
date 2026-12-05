@@ -160,14 +160,28 @@ def accueil():
       </div>
       <div class="hs-af" aria-hidden="true">{SILH}</div>
     </div>'''
+    slide3 = f'''<div class="grid g3">
+      <div>
+        <div class="eyebrow">Cotonou · février 2025</div>
+        <h1>Hommage à <em>Paulin J. Hountondji</em></h1>
+        <p class="sig">Une mémoire fondatrice, une pensée vivante.</p>
+        <p class="lead">Initiateur et premier secrétaire général du CIAP en 1973, Paulin J. Hountondji (1942-2024) a été célébré à Cotonou lors d’un colloque international. Le numéro de relance de <i>Conséquence</i> lui est consacré.</p>
+        <div class="cta">
+          <a class="btn white" href="espace-hountondji.html">L’Espace Hountondji {ARROW}</a>
+          <a class="btn line" href="medias.html#gal">Cotonou 2025 en images</a>
+        </div>
+      </div>
+    </div>'''
     new_hero = f'''<section class="hero hs" aria-roledescription="carrousel" aria-label="À la une">
   <div class="hs-bg2" aria-hidden="true"></div>
+  <div class="hs-bg3" aria-hidden="true"></div>
   <div class="wrap">
     <div class="hs-track">
-      <div class="hs-slide on" role="group" aria-roledescription="diapositive" aria-label="1 sur 2">{grid}</div>
-      <div class="hs-slide" role="group" aria-roledescription="diapositive" aria-label="2 sur 2">{slide2}</div>
+      <div class="hs-slide on" role="group" aria-roledescription="diapositive" aria-label="1 sur 3">{grid}</div>
+      <div class="hs-slide" role="group" aria-roledescription="diapositive" aria-label="2 sur 3">{slide2}</div>
+      <div class="hs-slide" role="group" aria-roledescription="diapositive" aria-label="3 sur 3">{slide3}</div>
     </div>
-    <div class="hs-nav"><button type="button" class="hs-dot on" aria-label="Diapositive 1"></button><button type="button" class="hs-dot" aria-label="Diapositive 2"></button><button type="button" class="hs-pause" aria-label="Mettre en pause le défilement">❚❚</button></div>
+    <div class="hs-nav"><button type="button" class="hs-dot on" aria-label="Diapositive 1"></button><button type="button" class="hs-dot" aria-label="Diapositive 2"></button><button type="button" class="hs-dot" aria-label="Diapositive 3"></button><button type="button" class="hs-pause" aria-label="Mettre en pause le défilement">❚❚</button></div>
     {strip}
   </div>
 </section>'''

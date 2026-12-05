@@ -25,9 +25,9 @@
 
 /* accueil : deux grandes images en fondu */
 .hs .hs-track{display:grid;position:relative;z-index:1}
-.hs .hs-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity .9s ease,visibility .9s}
+.hs .hs-slide{grid-area:1/1;opacity:0;visibility:hidden;transition:opacity 1.8s ease-in-out,visibility 1.8s}
 .hs .hs-slide.on{opacity:1;visibility:visible}
-.hs .hs-bg2{position:absolute;inset:0;background:var(--gris);opacity:0;transition:opacity .9s ease;z-index:0}
+.hs .hs-bg2{position:absolute;inset:0;background:var(--gris);opacity:0;transition:opacity 1.8s ease-in-out;z-index:0}
 .hs.s2 .hs-bg2{opacity:1}
 .hs .wrap{position:relative;z-index:1}
 .hs .g2{align-items:center}
@@ -117,7 +117,7 @@
 .tick.cols2{columns:2 300px;column-gap:48px}.tick.cols2 li{break-inside:avoid}
 .ph-fig{margin:0}.ph-fig img{border-radius:6px}.ph-fig figcaption{font-size:13px;color:var(--muted);margin-top:10px}
 img.afmap.foot{max-height:520px;width:100%;height:auto;object-fit:contain}
-@media (prefers-reduced-motion:reduce){.hs .hs-slide,.hs .hs-bg2{transition:none}}
+@media (prefers-reduced-motion:reduce){.hs .hs-slide,.hs .hs-bg2,.hs .hs-bg3{transition:none}}
 @media (max-width:760px){.tb-x{display:none!important}}
 .cons,.cons span{text-transform:none!important;letter-spacing:0!important;font-weight:400!important;font-size:13.5px!important}
 .abo{border:0;margin:0;padding:0;grid-column:1/-1;display:grid;gap:6px}
@@ -126,3 +126,12 @@ img.afmap.foot{max-height:520px;width:100%;height:auto;object-fit:contain}
 .nouv h3{font-size:22px;margin:0 0 4px}.nouv p{margin:0 0 12px}
 .nouv.box{margin-top:32px;padding:24px;background:var(--paper);border-radius:6px}
 .difband .nouv{background:rgba(255,255,255,.55);padding:24px;border-radius:6px}
+
+/* 3e image : la salle du colloque d'hommage, en transparence et en mode de fusion */
+.hs .hs-bg3{position:absolute;inset:0;z-index:0;opacity:0;transition:opacity 1.8s ease-in-out;
+  background:#1C1B19 url(cotonou/salle-hommage.jpg) center 40%/cover no-repeat;background-blend-mode:luminosity}
+.hs .hs-bg3::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(28,27,25,.92) 0%,rgba(28,27,25,.72) 45%,rgba(28,27,25,.45) 100%),rgba(218,153,25,.18);mix-blend-mode:multiply}
+.hs.s3 .hs-bg3{opacity:.55}
+.hs .g3{grid-template-columns:minmax(0,760px)}
+.hs.s3 .lead{color:#EDE9E2}
+@media (max-width:760px){.hs .hs-bg3{background-image:url(cotonou/salle-hommage-900.jpg)}}

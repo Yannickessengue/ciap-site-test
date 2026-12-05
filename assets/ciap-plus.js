@@ -4,8 +4,8 @@
   if(hs){
     var sl=[].slice.call(hs.querySelectorAll('.hs-slide')),dots=[].slice.call(hs.querySelectorAll('.hs-dot')),pb=hs.querySelector('.hs-pause'),i=0,t=null;
     var reduit=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,pause=reduit;
-    function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});dots.forEach(function(d,k){d.classList.toggle('on',k===i)});hs.classList.toggle('s2',i===1);}
-    function run(){clearInterval(t);if(!pause)t=setInterval(function(){go(i+1)},7000);}
+    function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});dots.forEach(function(d,k){d.classList.toggle('on',k===i)});hs.classList.toggle('s2',i===1);hs.classList.toggle('s3',i===2);}
+    function run(){clearInterval(t);if(!pause)t=setInterval(function(){go(i+1)},10000);}
     dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);run()})});
     if(pb){pb.addEventListener('click',function(){pause=!pause;pb.textContent=pause?'▶':'❚❚';pb.setAttribute('aria-label',pause?'Relancer le défilement':'Mettre en pause le défilement');run()});if(reduit)pb.textContent='▶';}
     hs.addEventListener('mouseenter',function(){clearInterval(t)});hs.addEventListener('mouseleave',run);
