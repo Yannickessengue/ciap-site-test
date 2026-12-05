@@ -120,3 +120,6 @@ img.afmap.foot{max-height:520px;width:100%;height:auto;object-fit:contain}
 @media (prefers-reduced-motion:reduce){.hs .hs-slide,.hs .hs-bg2{transition:none}}
 @media (max-width:760px){.tb-x{display:none!important}}
 .cons,.cons span{text-transform:none!important;letter-spacing:0!important;font-weight:400!important;font-size:13.5px!important}
+.abo{border:0;margin:0;padding:0;grid-column:1/-1;display:grid;gap:6px}
+.abo .cons b{font-weight:700}
+.cons.fine{grid-column:1/-1;font-size:12.5px!important;color:var(--muted);margin:0}

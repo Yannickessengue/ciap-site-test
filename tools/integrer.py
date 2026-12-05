@@ -107,8 +107,12 @@ DIF_FORM = '''<form class="dif-f" data-dif>
   <label class="sr" for="{id}">Adresse électronique</label>
   <input id="{id}" type="email" required placeholder="votre@courriel" autocomplete="email">
   <button class="btn red" type="submit">S’abonner</button>
-  <label class="cons"><input type="checkbox" required> <span>J’accepte de recevoir African Philosophy Diffusion. Désinscription en un clic ; adresse jamais cédée.</span></label>
-  <p class="dif-ok" role="status" hidden>Les inscriptions ouvriront dès que l’outil d’envoi sera branché. Vous recevrez alors un courriel de confirmation.</p>
+  <fieldset class="abo"><legend class="sr">Je m’abonne à</legend>
+    <label class="cons"><input type="checkbox" name="liste" checked> <span><b>African Philosophy Diffusion</b> — la liste des annonces scientifiques, reçues au fil de l’eau</span></label>
+    <label class="cons"><input type="checkbox" name="nouvelles"> <span><b>Nouvelles du CIAP</b> — la lettre d’information du Conseil</span></label>
+  </fieldset>
+  <p class="cons fine">Gratuit, indépendant de l’adhésion au CIAP. Désinscription en un clic ; adresse jamais cédée.</p>
+  <p class="dif-ok" role="status" hidden>Les inscriptions ouvriront dès que les outils d’envoi seront branchés. Vous recevrez alors un courriel de confirmation.</p>
 </form>'''
 
 def carte_obs():
@@ -169,7 +173,7 @@ def accueil():
 <section class="difband" id="diffusion" aria-labelledby="dif-h">
   <div class="wrap difband-in">
     <div><div class="eyebrow">African Philosophy Diffusion</div><h2 id="dif-h">Donner de la visibilité <em>à la philosophie africaine</em></h2>
-      <p>Une lettre gratuite : colloques, appels à contributions, bourses, soutenances et publications, vérifiés par le CIAP. Inscription indépendante de l’adhésion.</p></div>
+      <p>La liste de diffusion des annonces scientifiques : colloques, appels à contributions, bourses, soutenances et publications, vérifiés par le CIAP et envoyés directement dans votre messagerie. Et, si vous le souhaitez, les <i>Nouvelles du CIAP</i>.</p></div>
     <div>{DIF_FORM.format(id="em-acc")}<a class="lk" href="diffusion.html#proposer">Proposer une annonce →</a></div>
   </div>
 </section>
@@ -195,7 +199,7 @@ def agenda():
   <div class="wrap">
     <div class="filters" id="evf" role="group" aria-label="Filtrer par type">{filt}</div>
     <ul class="evs" id="evl">{rows}</ul>
-    <div class="propose"><div><h3>Annoncer un événement</h3><p>Une seule validation par le CIAP publie l’annonce dans l’agenda et dans la lettre African Philosophy Diffusion.</p></div>
+    <div class="propose"><div><h3>Annoncer un événement</h3><p>Une seule validation par le CIAP publie l’annonce dans l’agenda et sur la liste African Philosophy Diffusion.</p></div>
       <a class="btn red" href="diffusion.html#proposer">Proposer une annonce</a></div>
   </div>
 </section>'''
@@ -231,10 +235,10 @@ def agenda():
 
 def diffusion():
     opts = ''.join(f'<option value="{k}">{v}</option>' for k, v in TYPES.items())
-    main = phero('African Philosophy Diffusion', 'Donner de la visibilité <em>à la philosophie africaine</em>', 'La lettre gratuite du CIAP : colloques, appels, bourses, soutenances et publications, sur le continent et dans les diasporas, vérifiés avant envoi.', 'African Philosophy Diffusion') + f'''
+    main = phero('African Philosophy Diffusion', 'Donner de la visibilité <em>à la philosophie africaine</em>', 'La liste de diffusion gratuite du CIAP : chaque annonce validée — colloque, appel, bourse, soutenance, parution — arrive directement dans votre messagerie, sur le continent comme dans les diasporas.', 'African Philosophy Diffusion') + f'''
 <section>
   <div class="wrap two">
-    <div><h2>S’abonner</h2><p class="lead">Gratuit, ouvert à toutes et à tous, indépendant de l’adhésion au CIAP. Un courriel de confirmation vous sera envoyé ; chaque lettre comporte un lien de désinscription.</p>
+    <div><h2>S’abonner</h2><p class="lead">Deux abonnements gratuits, ouverts à toutes et à tous : <b>African Philosophy Diffusion</b>, les annonces au fil de l’eau, une par courriel ; les <b>Nouvelles du CIAP</b>, la lettre d’information du Conseil. Un courriel de confirmation vous sera envoyé.</p>
       {DIF_FORM.format(id="em-dif")}<p class="note">Votre adresse n’est ni publiée ni cédée (<a href="confidentialite.html">confidentialité</a>).</p></div>
     <div><h2>Ce que vous recevrez</h2><ul class="tick"><li>Colloques, congrès, séminaires, journées d’étude</li><li>Appels à contributions</li><li>Bourses, financements et mobilités</li><li>Soutenances, écoles scientifiques, ateliers</li><li>Parutions des communautés philosophiques</li></ul>
       <p>Toutes les aires : Afrique, Maghreb, Madagascar et océan Indien, Caraïbes et Haïti, Brésil et Amérique latine, diasporas, Suds globaux.</p></div>
@@ -242,7 +246,7 @@ def diffusion():
 </section>
 <section id="proposer" style="background:var(--paper)">
   <div class="wrap two">
-    <div><h2>Proposer une annonce</h2><p class="lead">Institutions, chercheurs et correspondants peuvent soumettre une annonce. Le CIAP la vérifie, la dédoublonne et la valide avant de la publier dans l’agenda et la lettre.</p>
+    <div><h2>Proposer une annonce</h2><p class="lead">Institutions, chercheurs et correspondants peuvent soumettre une annonce. Le CIAP la vérifie, la dédoublonne et la valide avant de la publier dans l’agenda et de la diffuser sur la liste.</p>
       <p class="note">Annonce reçue par WhatsApp ou Telegram : transmettez-la avec son lien d’origine. Les affiches ne sont reproduites qu’avec autorisation.</p></div>
     <form class="pf" id="pf">
       <label>Titre de l’annonce *<input name="titre" required></label>
@@ -260,7 +264,7 @@ def diffusion():
     </form>
   </div>
 </section>'''
-    nouvelle('diffusion.html', 'African Philosophy Diffusion — la lettre des annonces de la philosophie africaine', 'Abonnez-vous gratuitement à African Philosophy Diffusion, la lettre du CIAP qui donne de la visibilité à la philosophie africaine, ou proposez une annonce.', main)
+    nouvelle('diffusion.html', 'African Philosophy Diffusion — la liste de diffusion de la philosophie africaine', 'Abonnez-vous gratuitement à African Philosophy Diffusion, la liste de diffusion du CIAP qui donne de la visibilité à la philosophie africaine, et aux Nouvelles du CIAP ; ou proposez une annonce.', main)
 
 def observatoire():
     REG = {'ouest': 'Afrique de l’Ouest', 'centre': 'Afrique centrale', 'est': 'Afrique de l’Est', 'australe': 'Afrique australe', 'nord': 'Afrique du Nord et Maghreb', 'pan': 'Réseaux panafricains, internationaux et diasporiques'}

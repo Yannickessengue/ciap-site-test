@@ -13,7 +13,7 @@
     go(0);run();
   }
   document.querySelectorAll('form[data-dif]').forEach(function(f){f.addEventListener('submit',function(e){
-    var a=f.getAttribute('data-action');if(a){f.action=a;return;}e.preventDefault();f.querySelector('.dif-ok').hidden=false;});});
+    e.preventDefault();var ok=f.querySelector('.dif-ok');if(!f.querySelector('.abo input:checked')){ok.textContent='Cochez au moins un abonnement.';ok.hidden=false;return;}ok.hidden=false;});});
   var pf=document.getElementById('pf');
   if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(pf),b='Annonce proposée via ciapphilo.org\n\n';
     pf.querySelectorAll('label').forEach(function(l){var x=l.querySelector('input,select,textarea');if(x&&x.name)b+=l.firstChild.textContent.replace('*','').trim()+' : '+(d.get(x.name)||'')+'\n';});
