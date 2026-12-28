@@ -3,30 +3,40 @@
  "institutions": [
   {
    "id": "societe-senegalaise-de-philosophie-sosephi",
-   "nom": "Société sénégalaise de philosophie (SOSEPHI)",
+   "nom": "Société sénégalaise de philosophie (SO.SE.PHI)",
    "pays": "Sénégal",
    "region": "ouest",
    "type": "societe_nationale",
    "presentation": "Société nationale, séance inaugurale à Dakar en 2011.",
-   "site_web": null,
+   "site_web": "https://www.fisp.org/senegal",
    "affiliation_ciap": "a_confirmer",
-   "affiliation_fisp": "inconnu",
+   "affiliation_fisp": "membre_verifie",
    "statut_contact": "identifiee",
    "sources": [
+    {
+     "url": "https://www.fisp.org/members/national-societies",
+     "libelle": "Répertoire des sociétés nationales membres de la FISP (consulté le 28 décembre 2026)"
+    },
     {
      "url": "https://ciapphilo.org/societes.html",
      "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
     }
    ],
-   "date_verification": null,
+   "date_verification": "2026-12-28",
    "statut_publication": "publie",
    "historique": [
     {
      "date": "2026-12-05",
      "action": "reprise depuis l'annuaire existant",
      "par": "refonte PR 01"
+    },
+    {
+     "date": "2026-12-28",
+     "action": "affiliation FISP vérifiée dans le répertoire officiel de la FISP",
+     "par": "secrétariat (veille)"
     }
-   ]
+   ],
+   "nom_fisp": "Société Sénégalaise de Philosophie (SO.SE.PHI)"
   },
   {
    "id": "societe-ivoirienne-de-philosophie",
@@ -56,6 +66,34 @@
    ]
   },
   {
+   "id": "association-ivoirienne-des-professeurs-de-philosophie-aipp",
+   "nom": "Association ivoirienne des professeurs de philosophie (AIPP)",
+   "pays": "Côte d’Ivoire",
+   "region": "ouest",
+   "type": "societe_nationale",
+   "presentation": "Société membre de la FISP.",
+   "site_web": "https://www.fisp.org/ivory-coast",
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "membre_verifie",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://www.fisp.org/members/national-societies",
+     "libelle": "Répertoire des sociétés nationales membres de la FISP (consulté le 28 décembre 2026)"
+    }
+   ],
+   "date_verification": "2026-12-28",
+   "statut_publication": "publie",
+   "nom_fisp": "Association Ivoirienne des Professeurs de Philosophie (AIPP)",
+   "historique": [
+    {
+     "date": "2026-12-28",
+     "action": "ajout depuis le répertoire officiel de la FISP",
+     "par": "secrétariat (veille)"
+    }
+   ]
+  },
+  {
    "id": "nigerian-philosophical-association-npa",
    "nom": "Nigerian Philosophical Association (NPA)",
    "pays": "Nigeria",
@@ -79,6 +117,62 @@
      "date": "2026-12-05",
      "action": "reprise depuis l'annuaire existant",
      "par": "refonte PR 01"
+    }
+   ]
+  },
+  {
+   "id": "association-of-philosophy-professionals-of-nigeria-appon",
+   "nom": "The Association of Philosophy Professionals of Nigeria (APPON)",
+   "pays": "Nigeria",
+   "region": "ouest",
+   "type": "societe_nationale",
+   "presentation": "Société membre de la FISP.",
+   "site_web": "http://www.appon.org.ng/",
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "membre_verifie",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://www.fisp.org/members/national-societies",
+     "libelle": "Répertoire des sociétés nationales membres de la FISP (consulté le 28 décembre 2026)"
+    }
+   ],
+   "date_verification": "2026-12-28",
+   "statut_publication": "publie",
+   "nom_fisp": "The Association of Philosophy Professionals of Nigeria",
+   "historique": [
+    {
+     "date": "2026-12-28",
+     "action": "ajout depuis le répertoire officiel de la FISP",
+     "par": "secrétariat (veille)"
+    }
+   ]
+  },
+  {
+   "id": "philosophers-association-of-nigeria-pan",
+   "nom": "Philosophers Association of Nigeria (PAN)",
+   "pays": "Nigeria",
+   "region": "ouest",
+   "type": "societe_nationale",
+   "presentation": "Société membre de la FISP.",
+   "site_web": "http://www.pan-edu.org/",
+   "affiliation_ciap": "a_confirmer",
+   "affiliation_fisp": "membre_verifie",
+   "statut_contact": "identifiee",
+   "sources": [
+    {
+     "url": "https://www.fisp.org/members/national-societies",
+     "libelle": "Répertoire des sociétés nationales membres de la FISP (consulté le 28 décembre 2026)"
+    }
+   ],
+   "date_verification": "2026-12-28",
+   "statut_publication": "publie",
+   "nom_fisp": "Philosophers Association of Nigeria (PAN)",
+   "historique": [
+    {
+     "date": "2026-12-28",
+     "action": "ajout depuis le répertoire officiel de la FISP",
+     "par": "secrétariat (veille)"
     }
    ]
   },
@@ -334,23 +428,33 @@
    "presentation": "Membre de la FISP ; conférence annuelle et South African Journal of Philosophy.",
    "site_web": "https://www.philsafrica.org.za/",
    "affiliation_ciap": "a_confirmer",
-   "affiliation_fisp": "membre_declare",
+   "affiliation_fisp": "membre_verifie",
    "statut_contact": "identifiee",
    "sources": [
+    {
+     "url": "https://www.fisp.org/members/national-societies",
+     "libelle": "Répertoire des sociétés nationales membres de la FISP (consulté le 28 décembre 2026)"
+    },
     {
      "url": "https://ciapphilo.org/societes.html",
      "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
     }
    ],
-   "date_verification": null,
+   "date_verification": "2026-12-28",
    "statut_publication": "publie",
    "historique": [
     {
      "date": "2026-12-05",
      "action": "reprise depuis l'annuaire existant",
      "par": "refonte PR 01"
+    },
+    {
+     "date": "2026-12-28",
+     "action": "affiliation FISP vérifiée dans le répertoire officiel de la FISP",
+     "par": "secrétariat (veille)"
     }
-   ]
+   ],
+   "nom_fisp": "Philosophical Society of Southern Africa (PSSA)"
   },
   {
    "id": "association-marocaine-de-philosophie-amp",
@@ -359,25 +463,35 @@
    "region": "nord",
    "type": "societe_nationale",
    "presentation": "Membre de la FISP.",
-   "site_web": null,
+   "site_web": "https://www.fisp.org/morocco",
    "affiliation_ciap": "a_confirmer",
-   "affiliation_fisp": "membre_declare",
+   "affiliation_fisp": "membre_verifie",
    "statut_contact": "identifiee",
    "sources": [
+    {
+     "url": "https://www.fisp.org/members/national-societies",
+     "libelle": "Répertoire des sociétés nationales membres de la FISP (consulté le 28 décembre 2026)"
+    },
     {
      "url": "https://ciapphilo.org/societes.html",
      "libelle": "Annuaire du site du CIAP (version de novembre 2026)"
     }
    ],
-   "date_verification": null,
+   "date_verification": "2026-12-28",
    "statut_publication": "publie",
    "historique": [
     {
      "date": "2026-12-05",
      "action": "reprise depuis l'annuaire existant",
      "par": "refonte PR 01"
+    },
+    {
+     "date": "2026-12-28",
+     "action": "affiliation FISP vérifiée dans le répertoire officiel de la FISP",
+     "par": "secrétariat (veille)"
     }
-   ]
+   ],
+   "nom_fisp": "Association Marocaine de Philosophie (AMP)"
   },
   {
    "id": "societe-tunisienne-des-etudes-philosophiques",

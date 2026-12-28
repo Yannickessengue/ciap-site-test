@@ -156,7 +156,7 @@ def carte_obs():
     col = {}
     for x in INST:
         for p in re.split(r'\s*·\s*', x['pays']):
-            v = 'fisp' if x['affiliation_fisp'] in ('membre_declare', 'membre_verifie') and x['type'] == 'societe_nationale' else 'encours'
+            v = 'fisp' if x['affiliation_fisp'] == 'membre_verifie' else 'encours'
             col[p] = 'fisp' if 'fisp' in (col.get(p), v) else v
     def rep(m):
         t = m.group(0); n = re.search(r'data-c="([^"]+)"', t)
@@ -167,11 +167,53 @@ def carte_obs():
     return svg.replace('<svg ', '<svg class="obs-map" role="img" aria-label="Carte : présence des sociétés de philosophie selon les données disponibles" ', 1)
 
 LEGENDE = '''<ul class="leg">
- <li><i class="k fisp"></i>Société nationale affiliée à la FISP <small>(déclarée, à vérifier)</small></li>
+ <li><i class="k fisp"></i>Société affiliée à la FISP <small>(répertoire officiel de la FISP, vérifié le 28 décembre 2026)</small></li>
  <li><i class="k encours"></i>Société identifiée, démarches ou contacts en cours</li>
  <li><i class="k nd"></i>Aucune société identifiée dans les données disponibles</li>
 </ul>
 <p class="leg-n">Le gris signale une lacune de nos données, jamais une absence de philosophie ou d’activité scientifique. L’affiliation au CIAP est indiquée séparément, fiche par fiche.</p>'''
+
+# ------------------------------------------------------------------ carte de l'accueil (2e diapositive)
+# Même carte que l'annuaire et l'Observatoire (frontières, Madagascar), colorée d'après data/institutions.json :
+# rouge = société nationale figurant au répertoire officiel de la FISP (vérifié) ; jaune = société ou institution identifiée.
+# Aucune affiliation n'est inventée : un pays sans fiche reste neutre.
+def pays_inst():
+    m = {}
+    for x in INST:
+        for p in re.split(r'\s*·\s*', x['pays']): m.setdefault(p, []).append(x)
+    return m
+
+def carte_hero(en=False):
+    svg = (R / 'assets/carte-reseau.svg').read_text(encoding='utf-8')
+    svg = re.sub(r'<style>.*?</style>', '', svg, flags=re.S)
+    mp = pays_inst(); k = [0]
+    def rep(m):
+        t = m.group(0); n = re.search(r'data-c="([^"]+)"', t)
+        xs = mp.get(n.group(1)) if n else None
+        if not xs: return re.sub(r'class="[^"]*"', 'class="c nd"', t)
+        fisp = any(x['affiliation_fisp'] == 'membre_verifie' for x in xs)
+        k[0] += 1
+        noms = ' | '.join(x['nom'] + (' — FISP' if x['affiliation_fisp'] == 'membre_verifie' else '') for x in xs)
+        t = re.sub(r'class="[^"]*"', f'class="c {"fisp" if fisp else "encours"}" style="--i:{k[0]}"', t)
+        return t.replace('<path', f'<path tabindex="0" role="button" data-tip="{esc(noms)}" aria-label="{esc(pays(n.group(1), en))} : {esc(noms)}"', 1)
+    svg = re.sub(r'<path[^>]*>', rep, svg)
+    lab = (lambda f, e: e) if en else (lambda f, e: f)
+    extra = f'''<g class="hm-diaspo" aria-hidden="true">
+  <path d="M40,190 C-30,170 -80,230 -110,300"/><text x="-112" y="322">{lab("Caraïbes · Amériques", "Caribbean · Americas")}</text>
+  <path d="M150,20 C150,-10 190,-30 230,-34"/><text x="236" y="-30">{lab("Europe · diasporas", "Europe · diasporas")}</text>
+  <path d="M555,470 C610,450 650,400 690,360"/><text x="700" y="346" text-anchor="end">{lab("Océan Indien · Asie", "Indian Ocean · Asia")}</text>
+</g>
+<g class="hm-pts">
+  <g class="hm-pt" transform="translate(185,281)"><circle r="4.5"/><circle class="halo" r="4.5"/><text x="-8" y="22" text-anchor="end">Cotonou 1973</text></g>
+  <g class="hm-pt proj" transform="translate(475,259)"><circle r="4.5"/><circle class="halo" r="4.5"/><text x="-10" y="-12" text-anchor="end">{lab("Addis-Abeba 2028 (projet)", "Addis Ababa 2028 (project)")}</text></g>
+</g>'''
+    svg = svg.replace('</svg>', extra + '</svg>')
+    svg = re.sub(r'<svg [^>]*viewBox="[^"]*"', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -45 830 715" class="hm-svg" role="img" aria-label="{lab("Carte : sociétés de philosophie identifiées en Afrique ; passer sur un pays pour voir la société", "Map: philosophy societies identified in Africa; hover over a country to see the society")}"', svg, count=1)
+    leg = (f'<ul class="hm-leg"><li><i class="k fisp"></i>{lab("Société affiliée à la FISP (répertoire officiel)", "Society affiliated to FISP (official directory)")}</li>'
+           f'<li><i class="k encours"></i>{lab("Société ou institution identifiée", "Society or institution identified")}</li>'
+           f'<li><i class="k nd"></i>{lab("Pas encore de donnée", "No data yet")}</li></ul>')
+    return (f'<div class="hm" data-href="observatoire.html">{svg}<div class="hm-tip" role="status" aria-live="polite" hidden></div>{leg}'
+            f'<a class="hm-more lk" href="observatoire.html">{lab("Explorer l’Observatoire →", "Explore the Observatory →")}</a></div>')
 
 # ------------------------------------------------------------------ accueil
 def accueil():
@@ -190,7 +232,7 @@ def accueil():
           <a class="btn line" href="observatoire.html">L’Observatoire</a>
         </div>
       </div>
-      <div class="hs-af" aria-hidden="true">{SILH}</div>
+      {carte_hero()}
     </div>'''
     slide3 = f'''<div class="grid g3">
       <div>
@@ -447,7 +489,7 @@ def diffusion():
 
 def observatoire():
     REG = {'ouest': 'Afrique de l’Ouest', 'centre': 'Afrique centrale', 'est': 'Afrique de l’Est', 'australe': 'Afrique australe', 'nord': 'Afrique du Nord et Maghreb', 'pan': 'Réseaux panafricains, internationaux et diasporiques'}
-    FISP = {'inconnu': 'Non renseignée', 'membre_declare': 'Membre (déclaré, à vérifier)', 'membre_verifie': 'Membre (vérifié)', 'non_membre': 'Non membre'}
+    FISP = {'inconnu': 'Non renseignée', 'membre_declare': 'Membre (déclaré, à vérifier)', 'membre_verifie': 'Affiliée (répertoire officiel de la FISP)', 'non_membre': 'Non membre'}
     CIAP = {'a_confirmer': 'À confirmer', 'demarche_en_cours': 'Démarche en cours', 'membre_valide': 'Membre'}
     rep = ''
     for r, lab in REG.items():
@@ -526,6 +568,7 @@ if __name__ == '__main__':
     accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero)
     import anglais
     anglais.EXTRA.update(EN_MAIN)
+    anglais.HABILLAGE.append((carte_hero(), carte_hero(True)))
     for n in anglais.en_pages(): PAGES.append(anglais.traduire(n)[0])
     techniques()
     print(len(PAGES), 'pages')

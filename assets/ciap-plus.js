@@ -7,7 +7,7 @@
     function go(n){i=(n+sl.length)%sl.length;sl.forEach(function(s,k){s.classList.toggle('on',k===i);s.setAttribute('aria-hidden',k!==i)});dots.forEach(function(d,k){d.classList.toggle('on',k===i)});hs.classList.toggle('s2',i===1);hs.classList.toggle('s3',i===2);}
     function run(){clearInterval(t);if(!pause)t=setInterval(function(){go(i+1)},10000);}
     dots.forEach(function(d,k){d.addEventListener('click',function(){go(k);run()})});
-    if(pb){pb.addEventListener('click',function(){pause=!pause;pb.textContent=pause?'▶':'❚❚';pb.setAttribute('aria-label',pause?'Relancer le défilement':'Mettre en pause le défilement');run()});if(reduit)pb.textContent='▶';}
+    if(pb){if(pause)hs.classList.add('still');pb.addEventListener('click',function(){pause=!pause;hs.classList.toggle('still',pause);pb.textContent=pause?'▶':'❚❚';pb.setAttribute('aria-label',pause?'Relancer le défilement':'Mettre en pause le défilement');run()});if(reduit)pb.textContent='▶';}
     hs.addEventListener('mouseenter',function(){clearInterval(t)});hs.addEventListener('mouseleave',run);
     hs.addEventListener('focusin',function(){clearInterval(t)});
     go(0);run();
@@ -16,6 +16,21 @@
   if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(pf),b=(pf.dataset.pre||'Annonce proposée via ciapphilo.org')+'\n\n';
     pf.querySelectorAll('label').forEach(function(l){var x=l.querySelector('input,select,textarea');if(x&&x.name)b+=l.firstChild.textContent.replace('*','').trim()+' : '+(d.get(x.name)||'')+'\n';});
     location.href='mailto:'+(pf.dataset.to||'contact@ciapphilo.org')+'?subject='+encodeURIComponent('African Philosophy Diffusion — '+d.get('titre'))+'&body='+encodeURIComponent(b);});
+  /* carte de l'accueil : société au survol ou au toucher, clic vers l'Observatoire */
+  document.querySelectorAll('.hm').forEach(function(hm){
+    var tip=hm.querySelector('.hm-tip'),cur=null,en=document.documentElement.lang==='en';
+    function show(p){var r=hm.getBoundingClientRect(),b=p.getBoundingClientRect();
+      var n=p.getAttribute('aria-label').split(' : ')[0],xs=p.dataset.tip.split(' | ');
+      tip.innerHTML='<b>'+n+'</b>'+xs.map(function(x){return x.replace(/ — FISP$/,' <em>('+(en?'FISP member':'membre de la FISP')+')</em>')}).join('<br>')+'<small>'+(en?'Click to explore the Observatory':'Cliquer pour explorer l’Observatoire')+'</small>';
+      tip.hidden=false;tip.style.left=(b.left+b.width/2-r.left)+'px';tip.style.top=(b.top-r.top)+'px';
+      if(cur)cur.classList.remove('act');cur=p;p.classList.add('act');}
+    function hide(){tip.hidden=true;if(cur)cur.classList.remove('act');cur=null;}
+    hm.querySelectorAll('.c[data-tip]').forEach(function(p){
+      p.addEventListener('mouseenter',function(){show(p)});p.addEventListener('focus',function(){show(p)});
+      p.addEventListener('mouseleave',hide);p.addEventListener('blur',hide);
+      p.addEventListener('click',function(e){if(e.pointerType==='touch'||e.pointerType==='pen'){if(cur!==p){show(p);return;}}location.href=hm.dataset.href;});
+      p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href=hm.dataset.href;}});});
+  });
   /* agenda : filtres par période, pays, langue, discipline, type et modalité */
   var agf=document.getElementById('agf'),evl=document.getElementById('evl');
   if(agf&&evl){
