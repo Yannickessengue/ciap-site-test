@@ -20,7 +20,10 @@ def alternates(name):
             f'<link rel="alternate" hreflang="x-default" href="{url(name, False)}">\n')
 
 # Nom officiel en anglais (statuts) : Inter-African Council for Philosophy, en abrégé IACP.
-def iacp(t): return re.sub(r'(?<!du )(?<!du <i>)\bCIAP\b(?!/IACP)', 'CIAP/IACP', t)
+def iacp(t):
+    # texte uniquement anglais : IACP seul (sauf le nom propre « Nouvelles du CIAP »)
+    t = t.replace('CIAP/IACP', 'IACP')
+    return re.sub(r'(?<!du )(?<!du <i>)\bCIAP\b', 'IACP', t)
 HABILLAGE = [
  ('<span class="tb-l">Conseil Inter-Africain de Philosophie (CIAP) · <span lang="en">Inter-African Council for Philosophy (IACP)</span><span class="tb-f"> · cofondé en 1973 par Paulin J. Hountondji</span></span>',
   '<span class="tb-l">Inter-African Council for Philosophy (IACP) · <span lang="fr">Conseil Inter-Africain de Philosophie (CIAP)</span><span class="tb-f"> · co-founded in 1973 by Paulin J. Hountondji</span></span>'),
@@ -29,7 +32,7 @@ HABILLAGE = [
  ('© 2026 Conseil Inter-Africain de Philosophie (CIAP) · <span lang="en">Inter-African Council for Philosophy (IACP)</span> ·',
   '© 2026 Inter-African Council for Philosophy (IACP) · <span lang="fr">Conseil Inter-Africain de Philosophie (CIAP)</span> ·'),
 ]
-TITRE_ACCUEIL = 'CIAP/IACP — Inter-African Council for Philosophy | Conseil Inter-Africain de Philosophie'
+TITRE_ACCUEIL = 'IACP — Inter-African Council for Philosophy'
 
 def traduire(name):
     fr = (R / name).read_text(encoding='utf-8')

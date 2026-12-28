@@ -6,7 +6,7 @@ COMMUN = {
  # barre du haut, menu, pied de page
  "Conseil Inter-Africain de Philosophie — cofondé en 1973 par Paulin J. Hountondji": "Inter-African Council for Philosophy — co-founded in 1973 by Paulin J. Hountondji",
  "Agenda": "Calendar", "S’abonner aux annonces": "Get the announcements", "Espace membres": "Members’ area",
- "Conseil Inter-Africain": "Inter-African Council", "de Philosophie": "for Philosophy",
+ "Conseil Inter-Africain": "Inter-African Council", "CIAP": "IACP", "de Philosophie": "for Philosophy",
  "Le CIAP": "CIAP", "Histoire &amp; gouvernance": "History &amp; governance", "Statuts": "Statutes", "Documents": "Documents", "Partenaires": "Partners",
  "Actualités": "News", "Agenda scientifique": "Scientific calendar", "Médias": "Media",
  "Observatoire": "Observatory", "Carte et répertoire": "Map and directory", "Sociétés membres": "Member societies", "Enregistrer sa société": "Register your society",
@@ -14,7 +14,7 @@ COMMUN = {
  "Éthiopie 2032": "Ethiopia 2032", "Publications &amp; recherches": "Publications &amp; research", "Manuel interafricain": "Inter-African Textbook",
  "Proposer un projet de recherche": "Submit a research project", "Enseignement": "Teaching", "Mémoire": "Memory", "Espace Hountondji": "Hountondji Space",
  "Hommage à Tanella Boni": "Tribute to Tanella Boni", "Cotonou 2025 en images": "Cotonou 2025 in pictures", "Adhérer": "Join",
- "Langue / Language": "Language / Langue", "Choisir la langue": "Choose a language", "Facebook du CIAP": "CIAP on Facebook", "CIAP, accueil": "CIAP/IACP, home",
+ "Langue / Language": "Language / Langue", "Choisir la langue": "Choose a language", "Facebook du CIAP": "CIAP on Facebook", "CIAP, accueil": "IACP, home",
  "Pour une fédération africaine de la philosophie": "Towards an African federation of philosophy", "Suivre le CIAP sur Facebook": "Follow CIAP on Facebook",
  "Activités": "Activities", "Actualités &amp; agenda": "News &amp; calendar", "Cap Tokyo 2028": "Road to Tokyo 2028", "Revue Conséquence": "<i>Conséquence</i> journal",
  "Secrétariat général": "General secretariat", "Le réseau du CIAP": "The CIAP network",
@@ -218,6 +218,11 @@ PAGES = {
  "In English": "Summary",
 },
 "revue.html": {
+ "Article sous embargo": "Article under embargo", "Demander l’accès": "Request access",
+ "Cet article est réservé aux membres du CIAP jusqu’au": "This article is reserved for IACP members until",
+ ", date de son passage en libre accès. Les membres peuvent le recevoir dès maintenant sur demande auprès du secrétariat.": ", when it becomes open access. Members can receive it now on request from the secretariat.",
+ "Votre courriel": "Your email", "Envoyer la demande": "Send the request",
+ "Pour obtenir ce document, écrivez au secrétariat : contact@ciapphilo.org.": "To obtain this document, write to the secretariat: contact@ciapphilo.org.",
  "_title": "Conséquence journal — CIAP", "_desc": "Conséquence, the journal of the Inter-African Council for Philosophy, founded in 1974 and relaunched in 2026: original articles, translations and reviews, open access after a one-year embargo.",
  "Publications": "Publications", "La revue": "The journal",
  "Revue du Conseil Inter-Africain de Philosophie, fondée en 1974 et relancée en 2026 : articles inédits, traductions, recensions, en accès libre après un an d’embargo. Éditeur : Éditions JOGOO — Groupe JOGOO (ASPHICC-JOGOO), Yaoundé (Cameroun) · ISSN en cours d’attribution.":

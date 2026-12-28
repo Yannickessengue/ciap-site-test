@@ -297,7 +297,8 @@ def fiche_main(e, en):
     st = STATUT[e['statut_evenement']][1 if en else 0]
     langs = ', '.join(lab(LANGUES, k, en) for k in (e.get('langues') or [])) or L('À préciser', 'To be confirmed')
     dis = ', '.join(lab(DISCIPLINES, k, en) for k in (e.get('disciplines') or [])) or '—'
-    src = ''.join(f'<li><a href="{esc(x["url"])}">{esc(x.get("libelle") or x["url"])}</a></li>' for x in e['sources'])
+    SRC_EN = {'Agenda du site du CIAP': 'IACP website calendar', 'Page Cap sur Tokyo 2028 du CIAP': 'IACP page “Road to Tokyo 2028”', 'Hommage du CIAP à Tanella Boni': 'IACP tribute to Tanella Boni'}
+    src = ''.join(f'<li><a href="{esc(x["url"])}">{esc((x.get("libelle_en") or SRC_EN.get(x.get("libelle"), x.get("libelle"))) if en else x.get("libelle") or x["url"])}</a></li>' for x in e['sources'])
     acts = (f'<a class="btn red" href="{esc(e["lien_officiel"])}" target="_blank" rel="noopener">{L("Lien officiel", "Official link")}</a>' if e.get('lien_officiel') else '') + \
            (f'<a class="btn dark" href="{esc(e["lien_inscription"])}" target="_blank" rel="noopener">{L("S’inscrire", "Register")}</a>' if e.get('lien_inscription') else '') + \
            (f'<a class="btn dark" href="evenements/{e["id"]}.ics" download>{L("Ajouter à mon agenda", "Add to my calendar")}</a>' if e.get('date_debut') else '')
@@ -324,7 +325,7 @@ def en_main(m): return m.replace('<a href="index.html">Accueil</a>', '<a href="i
 
 def agenda():
     nouvelle('agenda.html', 'Agenda scientifique — CIAP', 'Agenda des appels à contributions, colloques, conférences, séminaires, publications et bourses en philosophie africaine et en études africaines, résumés en français et en anglais.', agenda_main(False))
-    EN_MAIN['agenda.html'] = {'main': en_main(agenda_main(True)), '_title': 'Scientific calendar — CIAP/IACP', '_desc': 'Calendar of calls for papers, conferences, lectures, seminars, publications and grants in African philosophy and African studies, summarised in French and English.'}
+    EN_MAIN['agenda.html'] = {'main': en_main(agenda_main(True)), '_title': 'Scientific calendar — IACP', '_desc': 'Calendar of calls for papers, conferences, lectures, seminars, publications and grants in African philosophy and African studies, summarised in French and English.'}
     for e in EVTS:
         lieu = lieu_de(e, False)
         if e.get('date_debut'):
@@ -342,7 +343,7 @@ def agenda():
         if e.get('date_fin'): ld['endDate'] = e['date_fin']
         name = f'evenements/{e["id"]}.html'
         nouvelle(name, f'{e["titre_original"]} — Agenda du CIAP', f'{e["titre_original"]} · {fperiode(e)} · {lieu}. {e.get("resume_fr") or ""}'[:300], fiche_main(e, False), ld=ld, depth=1)
-        EN_MAIN[name] = {'main': en_main(fiche_main(e, True)), '_title': f'{e["titre_original"]} — CIAP/IACP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
+        EN_MAIN[name] = {'main': en_main(fiche_main(e, True)), '_title': f'{e["titre_original"]} — IACP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
 
 # ------------------------------------------------------------------ African Philosophy Diffusion (FR et EN à égalité)
 # Le groupe Google est géré par le CIAP ; le site ne fait qu'y renvoyer (aucune donnée d'abonné ne passe par le site).
@@ -428,7 +429,7 @@ def diffusion_main(en):
 def diffusion():
     nouvelle('diffusion.html', 'African Philosophy Diffusion — diffusion scientifique en philosophie africaine · CIAP',
              'Abonnez-vous à African Philosophy Diffusion, la liste modérée du CIAP : appels à contributions, colloques, séminaires, publications et bourses en philosophie africaine et en études africaines.', diffusion_main(False))
-    EN_MAIN['diffusion.html'] = {'main': en_main(diffusion_main(True)), '_title': 'African Philosophy Diffusion — scholarly announcements in African philosophy · CIAP/IACP',
+    EN_MAIN['diffusion.html'] = {'main': en_main(diffusion_main(True)), '_title': 'African Philosophy Diffusion — scholarly announcements in African philosophy · IACP',
                                  '_desc': 'Subscribe to African Philosophy Diffusion, CIAP’s moderated list: calls for papers, conferences, seminars, publications and grants in African philosophy and African studies.'}
 
 def observatoire():
