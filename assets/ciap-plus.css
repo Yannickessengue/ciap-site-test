@@ -297,3 +297,70 @@ form.nouv-f{background:none!important;padding:0!important;box-shadow:none!import
 .mi-q{border:0;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px 22px}
 .mi-q legend{font-weight:700;margin-bottom:8px;width:100%}
 .mi-q label{display:flex;gap:8px;align-items:center;font-weight:400}
+
+/* ================= Consigne du 28 décembre 2026 : bannières intérieures CIAP, textes justifiés ================= */
+@font-face{font-family:Manrope;src:url(fonts/manrope-400.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:Manrope;src:url(fonts/manrope-700.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{--c-ink:#222324;--c-yel:#F3B527;--c-min:#F4F4F0;--c-red:#AD3026}
+/* fil d'Ariane, hors de la bannière */
+.crumbs-bar{background:#fff}
+.crumbs-bar .crumbs{margin:0;font:500 13px/1.4 var(--sans);letter-spacing:0;text-transform:none;color:#626461}
+.crumbs-bar .crumbs a{color:var(--c-ink);text-decoration:underline;text-underline-offset:3px}
+/* bannière institutionnelle : fond minéral, titre graphite, sans carte ni motif */
+.phero{background:var(--c-min)!important;color:var(--c-ink)!important;padding:46px 0 48px!important;min-height:0!important}
+.phero::before,.phero::after{display:none!important}
+.phero .ph-af{display:none!important}
+.phero .wrap{max-width:1180px}
+.phero .eyebrow{color:var(--c-red)!important;font:700 13px/1.4 Manrope,var(--sans)!important;letter-spacing:.02em!important;text-transform:none!important}
+.phero h1{font-family:Manrope,var(--sans)!important;font-weight:700!important;font-size:clamp(30px,4.2vw,52px)!important;line-height:1.08!important;letter-spacing:-.03em;color:var(--c-ink)!important;margin:12px 0 14px!important;max-width:900px}
+.phero h1 em,.phero h1 i{font-family:Manrope,var(--sans)!important;font-style:normal!important;font-weight:700!important;color:var(--c-ink)!important}
+.phero .lead{color:#3b3d3e!important;font-size:18px;line-height:1.6;max-width:760px;margin:0}
+@media (max-width:760px){.phero{padding:30px 0 32px!important}.phero h1{font-size:clamp(28px,8vw,36px)!important}.phero .lead{font-size:16.5px}}
+/* bannière d'événement : fond graphite uniforme, date jaune dans le flux */
+.phero.ev{background:var(--c-ink)!important;color:#fff!important}
+.phero.ev .eyebrow{color:var(--c-yel)!important}
+.phero.ev h1{color:#fff!important}
+.evh{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:44px;align-items:center}
+.evh-tr{font:500 18px/1.4 Manrope,var(--sans);color:#e3e3df;margin:-4px 0 16px}
+.evh-d{font:700 19px/1.4 Manrope,var(--sans);color:#fff;margin:0 0 8px}.evh-d time{color:var(--c-yel)}
+.evh-c{color:#fff;margin:0 0 6px;font-size:17px}.evh-s{color:#c9c9c4;font-size:14px;margin:0 0 22px}
+.evh-b{display:flex;flex-wrap:wrap;gap:10px}
+.btn.yel{background:var(--c-yel);color:var(--c-ink);border:0}.btn.yel:hover{background:#ffd36d;color:var(--c-ink)}
+.btn.ghost{background:transparent;color:#fff;border:0;text-decoration:underline;text-underline-offset:4px;padding-left:8px;padding-right:8px}.btn.ghost:hover{color:var(--c-yel)}
+.evh-p{margin:0;background:#fff}.evh-p img{display:block;width:100%;height:auto}
+@media (max-width:860px){.evh{grid-template-columns:1fr;gap:24px}.evh-p{max-width:320px}}
+/* page de la journée d'étude */
+.je-g{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:56px;align-items:start}
+.je-tx{max-width:760px}
+.je-st{font-weight:600}
+.je-cal{list-style:none;margin:0 0 26px;padding:0}
+.je-cal li{display:grid;grid-template-columns:170px 1fr;gap:12px;padding:6px 0}
+.je-cal b{color:var(--c-red)}
+.je-aff{margin:0;position:sticky;top:110px}.je-aff img{display:block;width:100%;height:auto;box-shadow:0 10px 30px -18px rgba(0,0,0,.45)}
+.je-aff figcaption{margin-top:12px}
+.axes{padding-left:22px}.axes li{margin-bottom:9px}.axes li::marker{color:var(--c-red);font-weight:700}
+@media (max-width:860px){.je-g{grid-template-columns:1fr;gap:30px}.je-aff{position:static;max-width:420px}.je-cal li{grid-template-columns:1fr;gap:0}}
+/* formulaire de soumission (préproduction) */
+.sub-demo{font:600 13px var(--sans);color:var(--c-red);margin:0 0 16px}
+.sub-g{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px}
+.sub-f .fld{display:grid;gap:6px;font-weight:600;font-size:14px}.sub-f .fld.full{grid-column:1/-1}
+.sub-f input:not([type=checkbox]),.sub-f select,.sub-f textarea{width:100%;padding:11px 12px;border:1px solid #aeb0ab;background:#fff;border-radius:1px;font:400 16px var(--sans);color:var(--c-ink)}
+.sub-f .help{font-weight:400;font-size:12.5px;color:#626461}
+.sub-f .chk{display:flex;gap:10px;align-items:flex-start;font-size:14px;margin:6px 0 18px}
+.sub-f button[disabled]{opacity:.55;cursor:not-allowed}
+@media (max-width:640px){.sub-g{grid-template-columns:1fr}}
+/* Mot du président */
+.mot-c{max-width:760px;margin:0 auto}
+.mot-s{font-weight:600}
+.mot-sig{text-align:left!important;margin-top:30px}
+/* textes justifiés, césure automatique (titres, libellés, boutons et signatures restent alignés à gauche) */
+main p,main li,.legal li,.tick li{text-align:justify;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word}
+main .eyebrow,main .crumbs,main .btn,main .lk,main .note-l,main .evs li,main .dl li,main .hm-leg li,main .chrono .y,main .mot-sig,main .sub-demo,main .evh-d,main .evh-c,main .evh-s,main .evh-tr,main .je-cal li,main figcaption,main .agn,main .tag,main .pb-k,main .pb-a,main .pb-m,main nav li,main .mem-c span,main .nwd,main .ev-r,main .apd-a small,main .hs p,main .hero p,main .difband p{text-align:left;-webkit-hyphens:manual;hyphens:manual}
+.crumbs-bar .crumbs{margin:0 auto!important}
+.phero .lead{font-family:Manrope,var(--sans)!important}
+.je h2,.je h3,.mot h2{font-family:Manrope,var(--sans);font-weight:700;letter-spacing:-.02em}
+.je h2{font-size:clamp(28px,3vw,40px);margin:0 0 14px}.je h3{font-size:20px;margin:28px 0 10px}
+.je .note{margin-top:28px}
+.crumbs-bar .crumbs{padding:14px 28px!important}
+.crumbs-bar{padding:0}
+main .note{text-align:left;hyphens:manual}

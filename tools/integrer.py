@@ -25,7 +25,7 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 
 # ------------------------------------------------------------------ menu
 MENU = [
- ('Le CIAP', 'le-ciap.html', [('Histoire &amp; gouvernance', 'le-ciap.html'), ('Statuts', 'statuts.html'), ('Documents', 'documents.html'), ('Partenaires', 'partenaires.html')]),
+ ('Le CIAP', 'le-ciap.html', ([('Mot du président', 'president.html')] if __import__('os').environ.get('CIAP_PREPROD') == '1' else []) + [('Histoire &amp; gouvernance', 'le-ciap.html'), ('Statuts', 'statuts.html'), ('Documents', 'documents.html'), ('Partenaires', 'partenaires.html')]),
  ('Agenda &amp; diffusion', 'agenda.html', [('Agenda scientifique', 'agenda.html'), ('African Philosophy Diffusion', 'diffusion.html'), ('<i>Nouvelles du CIAP</i>', 'diffusion.html#nouvelles'), ('Actualités', 'actualites.html'), ('Médias', 'medias.html')]),
  ('Observatoire', 'observatoire.html', [('Carte et répertoire', 'observatoire.html'), ('Annuaire des sociétés', 'societes.html'), ('Enregistrer sa société', 'societes.html#enregistrer')]),
  ('Tokyo 2028', 'tokyo-2028.html', [('Cap sur Tokyo 2028', 'tokyo-2028.html'), ('Congrès &amp; rencontres', 'congres.html'), ('Biennale de philosophie (BIPSEFA)', 'biennale.html'), ('Éthiopie 2032', 'congres.html#ethiopie-2032')]),
@@ -107,7 +107,10 @@ def finir(s, name, title=None, desc=None, ld=None, noindex=False):
     s = re.sub(r'<svg class="afmap foot".*?</svg>', '<img class="afmap foot" src="assets/carte-pied.svg" alt="Carte de l’Afrique : le réseau du CIAP" width="600" height="640" loading="lazy">', s, flags=re.S)
     s = re.sub(r'(Suivre le CIAP sur Facebook</a>)(</div></div>)', lambda m: m.group(1) + f'<a class="fmbr" href="espace-membres.html">{LOCK}<span>Espace membres</span></a>' + m.group(2), s, count=1)
     s = s.replace('<span><a href="mentions-legales.html">Mentions légales</a>', '<span><a href="espace-membres.html">Espace membres</a> · <a href="mentions-legales.html">Mentions légales</a>', 1)
-    s = s.replace('<section class="phero">', f'<section class="phero"><div class="ph-af" aria-hidden="true">{SILH}</div>', 1)
+    # bannières intérieures (consigne du 28 déc.) : plus de carte décorative ; fil d'Ariane hors de la bannière
+    m_ = re.search(r'(<section class="phero[^"]*">.*?)\s*<div class="crumbs">(.*?)</div>(\s*</div>\s*</section>)', s, re.S)
+    if m_ and 'crumbs-bar' not in s:
+        s = s[:m_.start()] + f'<div class="crumbs-bar"><div class="wrap crumbs">{m_.group(2)}</div></div>\n' + m_.group(1) + m_.group(3) + s[m_.end():]
     s = s.replace('<span class="tb-l">Conseil Inter-Africain de Philosophie — cofondé en 1973 par Paulin J. Hountondji</span>', '<span class="tb-l">Conseil Inter-Africain de Philosophie (CIAP) · <span lang="en">Inter-African Council for Philosophy (IACP)</span><span class="tb-f"> · cofondé en 1973 par Paulin J. Hountondji</span></span>', 1)
     s = s.replace('<p>Conseil Inter-Africain de Philosophie<br>Inter-African Council for Philosophy<br>', '<p>Conseil Inter-Africain de Philosophie (CIAP)<br><span lang="en">Inter-African Council for Philosophy (IACP)</span><br>', 1)
     s = s.replace('© 2026 Conseil Inter-Africain de Philosophie ·', '© 2026 Conseil Inter-Africain de Philosophie (CIAP) · <span lang="en">Inter-African Council for Philosophy (IACP)</span> ·', 1)
@@ -120,15 +123,16 @@ def finir(s, name, title=None, desc=None, ld=None, noindex=False):
 PAGES = []
 TEMPLATE = (ORIG / 'statuts.html').read_text(encoding='utf-8')
 
-def nouvelle(name, title, desc, main, ld=None, depth=0):
+def nouvelle(name, title, desc, main, ld=None, depth=0, noindex=False):
     s = re.sub(r'<main id="top">.*</main>', lambda m: f'<main id="top">\n{main}\n</main>', TEMPLATE, count=1, flags=re.S)
     s = re.sub(r'<a href="[^"]+" class="on">', '<a href="#">', s)
     if depth: s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
-    finir(s, name, title, desc, ld)
+    finir(s, name, title, desc, ld, noindex)
 
 def phero(eyebrow, h1, lead, crumb):
-    return (f'<section class="phero">\n  <div class="wrap">\n    <div class="eyebrow">{eyebrow}</div>\n    <h1>{h1}</h1>\n'
-            f'    <p class="lead">{lead}</p>\n    <div class="crumbs"><a href="index.html">Accueil</a> · {crumb}</div>\n  </div>\n</section>')
+    return (f'<div class="crumbs-bar"><div class="wrap crumbs"><a href="index.html">Accueil</a> · {crumb}</div></div>\n'
+            f'<section class="phero">\n  <div class="wrap">\n    <div class="eyebrow">{eyebrow}</div>\n    <h1>{h1}</h1>\n'
+            f'    <p class="lead">{lead}</p>\n  </div>\n</section>')
 
 # ------------------------------------------------------------------ éléments réutilisés
 def ev_row(e):
@@ -433,8 +437,11 @@ def agenda():
         if e.get('date_debut'): ld['startDate'] = e['date_debut']
         if e.get('date_fin'): ld['endDate'] = e['date_fin']
         name = f'evenements/{e["id"]}.html'
-        nouvelle(name, f'{e["titre_original"]} — Agenda du CIAP', f'{e["titre_original"]} · {fperiode(e)} · {lieu}. {e.get("resume_fr") or ""}'[:300], fiche_main(e, False), ld=ld, depth=1)
-        EN_MAIN[name] = {'main': en_main(fiche_main(e, True)), '_title': f'{e["titre_original"]} — IACP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
+        fm = (lambda en: journee_main(e, en)) if e['id'] == JE_ID else (lambda en: fiche_main(e, en))
+        if e['id'] == JE_ID:
+            ld['performer'] = {"@type": "Person", "name": "Souleymane Bachir Diagne"}; ld['image'] = SITE + '/' + e['visuels']['affiche_img']
+        nouvelle(name, f'{e["titre_original"]} — Agenda du CIAP', f'{e["titre_original"]} · {fperiode(e)} · {lieu}. {e.get("resume_fr") or ""}'[:300], fm(False), ld=ld, depth=1)
+        EN_MAIN[name] = {'main': en_main(fm(True)), '_title': f'{e["titre_original"]} — IACP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
 
 # ------------------------------------------------------------------ African Philosophy Diffusion (FR et EN à égalité)
 # Le groupe Google est géré par le CIAP ; le site ne fait qu'y renvoyer (aucune donnée d'abonné ne passe par le site).
@@ -624,6 +631,98 @@ def memoire():
 </section>'''
     nouvelle('memoire.html', 'Mémoire & archives — CIAP', 'Espace Mémoire du CIAP : Paulin J. Hountondji, Tanella Boni, Cotonou 2025 et la chronologie des archives historiques du Conseil depuis 1973.', main)
 
+# ------------------------------------------------------------------ Journée d'étude Tanella Boni (18 mars 2027)
+# Contenus validés (affiche, titre, date, lieu, conférence inaugurale) publiés ; l'appel détaillé, ses modalités,
+# la soumission en ligne et le PDF d'appel (épreuve) ne paraissent qu'en préproduction (CIAP_PREPROD=1).
+import os
+PREPROD = os.environ.get('CIAP_PREPROD') == '1'
+JE_ID = 'hommage-tanella-boni-toulouse-2027'
+APPEL_PDF = 'assets/documents/ciap-appel-contributions-tanella-boni-18-mars-2027-epreuve.pdf'
+
+# Textes en attente de validation (appel détaillé, Mot du président) : gardés hors du dépôt public,
+# dans prive/textes_preprod.py (ignoré par git), et chargés seulement en préproduction.
+APPEL, MOT = {'fr': '', 'en': ''}, {}
+if PREPROD:
+    sys.path.insert(0, str(R / 'prive'))
+    from textes_preprod import APPEL, MOT
+
+def form_soumission(en):
+    L = (lambda f, n: n) if en else (lambda f, n: f)
+    def f(n, lab, t='text', req=True, full=False, help=''):
+        h = f'<span class="help">{help}</span>' if help else ''
+        inp = f'<textarea name="{n}" rows="7"{" required" if req else ""}></textarea>' if t == 'area' else f'<input type="{t}" name="{n}"{" required" if req else ""}>'
+        return f'<label class="fld{" full" if full else ""}"><span>{lab}{" *" if req else ""}</span>{inp}{h}</label>'
+    return f'''<form class="sub-f" id="sub-f" data-statut="brouillon" novalidate onsubmit="return false">
+  <p class="sub-demo">{L("Formulaire de démonstration (préproduction) : aucun envoi, aucun enregistrement.", "Demonstration form (pre-production): nothing is sent or stored.")}</p>
+  <div class="sub-g">{f("nom", L("Nom et prénom", "Full name"))}{f("email", L("Adresse électronique", "Email address"), "email")}
+  {f("affiliation", L("Affiliation (ou « indépendant »)", "Affiliation (or “independent”)"))}{f("pays", L("Pays", "Country"), req=False)}
+  <label class="fld"><span>{L("Type de contribution", "Type of contribution")} *</span><select name="type"><option>{L("Communication scientifique", "Scholarly paper")}</option><option>{L("Autre (à préciser)", "Other (please specify)")}</option></select></label>
+  <label class="fld"><span>{L("Langue de la proposition", "Language of the proposal")} *</span><select name="langue"><option>Français</option><option>English</option></select></label>
+  {f("titre", L("Titre de la proposition", "Title of the proposal"), full=True)}
+  {f("resume", L("Résumé", "Abstract"), "area", full=True, help=L("250 à 400 mots.", "250 to 400 words."))}
+  {f("mots_cles", L("Mots-clés", "Keywords"), full=True, help=L("Trois à cinq, séparés par des virgules.", "Three to five, separated by commas."))}
+  {f("bio", L("Notice biographique", "Biographical note"), "area", full=True, help=L("100 mots au maximum.", "Up to 100 words."))}</div>
+  <label class="chk"><input type="checkbox" required> <span>{L("J’ai lu la notice sur le traitement de mes données : elles servent uniquement à l’examen de ma proposition par le comité scientifique et ne sont ajoutées à aucune liste de diffusion.", "I have read the notice on the processing of my data: it is used only for the scientific committee’s review of my proposal and is not added to any mailing list.")}</span></label>
+  <button class="btn red" type="submit" disabled>{L("Envoyer la proposition", "Submit the proposal")}</button>
+</form>'''
+
+def journee_main(e, en):
+    L = (lambda f, n: n) if en else (lambda f, n: f)
+    v = e['visuels']; a = e['appel']
+    btns = f'<a class="btn yel" href="{v["affiche_pdf"]}" download type="application/pdf">{L("Télécharger l’affiche (PDF)", "Download the poster (PDF)")}</a>'
+    if PREPROD:
+        btns += f'<a class="btn ghost" href="#appel">{L("Lire l’appel", "Read the call")}</a><a class="btn ghost" href="{APPEL_PDF}" download type="application/pdf">{L("Appel à contributions (PDF, épreuve)", "Call for contributions (PDF, proof, in French)")}</a>'
+    autre = (f'<a href="./evenements/{e["id"]}.html" hreflang="fr" lang="fr">Version française</a>' if en else f'<a href="en/evenements/{e["id"]}.html" hreflang="en" lang="en">English version</a>')
+    hero = f'''<div class="crumbs-bar"><div class="wrap crumbs"><a href="index.html">{L("Accueil", "Home")}</a> · <a href="agenda.html">{L("Agenda", "Calendar")}</a> · {L("Journée d’étude Tanella Boni", "Tanella Boni study day")} · {autre}</div></div>
+<section class="phero ev">
+  <div class="wrap evh">
+    <div><p class="eyebrow">{L("Journée d’étude · Hommage à Tanella Boni (1954–2026)", "Study day · Tribute to Tanella Boni (1954–2026)")}</p>
+      <h1>{L("Écriture, dignité et humanité chez Tanella Boni", "<span lang=\"fr\">Écriture, dignité et humanité chez Tanella Boni</span>")}</h1>
+      {'' if not en else '<p class="evh-tr">Writing, Dignity and Humanity in the Work of Tanella Boni</p>'}
+      <p class="evh-d"><time datetime="2027-03-18">{L("Jeudi 18 mars 2027", "Thursday, 18 March 2027")}</time> · Université Toulouse – Jean Jaurès</p>
+      <p class="evh-c">{L("Conférence inaugurale", "Opening lecture")} : <b>Souleymane Bachir Diagne</b></p>
+      <p class="evh-s">{L("Salle, horaires et programme détaillé à préciser.", "Room, times and detailed programme to be announced.")}</p>
+      <div class="evh-b">{btns}</div></div>
+    <figure class="evh-p"><img src="{v["portrait"]}" alt="{L("Portrait de Tanella Boni, dessiné au trait d’après sa photographie", "Portrait of Tanella Boni, line drawing based on her photograph")}" width="1280" height="1229"></figure>
+  </div>
+</section>'''
+    cal = [('2027-02-05', L('Date limite de soumission', 'Submission deadline')), ('2027-02-19', L('Notification des décisions', 'Notification of decisions')),
+           ('2027-03-05', L('Résumés définitifs et notices biographiques', 'Final abstracts and biographical notes')), ('2027-03-18', L('Journée d’étude, Université Toulouse – Jean Jaurès', 'Study day, Université Toulouse – Jean Jaurès'))]
+    cal_li = ''.join(f'<li><b>{fdate(d, en)}</b><span>{t}</span></li>' for d, t in cal)
+    statut = (L('L’appel détaillé et la soumission en ligne ouvriront après validation des modalités par le comité scientifique.', 'The detailed call and online submission will open once the committee has approved the arrangements.'))
+    appel = (f'<div id="appel" class="appel-tx">{APPEL["en" if en else "fr"]}</div><h3 id="soumettre">{L("Soumettre une proposition", "Submit a proposal")}</h3>{form_soumission(en)}' if PREPROD else '')
+    return hero + f'''
+<section class="je">
+  <div class="wrap je-g">
+    <div class="je-tx">
+      <h2>{L("Appel à contributions", "Call for contributions")}</h2>
+      <p class="je-st">{statut}</p>
+      <h3>{L("Calendrier", "Timeline")}</h3><ul class="je-cal">{cal_li}</ul>
+      {appel}
+      <p class="note">{L("Organisation : Conseil Inter-Africain de Philosophie (CIAP).", "Organised by the Inter-African Council for Philosophy (IACP).")} <a href="tanella-boni.html">{L("Hommage à Tanella Boni", "Tribute to Tanella Boni")} →</a></p>
+    </div>
+    <figure class="je-aff"><a href="{v["affiche_pdf"]}" download type="application/pdf"><img src="{v["affiche_img"]}" alt="{L("Affiche de la journée d’étude « Écriture, dignité et humanité chez Tanella Boni », jeudi 18 mars 2027, Université Toulouse – Jean Jaurès", "Poster for the study day “Écriture, dignité et humanité chez Tanella Boni”, Thursday 18 March 2027, Université Toulouse – Jean Jaurès")}" width="1000" height="1414" loading="lazy"></a>
+      <figcaption><a class="lk" href="{v["affiche_pdf"]}" download type="application/pdf">{L("Affiche A4 à imprimer (PDF, 2,5 Mo)", "A4 poster to print (PDF, 2.5 MB, in French)")}</a></figcaption></figure>
+  </div>
+</section>'''
+
+# ------------------------------------------------------------------ Mot du président (préproduction : projet soumis à son approbation)
+def mot_main(en):
+    t, sal, ps, nom, fn, draft = MOT['en' if en else 'fr']
+    autre = '<a href="./president.html" hreflang="fr" lang="fr">Version française</a>' if en else '<a href="en/president.html" hreflang="en" lang="en">English version</a>'
+    return f'''<div class="crumbs-bar"><div class="wrap crumbs"><a href="index.html">{"Home" if en else "Accueil"}</a> · <a href="le-ciap.html">{"IACP" if en else "Le CIAP"}</a> · {t} · {autre}</div></div>
+<section class="phero"><div class="wrap"><p class="eyebrow">{"The Council" if en else "Le Conseil"}</p><h1>{t}</h1><p class="lead">{nom}, {fn[0].lower() + fn[1:]}.</p></div></section>
+<section class="mot"><div class="wrap mot-c">
+  <p class="sub-demo">{draft}</p>
+  <p class="mot-s">{sal}</p>{"".join(f"<p>{p}</p>" for p in ps)}
+  <p class="mot-sig"><b>{nom}</b><br>{fn}</p>
+</div></section>'''
+
+def preprod_pages():
+    if not PREPROD: return
+    nouvelle('president.html', 'Mot du président — CIAP', 'Mot du président du Conseil Inter-Africain de Philosophie.', mot_main(False), noindex=True)
+    EN_MAIN['president.html'] = {'main': en_main(mot_main(True)), '_title': 'President’s message — IACP', '_desc': 'Message from the President of the Inter-African Council for Philosophy.'}
+
 def anciennes():
     for p in sorted(ORIG.glob('*.html')):
         if p.name == 'index.html': continue
@@ -695,7 +794,7 @@ def techniques():
     (R / 'robots.txt').write_text(f'User-agent: *\nDisallow: /espace-membres.html\nDisallow: /src/\nDisallow: /tools/\nDisallow: /imports/\nDisallow: /lettres/\nDisallow: /test-nouvelles.html\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
 
 if __name__ == '__main__':
-    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero); tanella(); memoire()
+    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero); tanella(); memoire(); preprod_pages()
     import anglais
     anglais.EXTRA.update(EN_MAIN)
     anglais.HABILLAGE.append((carte_hero(), carte_hero(True)))

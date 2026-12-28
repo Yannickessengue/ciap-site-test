@@ -217,19 +217,20 @@
   },
   {
    "id": "hommage-tanella-boni-toulouse-2027",
-   "titre": "Hommage à Tanella Boni",
-   "type": "autre",
-   "organisateur": "CIAP",
+   "titre": "Écriture, dignité et humanité chez Tanella Boni",
+   "type": "journee_etude",
+   "organisateur": "Conseil Inter-Africain de Philosophie (CIAP)",
    "date_debut": "2027-03-18",
    "date_fin": null,
    "date_texte": null,
-   "lieu": "Université Toulouse - Jean Jaurès, Toulouse",
+   "lieu": "Université Toulouse – Jean Jaurès, Toulouse",
    "pays": "France",
    "modalite": null,
    "langues": [
-    "fr"
+    "fr",
+    "en"
    ],
-   "presentation": "Hommage à Tanella Boni (1954-2026), philosophe, poète et romancière, codirectrice de publication de Conséquence. Programme à venir.",
+   "presentation": "Journée d’étude en hommage à Tanella Boni (1954-2026), philosophe, poète et romancière. Conférence inaugurale de Souleymane Bachir Diagne. Salle, horaires et programme à préciser.",
    "echeance": null,
    "sources": [
     {
@@ -246,17 +247,35 @@
      "date": "2026-12-28",
      "action": "ajout (information du secrétariat)",
      "par": "CIAP"
+    },
+    {
+     "date": "2026-12-28",
+     "action": "mise à jour : titre de la note de cadrage, lieu (Université Toulouse – Jean Jaurès) et conférence inaugurale (S. B. Diagne) communiqués par le secrétaire général ; affiche validée",
+     "par": "secrétariat"
     }
    ],
-   "titre_original": "Hommage à Tanella Boni",
-   "resume_fr": "Hommage à Tanella Boni (1954-2026), philosophe, poète et romancière, codirectrice de publication de Conséquence. Programme à venir.",
-   "resume_en": "Tribute to Tanella Boni (1954-2026), philosopher, poet and novelist, who co-directed the journal Conséquence. Programme to come.",
+   "titre_original": "Écriture, dignité et humanité chez Tanella Boni",
+   "resume_fr": "Journée d’étude en hommage à Tanella Boni (1954-2026), philosophe, poète et romancière. Conférence inaugurale de Souleymane Bachir Diagne. Salle, horaires et programme à préciser.",
+   "resume_en": "Study day in tribute to Tanella Boni (1954-2026), philosopher, poet and novelist. Opening lecture by Souleymane Bachir Diagne. Room, times and programme to be announced.",
    "disciplines": [
     "philosophie_africaine",
     "litterature"
    ],
-   "lien_officiel": "https://ciapphilo.org/index.html#hommage",
-   "statut_validation": "valide"
+   "lien_officiel": null,
+   "statut_validation": "valide",
+   "conference_inaugurale": "Souleymane Bachir Diagne",
+   "appel": {
+    "statut": "brouillon",
+    "date_limite": "2027-02-05",
+    "notification": "2027-02-19",
+    "resumes_definitifs": "2027-03-05",
+    "fermeture": "2027-02-05T23:59:00+01:00"
+   },
+   "visuels": {
+    "affiche_pdf": "assets/documents/ciap-affiche-journee-etude-tanella-boni-18-mars-2027.pdf",
+    "affiche_img": "assets/tanella/affiche-journee-etude-tanella-boni-1000.jpg",
+    "portrait": "assets/tanella/tanella-boni-portrait-au-trait.png"
+   }
   },
   {
    "id": "ecas-2027-african-prisms-lisbonne",
