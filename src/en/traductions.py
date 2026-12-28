@@ -14,7 +14,7 @@ COMMUN = {
  "Éthiopie 2032": "Ethiopia 2032", "Publications &amp; recherches": "Publications &amp; research", "Manuel interafricain": "Inter-African Textbook",
  "Proposer un projet de recherche": "Submit a research project", "Enseignement": "Teaching", "Mémoire": "Memory", "Espace Hountondji": "Hountondji Space",
  "Hommage à Tanella Boni": "Tribute to Tanella Boni", "Cotonou 2025 en images": "Cotonou 2025 in pictures", "Adhérer": "Join",
- "Langue / Language": "Language / Langue", "Choisir la langue": "Choose a language", "Facebook du CIAP": "CIAP on Facebook", "CIAP, accueil": "IACP, home",
+ "Langue / Language": "Language / Langue", "Choisir la langue": "Choose a language", "Facebook du CIAP": "CIAP on Facebook", "CIAP, accueil": "CIAP/IACP, home",
  "Pour une fédération africaine de la philosophie": "Towards an African federation of philosophy", "Suivre le CIAP sur Facebook": "Follow CIAP on Facebook",
  "Activités": "Activities", "Actualités &amp; agenda": "News &amp; calendar", "Cap Tokyo 2028": "Road to Tokyo 2028", "Revue Conséquence": "<i>Conséquence</i> journal",
  "Secrétariat général": "General secretariat", "Le réseau du CIAP": "The CIAP network",

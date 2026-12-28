@@ -63,7 +63,7 @@ def seo(name, title, desc, ld=None, noindex=False):
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": html.unescape(re.sub(r'<[^>]+>', '', title.split(' — ')[0])), "item": url}]})
     return (f'<link rel="canonical" href="{url}">\n' + ('<meta name="robots" content="noindex, nofollow">\n' if noindex else '') +
-            f'<meta property="og:type" content="website"><meta property="og:site_name" content="CIAP · IACP — Conseil Inter-Africain de Philosophie · Inter-African Council for Philosophy">\n'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="CIAP/IACP — Conseil Inter-Africain de Philosophie · Inter-African Council for Philosophy">\n'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">\n'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og-ciap.jpg"><meta property="og:locale" content="fr_FR">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
@@ -72,11 +72,11 @@ def seo(name, title, desc, ld=None, noindex=False):
 
 NOM_FR, NOM_EN = 'Conseil Inter-Africain de Philosophie', 'Inter-African Council for Philosophy'
 def titre_bilingue(t, name):
-    if name == 'index.html': return f'CIAP · IACP — {NOM_FR} | {NOM_EN}'
+    if name == 'index.html': return f'CIAP/IACP — {NOM_FR} | {NOM_EN}'
     if 'IACP' in t: return t
     t = re.sub(r'\s+[—|·-]\s+(?:Agenda du )?CIAP$', '', t)
-    if re.search(r'\bCIAP\b', t): return re.sub(r'\bCIAP\b', 'CIAP (IACP)', t, count=1)
-    return t + ' — CIAP · IACP'
+    if re.search(r'\bCIAP\b', t): return re.sub(r'\bCIAP\b', 'CIAP/IACP', t, count=1)
+    return t + ' — CIAP/IACP'
 
 def finir(s, name, title=None, desc=None, ld=None, noindex=False):
     title = titre_bilingue(html.unescape(title or re.search(r'<title>(.*?)</title>', s).group(1)), name)
@@ -324,7 +324,7 @@ def en_main(m): return m.replace('<a href="index.html">Accueil</a>', '<a href="i
 
 def agenda():
     nouvelle('agenda.html', 'Agenda scientifique — CIAP', 'Agenda des appels à contributions, colloques, conférences, séminaires, publications et bourses en philosophie africaine et en études africaines, résumés en français et en anglais.', agenda_main(False))
-    EN_MAIN['agenda.html'] = {'main': en_main(agenda_main(True)), '_title': 'Scientific calendar — IACP · CIAP', '_desc': 'Calendar of calls for papers, conferences, lectures, seminars, publications and grants in African philosophy and African studies, summarised in French and English.'}
+    EN_MAIN['agenda.html'] = {'main': en_main(agenda_main(True)), '_title': 'Scientific calendar — CIAP/IACP', '_desc': 'Calendar of calls for papers, conferences, lectures, seminars, publications and grants in African philosophy and African studies, summarised in French and English.'}
     for e in EVTS:
         lieu = lieu_de(e, False)
         if e.get('date_debut'):
@@ -342,7 +342,7 @@ def agenda():
         if e.get('date_fin'): ld['endDate'] = e['date_fin']
         name = f'evenements/{e["id"]}.html'
         nouvelle(name, f'{e["titre_original"]} — Agenda du CIAP', f'{e["titre_original"]} · {fperiode(e)} · {lieu}. {e.get("resume_fr") or ""}'[:300], fiche_main(e, False), ld=ld, depth=1)
-        EN_MAIN[name] = {'main': en_main(fiche_main(e, True)), '_title': f'{e["titre_original"]} — IACP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
+        EN_MAIN[name] = {'main': en_main(fiche_main(e, True)), '_title': f'{e["titre_original"]} — CIAP/IACP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
 
 # ------------------------------------------------------------------ African Philosophy Diffusion (FR et EN à égalité)
 # Le groupe Google est géré par le CIAP ; le site ne fait qu'y renvoyer (aucune donnée d'abonné ne passe par le site).
@@ -428,7 +428,7 @@ def diffusion_main(en):
 def diffusion():
     nouvelle('diffusion.html', 'African Philosophy Diffusion — diffusion scientifique en philosophie africaine · CIAP',
              'Abonnez-vous à African Philosophy Diffusion, la liste modérée du CIAP : appels à contributions, colloques, séminaires, publications et bourses en philosophie africaine et en études africaines.', diffusion_main(False))
-    EN_MAIN['diffusion.html'] = {'main': en_main(diffusion_main(True)), '_title': 'African Philosophy Diffusion — scholarly announcements in African philosophy · IACP',
+    EN_MAIN['diffusion.html'] = {'main': en_main(diffusion_main(True)), '_title': 'African Philosophy Diffusion — scholarly announcements in African philosophy · CIAP/IACP',
                                  '_desc': 'Subscribe to African Philosophy Diffusion, CIAP’s moderated list: calls for papers, conferences, seminars, publications and grants in African philosophy and African studies.'}
 
 def observatoire():
