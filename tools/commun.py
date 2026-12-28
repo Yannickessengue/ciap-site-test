@@ -31,3 +31,31 @@ MODAL = {'presentiel': 'Sur place', 'en_ligne': 'En ligne', 'mixte': 'Sur place 
 def sort_ev(evs):
     return sorted(evs, key=lambda e: (e.get('date_debut') or (re.findall(r'\d{4}', e.get('date_texte') or '9999') or ['9999'])[0] + '-12-31'))
 
+
+# --------------------------------------------------------------- libellés bilingues de l'agenda (FR, EN)
+TYPES['publication'] = 'Publication'
+TYPES_EN = {'congres': 'Congress', 'colloque': 'Conference', 'conference': 'Lecture', 'seminaire': 'Seminar', 'journee_etude': 'Study day',
+            'soutenance': 'Thesis defence', 'atelier': 'Workshop', 'ecole': 'Summer or winter school', 'appel': 'Call for papers', 'bourse': 'Grant or fellowship',
+            'mobilite': 'Mobility', 'publication': 'Publication', 'vie_du_conseil': 'Council life', 'autre': 'Event'}
+MODAL_EN = {'presentiel': 'On site', 'en_ligne': 'Online', 'mixte': 'On site and online', None: 'To be confirmed'}
+LANGUES = {'fr': ('Français', 'French'), 'en': ('Anglais', 'English'), 'pt': ('Portugais', 'Portuguese'), 'ar': ('Arabe', 'Arabic'),
+           'es': ('Espagnol', 'Spanish'), 'sw': ('Swahili', 'Swahili'), 'de': ('Allemand', 'German'), 'multilingue': ('Multilingue', 'Multilingual')}
+DISCIPLINES = {'philosophie_africaine': ('Philosophie africaine', 'African philosophy'), 'philosophie': ('Philosophie (générale)', 'Philosophy (general)'),
+               'philosophie_politique': ('Philosophie politique', 'Political philosophy'), 'ethique': ('Éthique', 'Ethics'),
+               'epistemologie': ('Épistémologie', 'Epistemology'), 'esthetique': ('Esthétique', 'Aesthetics'),
+               'histoire_philosophie': ('Histoire de la philosophie', 'History of philosophy'), 'etudes_africaines': ('Études africaines', 'African studies'),
+               'sciences_sociales': ('Sciences sociales', 'Social sciences'), 'religions': ('Religions et théologie', 'Religion and theology'),
+               'litterature': ('Littérature et arts', 'Literature and the arts'), 'interdisciplinaire': ('Interdisciplinaire', 'Interdisciplinary')}
+PAYS_EN = {'Afrique du Sud': 'South Africa', 'Algérie': 'Algeria', 'Angola': 'Angola', 'Bénin': 'Benin', 'Botswana': 'Botswana', 'Burkina Faso': 'Burkina Faso',
+  'Burundi': 'Burundi', 'Cameroun': 'Cameroon', 'Cap-Vert': 'Cape Verde', 'Centrafrique': 'Central African Republic', 'Comores': 'Comoros', 'Congo': 'Congo',
+  'RD Congo': 'DR Congo', 'République démocratique du Congo': 'Democratic Republic of the Congo', "Côte d’Ivoire": "Côte d’Ivoire", 'Djibouti': 'Djibouti',
+  'Égypte': 'Egypt', 'Érythrée': 'Eritrea', 'Eswatini': 'Eswatini', 'Éthiopie': 'Ethiopia', 'Gabon': 'Gabon', 'Gambie': 'Gambia', 'Ghana': 'Ghana',
+  'Guinée': 'Guinea', 'Guinée-Bissau': 'Guinea-Bissau', 'Guinée équatoriale': 'Equatorial Guinea', 'Kenya': 'Kenya', 'Lesotho': 'Lesotho', 'Liberia': 'Liberia',
+  'Libye': 'Libya', 'Madagascar': 'Madagascar', 'Malawi': 'Malawi', 'Mali': 'Mali', 'Maroc': 'Morocco', 'Maurice': 'Mauritius', 'Mauritanie': 'Mauritania',
+  'Mozambique': 'Mozambique', 'Namibie': 'Namibia', 'Niger': 'Niger', 'Nigeria': 'Nigeria', 'Ouganda': 'Uganda', 'Rwanda': 'Rwanda',
+  'Sao Tomé-et-Principe': 'São Tomé and Príncipe', 'Sénégal': 'Senegal', 'Seychelles': 'Seychelles', 'Sierra Leone': 'Sierra Leone', 'Somalie': 'Somalia',
+  'Soudan': 'Sudan', 'Soudan du Sud': 'South Sudan', 'Tanzanie': 'Tanzania', 'Tchad': 'Chad', 'Togo': 'Togo', 'Tunisie': 'Tunisia', 'Zambie': 'Zambia',
+  'Zimbabwe': 'Zimbabwe', 'Haïti': 'Haiti', 'Brésil': 'Brazil', 'France': 'France', 'Belgique': 'Belgium', 'Suisse': 'Switzerland', 'Canada': 'Canada',
+  'États-Unis': 'United States', 'Royaume-Uni': 'United Kingdom', 'Allemagne': 'Germany', 'Italie': 'Italy', 'Espagne': 'Spain', 'Portugal': 'Portugal',
+  'Japon': 'Japan', 'Chine': 'China', 'Inde': 'India', 'En ligne': 'Online'}
+def pays(p, en=False): return (PAYS_EN.get(p, p) if en else p) if p else ''

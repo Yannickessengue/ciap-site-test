@@ -27,6 +27,9 @@ COMMUN = {
 
 PAGES = {
 "index.html": {
+ "Diffusion scientifique": "Scholarly announcements", "en philosophie africaine": "in African philosophy",
+ "La liste d’annonces du CIAP, modérée avant chaque envoi : appels à contributions, colloques, séminaires, publications et bourses, en français et en anglais, directement dans votre messagerie.": "CIAP’s announcement list, moderated before every mailing: calls for papers, conferences, seminars, publications and grants, in French and English, straight to your inbox.",
+ "S’abonner à la liste": "Subscribe to the list", "S’abonner par e-mail": "Subscribe by email", "Tout sur la liste →": "All about the list →",
  "_title": "CIAP — Inter-African Council for Philosophy · Philosophising in the present, thinking the future together",
  "_desc": "The Inter-African Council for Philosophy (CIAP), founded in Cotonou in 1973: bringing together the philosophical societies of Africa and its diasporas, towards the World Congress of Philosophy in Tokyo, 2028.",
  "Vers une fédération africaine de la philosophie · depuis 1973": "Towards an African federation of philosophy · since 1973",

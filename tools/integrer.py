@@ -110,11 +110,10 @@ def ev_row(e):
 
 # La liste African Philosophy Diffusion est gérée hors du site : le site ne fait qu'y renvoyer.
 NOUVELLES_PRETES = False   # passer à True quand le formulaire Infomaniak est branché
-LISTE_URL = 'https://groups.google.com/g/african-philosophy-diffusion'   # adresse provisoire, à remplacer par celle de la liste
-LISTE_PRETE = False   # passer à True quand la liste existe à LISTE_URL
-LISTE_BTN = (f'<a class="btn red" href="{LISTE_URL}" target="_blank" rel="noopener">Rejoindre la liste African Philosophy Diffusion ' + ARROW + '</a>') if LISTE_PRETE else \
-    (f'<a class="btn red" href="mailto:{MAIL}?subject=Inscription%20%C3%A0%20African%20Philosophy%20Diffusion">Demander mon inscription à la liste ' + ARROW + '</a>'
-     f'<span class="note" style="display:block;margin-top:8px">Ouverture de la liste en cours. En attendant, écrivez à {MAIL}.</span>')
+LISTE_URL = 'https://groups.google.com/g/african-philosophy-diffusion'
+LISTE_PRETE = True   # groupe Google créé, modéré et testé (28 déc. 2026)
+LISTE_BTN = (f'<a class="btn red" href="{LISTE_URL}" target="_blank" rel="noopener">S’abonner à la liste ' + ARROW + '</a>'
+             '<a class="btn dark" href="mailto:african-philosophy-diffusion+subscribe@googlegroups.com">S’abonner par e-mail</a>')
 
 DIF_FORM_ACTIF = '''<form class="dif-f" data-dif>
   <label class="sr" for="{id}">Adresse électronique</label>
@@ -197,10 +196,10 @@ def accueil():
     ajout = f'''
 <section class="difband" id="diffusion" aria-labelledby="dif-h">
   <div class="wrap difband-in">
-    <div><div class="eyebrow">African Philosophy Diffusion</div><h2 id="dif-h">Donner de la visibilité <em>à la philosophie africaine</em></h2>
-      <p>La liste de diffusion des annonces scientifiques : colloques, appels à contributions, bourses, soutenances et publications, vérifiés par le CIAP et envoyés directement dans votre messagerie.</p>
+    <div><div class="eyebrow">African Philosophy Diffusion</div><h2 id="dif-h">Diffusion scientifique <em>en philosophie africaine</em></h2>
+      <p>La liste d’annonces du CIAP, modérée avant chaque envoi : appels à contributions, colloques, séminaires, publications et bourses, en français et en anglais, directement dans votre messagerie.</p>
       <div class="cta2" style="margin:22px 0 0">{LISTE_BTN}</div></div>
-    <div class="nouv"><h3><i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil.</p>{DIF_FORM.format(id="em-acc")}<a class="lk" href="diffusion.html#proposer">Proposer une annonce →</a></div>
+    <div class="nouv"><h3><i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil.</p>{DIF_FORM.format(id="em-acc")}<a class="lk" href="diffusion.html">Tout sur la liste →</a></div>
   </div>
 </section>
 <section class="evobs" aria-labelledby="ev-h">
@@ -218,81 +217,207 @@ def accueil():
     finir(s, 'index.html')
 
 # ------------------------------------------------------------------ nouvelles pages
-def agenda():
-    rows = ''.join(ev_row(e) for e in sort_ev(EVTS))
-    filt = '<button class="on" data-t="all">Tout</button>' + ''.join(f'<button data-t="{t}">{TYPES[t]}</button>' for t in sorted({e["type"] for e in EVTS}))
-    main = phero('Actualités', 'Agenda <em>scientifique</em>', 'Colloques, congrès, séminaires, journées d’étude, soutenances, appels à contributions, bourses et mobilités : la philosophie africaine d’abord, sans exclure les initiatives interdisciplinaires pertinentes.', 'Agenda') + f'''
+# ------------------------------------------------------------------ agenda scientifique (FR et EN à égalité)
+from commun import TYPES_EN, MODAL, MODAL_EN, LANGUES, DISCIPLINES, pays
+EN_MAIN = {}   # pages dont la version anglaise est écrite ici (et non traduite par dictionnaire) : nom -> {main, _title, _desc}
+
+def lab(d, k, en): v = d.get(k); return (v[1] if en else v[0]) if isinstance(v, tuple) else (v or k)
+def typ(t, en): return (TYPES_EN if en else TYPES).get(t, t)
+LIEU_EN = {'À préciser': 'To be confirmed', 'En ligne': 'Online', 'Afrique et diasporas': 'Africa and the diasporas'}
+def lieu_de(e, en):
+    x = ', '.join(v for v in [(LIEU_EN.get(e.get('lieu'), e.get('lieu')) if en else e.get('lieu')), pays(e.get('pays'), en)] if v)
+    return x or ('To be confirmed' if en else 'À préciser')
+
+def ev_card(e, en):
+    st = STATUT.get(e['statut_evenement'], ('', ''))[1 if en else 0]
+    res = e.get('resume_en' if en else 'resume_fr') or ''
+    ech = (f'<span class="ev-e">{"Deadline" if en else "Échéance"} : {fdate(e["echeance"], en)}</span>' if e.get('echeance') else '')
+    meta = ' · '.join(x for x in [lieu_de(e, en), typ(e['type'], en), (MODAL_EN if en else MODAL).get(e.get('modalite'))] if x)
+    attrs = (f'data-d="{e.get("date_debut") or ""}" data-f="{e.get("date_fin") or e.get("date_debut") or ""}" data-p="{esc(e.get("pays") or "")}" '
+             f'data-l="{" ".join(e.get("langues") or [])}" data-di="{" ".join(e.get("disciplines") or [])}" data-t="{e["type"]}" data-m="{e.get("modalite") or ""}"')
+    return (f'<li {attrs}><a href="evenements/{e["id"]}.html"><span class="ev-d">{esc(fperiode(e, en))}</span>'
+            f'<span class="ev-t"><b lang="{(e.get("langues") or ["fr"])[0] if (e.get("langues") or ["fr"])[0] in ("fr", "en", "pt", "ar", "es") else "fr"}">{ital(esc(e["titre_original"]))}</b>'
+            f'<span class="ev-r">{ital(esc(res))}</span><small>{esc(meta)}</small>{ech}</span>'
+            f'<span class="ev-s s-{e["statut_evenement"]}">{st}</span></a></li>')
+
+def filtres(en):
+    def sel(nom, label, opts):
+        o = ''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v, t in opts)
+        return f'<label>{label}<select data-f="{nom}"><option value="">{"All" if en else "Tous"}</option>{o}</select></label>'
+    per = [('avenir', 'Upcoming' if en else 'À venir'), ('30', 'Next 30 days' if en else '30 prochains jours'), ('90', 'Next 3 months' if en else '3 prochains mois'),
+           ('365', 'Next 12 months' if en else '12 prochains mois'), ('passe', 'Past' if en else 'Passés'), ('tout', 'All dates' if en else 'Toutes les dates')]
+    o_per = ''.join(f'<option value="{v}"{" selected" if v == "avenir" else ""}>{t}</option>' for v, t in per)
+    ps = sorted({e['pays'] for e in EVTS if e.get('pays')}, key=lambda p: pays(p, en))
+    ls = [k for k in LANGUES if any(k in (e.get('langues') or []) for e in EVTS)]
+    ds = [k for k in DISCIPLINES if any(k in (e.get('disciplines') or []) for e in EVTS)]
+    ts = sorted({e['type'] for e in EVTS}, key=lambda t: typ(t, en))
+    ms = [k for k in ('presentiel', 'en_ligne', 'mixte') if any(e.get('modalite') == k for e in EVTS)]
+    return (f'<form class="agf" id="agf" aria-label="{"Filter the calendar" if en else "Filtrer l’agenda"}">'
+            f'<label>{"Dates" if en else "Période"}<select data-f="per">{o_per}</select></label>'
+            + sel('p', 'Country' if en else 'Pays', [(p, pays(p, en)) for p in ps])
+            + sel('l', 'Language' if en else 'Langue', [(k, lab(LANGUES, k, en)) for k in ls])
+            + sel('di', 'Discipline', [(k, lab(DISCIPLINES, k, en)) for k in ds])
+            + sel('t', 'Type of event' if en else 'Type d’événement', [(t, typ(t, en)) for t in ts])
+            + sel('m', 'Format' if en else 'Modalité', [(k, (MODAL_EN if en else MODAL)[k]) for k in ms])
+            + f'<button type="reset" class="lk">{"Reset" if en else "Réinitialiser"}</button></form>'
+            f'<p class="agn" id="agn" aria-live="polite" data-un="{"announcement" if en else "annonce"}" data-pl="{"announcements" if en else "annonces"}"></p>'
+            f'<p class="agv" id="agv" hidden>{"No announcement matches these filters." if en else "Aucune annonce ne correspond à ces filtres."}</p>')
+
+def agenda_main(en):
+    rows = ''.join(ev_card(e, en) for e in sort_ev(EVTS))
+    if en:
+        hero = phero('News', 'Scientific <em>calendar</em>', 'Calls for papers, conferences, lectures, seminars, publications, grants and events in African philosophy and African studies, on the continent, in the Caribbean and in the diasporas. Every entry is checked by CIAP and summarised in French and English.', '<a href="./agenda.html" hreflang="fr" lang="fr">Version française</a> · Calendar')
+        prop = '<div class="propose"><div><h3>Announce an event</h3><p>Once approved by CIAP, an announcement appears in the calendar and is sent to the African Philosophy Diffusion list.</p></div><a class="btn red" href="diffusion.html#proposer">Submit an announcement</a></div>'
+    else:
+        hero = phero('Actualités', 'Agenda <em>scientifique</em>', 'Appels à contributions, colloques, conférences, séminaires, publications, bourses et événements en philosophie africaine et en études africaines, sur le continent, dans les Caraïbes et les diasporas. Chaque fiche est vérifiée par le CIAP et résumée en français et en anglais.', '<a href="en/agenda.html" hreflang="en" lang="en">English version</a> · Agenda')
+        prop = '<div class="propose"><div><h3>Annoncer un événement</h3><p>Une fois validée par le CIAP, l’annonce paraît dans l’agenda et part sur la liste African Philosophy Diffusion.</p></div><a class="btn red" href="diffusion.html#proposer">Proposer une annonce</a></div>'
+    return hero + f'''
 <section>
   <div class="wrap">
-    <div class="filters" id="evf" role="group" aria-label="Filtrer par type">{filt}</div>
-    <ul class="evs" id="evl">{rows}</ul>
-    <div class="propose"><div><h3>Annoncer un événement</h3><p>Une seule validation par le CIAP publie l’annonce dans l’agenda et sur la liste African Philosophy Diffusion.</p></div>
-      <a class="btn red" href="diffusion.html#proposer">Proposer une annonce</a></div>
+    {filtres(en)}
+    <ul class="evs evs2" id="evl">{rows}</ul>
+    {prop}
   </div>
 </section>'''
-    nouvelle('agenda.html', 'Agenda scientifique — CIAP', 'Agenda des colloques, congrès, séminaires, appels à contributions et bourses de la philosophie africaine, sur le continent, dans les Caraïbes et les diasporas.', main)
+
+def fiche_main(e, en):
+    L = (lambda f, n: n) if en else (lambda f, n: f)
+    st = STATUT[e['statut_evenement']][1 if en else 0]
+    langs = ', '.join(lab(LANGUES, k, en) for k in (e.get('langues') or [])) or L('À préciser', 'To be confirmed')
+    dis = ', '.join(lab(DISCIPLINES, k, en) for k in (e.get('disciplines') or [])) or '—'
+    src = ''.join(f'<li><a href="{esc(x["url"])}">{esc(x.get("libelle") or x["url"])}</a></li>' for x in e['sources'])
+    acts = (f'<a class="btn red" href="{esc(e["lien_officiel"])}" target="_blank" rel="noopener">{L("Lien officiel", "Official link")}</a>' if e.get('lien_officiel') else '') + \
+           (f'<a class="btn dark" href="{esc(e["lien_inscription"])}" target="_blank" rel="noopener">{L("S’inscrire", "Register")}</a>' if e.get('lien_inscription') else '') + \
+           (f'<a class="btn dark" href="evenements/{e["id"]}.ics" download>{L("Ajouter à mon agenda", "Add to my calendar")}</a>' if e.get('date_debut') else '')
+    autre = (f'<a href="./evenements/{e["id"]}.html" hreflang="fr" lang="fr">Version française</a>' if en else f'<a href="en/evenements/{e["id"]}.html" hreflang="en" lang="en">English version</a>')
+    hero = phero(f'{typ(e["type"], en)} · {st}', f'<span lang="{(e.get("langues") or ["fr"])[0] if (e.get("langues") or ["fr"])[0] in ("fr","en") else "fr"}">{ital(esc(e["titre_original"]))}</span>',
+                 ital(esc(e.get('resume_en' if en else 'resume_fr') or '')), f'{autre} · <a href="agenda.html">{L("Agenda", "Calendar")}</a>')
+    return hero + f'''
+<section>
+  <div class="wrap evp">
+    <dl class="fiche"><dt>{L("Titre original", "Original title")}</dt><dd>{ital(esc(e["titre_original"]))}</dd>
+      <dt>Dates</dt><dd>{esc(fperiode(e, en))}</dd><dt>{L("Lieu", "Venue")}</dt><dd>{esc(lieu_de(e, en))}</dd>
+      <dt>{L("Modalité", "Format")}</dt><dd>{(MODAL_EN if en else MODAL).get(e.get("modalite"))}</dd><dt>{L("Organisateur", "Organiser")}</dt><dd>{ital(esc(e["organisateur"]))}</dd>
+      <dt>{L("Langues", "Languages")}</dt><dd>{esc(langs)}</dd><dt>Discipline{"s" if len(e.get("disciplines") or []) > 1 else ""}</dt><dd>{esc(dis)}</dd>
+      <dt>{L("Échéance", "Deadline")}</dt><dd>{fdate(e["echeance"], en) if e.get("echeance") else "—"}</dd>
+      <dt>{L("Statut", "Status")}</dt><dd>{st}</dd><dt>{L("Vérifié le", "Checked on")}</dt><dd>{fdate(e["date_verification"], en)}</dd></dl>
+    <div><div class="cta2">{acts}</div>
+      <div class="resumes"><div lang="fr"><h3>Résumé</h3><p>{ital(esc(e.get("resume_fr") or ""))}</p></div><div lang="en"><h3>Summary</h3><p>{ital(esc(e.get("resume_en") or ""))}</p></div></div>
+      <h3>{L("Source", "Source")}</h3><ul class="src">{src}</ul>
+      <p class="more"><a class="lk" href="agenda.html">← {L("Tout l’agenda", "Full calendar")}</a> <a class="lk" href="diffusion.html">{L("Recevoir les annonces", "Get the announcements")} →</a> <a class="lk" href="mailto:{MAIL}?subject=Agenda%20%E2%80%94%20{e["id"]}">{L("Signaler une erreur", "Report an error")} →</a></p></div>
+  </div>
+</section>'''
+
+def en_main(m): return m.replace('<a href="index.html">Accueil</a>', '<a href="index.html">Home</a>', 1)
+
+def agenda():
+    nouvelle('agenda.html', 'Agenda scientifique — CIAP', 'Agenda des appels à contributions, colloques, conférences, séminaires, publications et bourses en philosophie africaine et en études africaines, résumés en français et en anglais.', agenda_main(False))
+    EN_MAIN['agenda.html'] = {'main': en_main(agenda_main(True)), '_title': 'Scientific calendar — CIAP', '_desc': 'Calendar of calls for papers, conferences, lectures, seminars, publications and grants in African philosophy and African studies, summarised in French and English.'}
     for e in EVTS:
-        lieu = ', '.join(x for x in [e.get('lieu'), e.get('pays')] if x) or 'À préciser'
-        ics = None
+        lieu = lieu_de(e, False)
         if e.get('date_debut'):
             fin = datetime.date.fromisoformat(e.get('date_fin') or e['date_debut']) + datetime.timedelta(days=1)
             ics = '\r\n'.join(['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//CIAP//Agenda//FR', 'BEGIN:VEVENT', f'UID:{e["id"]}@ciapphilo.org', f'DTSTAMP:{TODAY.replace("-", "")}T000000Z',
-                f'DTSTART;VALUE=DATE:{e["date_debut"].replace("-", "")}', f'DTEND;VALUE=DATE:{fin.isoformat().replace("-", "")}', f'SUMMARY:{e["titre"]}', f'LOCATION:{lieu}',
-                f'URL:{SITE}/evenements/{e["id"]}.html', 'END:VEVENT', 'END:VCALENDAR', ''])
+                f'DTSTART;VALUE=DATE:{e["date_debut"].replace("-", "")}', f'DTEND;VALUE=DATE:{fin.isoformat().replace("-", "")}', f'SUMMARY:{e["titre_original"]}', f'LOCATION:{lieu}',
+                f'URL:{e.get("lien_officiel") or SITE + "/evenements/" + e["id"] + ".html"}', 'END:VEVENT', 'END:VCALENDAR', ''])
             (R / 'evenements').mkdir(exist_ok=True); (R / f'evenements/{e["id"]}.ics').write_text(ics, encoding='utf-8')
-        src = ''.join(f'<li><a href="{esc(x["url"])}">{esc(x.get("libelle") or x["url"])}</a></li>' for x in e['sources'])
-        acts = (f'<a class="btn red" href="{esc(e["lien_inscription"])}" target="_blank" rel="noopener">S’inscrire</a>' if e.get('lien_inscription') else '') + \
-               (f'<a class="btn dark" href="evenements/{e["id"]}.ics" download>Ajouter à mon agenda</a>' if ics else '')
-        ld = {"@context": "https://schema.org", "@type": "Event", "name": e['titre'], "description": e['presentation'], "location": {"@type": "Place", "name": lieu},
-              "organizer": {"@type": "Organization", "name": e['organisateur']},
+        ld = {"@context": "https://schema.org", "@type": "Event", "name": e['titre_original'], "description": e.get('resume_fr'), "location": {"@type": "Place", "name": lieu},
+              "organizer": {"@type": "Organization", "name": e['organisateur']}, "inLanguage": e.get('langues') or [],
+              "eventAttendanceMode": "https://schema.org/" + {"presentiel": "OfflineEventAttendanceMode", "en_ligne": "OnlineEventAttendanceMode", "mixte": "MixedEventAttendanceMode"}.get(e.get('modalite'), "OfflineEventAttendanceMode"),
               "eventStatus": "https://schema.org/" + {"annule": "EventCancelled", "reporte": "EventPostponed"}.get(e['statut_evenement'], "EventScheduled")}
+        if e.get('lien_officiel'): ld['url'] = e['lien_officiel']
         if e.get('date_debut'): ld['startDate'] = e['date_debut']
         if e.get('date_fin'): ld['endDate'] = e['date_fin']
-        main = phero(f'{TYPES.get(e["type"])} · {STATUT[e["statut_evenement"]][0]}', ital(esc(e['titre'])), ital(esc(e['presentation'])), '<a href="agenda.html">Agenda</a>') + f'''
-<section>
-  <div class="wrap evp">
-    <dl class="fiche"><dt>Dates</dt><dd>{esc(fperiode(e))}</dd><dt>Lieu</dt><dd>{esc(lieu)}</dd><dt>Organisateur</dt><dd>{ital(esc(e["organisateur"]))}</dd>
-      <dt>Langues</dt><dd>{esc(", ".join(e.get("langues") or []) or "À préciser")}</dd><dt>Échéance</dt><dd>{fdate(e["echeance"]) if e.get("echeance") else "—"}</dd>
-      <dt>Statut</dt><dd>{STATUT[e["statut_evenement"]][0]}</dd><dt>Vérifié le</dt><dd>{fdate(e["date_verification"])}</dd></dl>
-    <div><div class="cta2">{acts}</div><h3>Source originale</h3><ul class="src">{src}</ul>
-      <p class="more"><a class="lk" href="agenda.html">← Tout l’agenda</a> <a class="lk" href="mailto:{MAIL}?subject=Agenda%20%E2%80%94%20correction">Signaler une erreur →</a></p></div>
-  </div>
-</section>'''
-        nouvelle(f'evenements/{e["id"]}.html', f'{e["titre"]} — Agenda du CIAP', f'{e["titre"]} · {fperiode(e)} · {lieu}. {e["presentation"]}'[:300], main, ld=ld, depth=1)
+        name = f'evenements/{e["id"]}.html'
+        nouvelle(name, f'{e["titre_original"]} — Agenda du CIAP', f'{e["titre_original"]} · {fperiode(e)} · {lieu}. {e.get("resume_fr") or ""}'[:300], fiche_main(e, False), ld=ld, depth=1)
+        EN_MAIN[name] = {'main': en_main(fiche_main(e, True)), '_title': f'{e["titre_original"]} — CIAP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
 
-def diffusion():
-    opts = ''.join(f'<option value="{k}">{v}</option>' for k, v in TYPES.items())
-    main = phero('African Philosophy Diffusion', 'Donner de la visibilité <em>à la philosophie africaine</em>', 'La liste de diffusion gratuite du CIAP : chaque annonce validée — colloque, appel, bourse, soutenance, parution — arrive directement dans votre messagerie, sur le continent comme dans les diasporas.', 'African Philosophy Diffusion') + f'''
+# ------------------------------------------------------------------ African Philosophy Diffusion (FR et EN à égalité)
+# Le groupe Google est géré par le CIAP ; le site ne fait qu'y renvoyer (aucune donnée d'abonné ne passe par le site).
+APD = 'african-philosophy-diffusion@googlegroups.com'
+APD_URL = 'https://groups.google.com/g/african-philosophy-diffusion'
+APD_ACTIONS = [  # (clé, libellé FR, libellé EN, lien, aide FR, aide EN)
+ ('sub', 'S’abonner', 'Subscribe', APD_URL, 'Sur la page du groupe (compte Google).', 'On the group page (Google account).'),
+ ('mail', 'S’abonner par e-mail', 'Subscribe by email', 'mailto:african-philosophy-diffusion+subscribe@googlegroups.com', 'Sans compte Google : envoyez un message vide, puis confirmez.', 'No Google account needed: send an empty message, then confirm.'),
+ ('post', 'Soumettre une annonce', 'Submit an announcement', f'mailto:{APD}', 'Relue par le CIAP avant toute diffusion.', 'Reviewed by CIAP before it is sent.'),
+ ('browse', 'Consulter les annonces', 'Browse announcements', APD_URL, 'Les annonces déjà diffusées, en ligne.', 'Announcements already sent, online.'),
+ ('unsub', 'Se désabonner', 'Unsubscribe', 'mailto:african-philosophy-diffusion+unsubscribe@googlegroups.com', 'Un message vide suffit.', 'An empty message is enough.'),
+]
+# Adresse institutionnelle prévue pour une future redirection vers le groupe : NE PAS afficher ni utiliser
+# tant qu'elle n'a pas été créée, configurée et testée chez Infomaniak (passer alors DIFFUSION_MAIL_ACTIVE à True).
+DIFFUSION_MAIL = 'diffusion@ciapphilo.org'
+DIFFUSION_MAIL_ACTIVE = False
+SUBMIT_TO = DIFFUSION_MAIL if DIFFUSION_MAIL_ACTIVE else APD
+
+def apd_btns(en, keys=('sub', 'mail')):
+    out = ''
+    for k, fr, eng, href, _, _ in APD_ACTIONS:
+        if k not in keys: continue
+        ext = ' target="_blank" rel="noopener"' if href.startswith('http') else ''
+        out += f'<a class="btn {"red" if k == "sub" else "dark" if k == "mail" else "line2"}" href="{href}"{ext}>{eng if en else fr}{" " + ARROW if k == "sub" else ""}</a>'
+    return out
+
+def diffusion_main(en):
+    L = (lambda f, n: n) if en else (lambda f, n: f)
+    acts = ''.join(f'<a class="apd-a apd-{k}" href="{href}"{" target=\"_blank\" rel=\"noopener\"" if href.startswith("http") else ""}><b>{eng if en else fr}</b><small>{hen if en else hfr}</small><span class="apd-u">{esc(href.replace("mailto:", "").replace("https://", ""))}</span></a>'
+                   for k, fr, eng, href, hfr, hen in APD_ACTIONS)
+    evs = ''.join(ev_card(e, en) for e in sort_ev(EVTS)[:4])
+    opts = ''.join(f'<option value="{k}">{typ(k, en)}</option>' for k in TYPES)
+    crumb = '<a href="./diffusion.html" hreflang="fr" lang="fr">Version française</a> · African Philosophy Diffusion' if en else '<a href="en/diffusion.html" hreflang="en" lang="en">English version</a> · African Philosophy Diffusion'
+    hero = phero('African Philosophy Diffusion', L('Diffusion scientifique <em>en philosophie africaine</em>', 'Scholarly announcements <em>in African philosophy</em>'),
+                 L('La liste d’annonces du CIAP : appels à contributions, colloques, conférences, séminaires, publications, bourses et événements en philosophie africaine et en études africaines, envoyés directement dans votre messagerie. Annonces en français et en anglais.',
+                   'CIAP’s announcement list: calls for papers, conferences, lectures, seminars, publications, grants and events in African philosophy and African studies, sent straight to your inbox. Announcements in French and English.'), crumb)
+    return hero + f'''
 <section>
-  <div class="wrap two">
-    <div><h2>Rejoindre la liste</h2><p class="lead">Gratuite, ouverte à toutes et à tous, indépendante de l’adhésion au CIAP : chaque annonce validée arrive directement dans votre messagerie. L’inscription et la désinscription se font sur la page de la liste.</p>
-      <div class="cta2">{LISTE_BTN}</div>
-      <div class="nouv box"><h3>Et les <i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil : vie du CIAP, revue <i>Conséquence</i>, rendez-vous.</p>{DIF_FORM.format(id="em-dif")}</div></div>
-    <div><h2>Ce que vous recevrez</h2><ul class="tick"><li>Colloques, congrès, séminaires, journées d’étude</li><li>Appels à contributions</li><li>Bourses, financements et mobilités</li><li>Soutenances, écoles scientifiques, ateliers</li><li>Parutions des communautés philosophiques</li></ul>
-      <p>Toutes les aires : Afrique, Maghreb, Madagascar et océan Indien, Caraïbes et Haïti, Brésil et Amérique latine, diasporas, Suds globaux.</p></div>
+  <div class="wrap">
+    <div class="apd-hd"><h2>{L("Rejoindre la liste", "Join the list")}</h2><p class="lead">{L("Gratuite et ouverte à toutes et à tous, indépendante de l’adhésion au CIAP.", "Free and open to everyone, whether or not you are a CIAP member.")}</p></div>
+    <div class="apd-acts">{acts}</div>
+    <div class="apd-mod"><img src="assets/logo-color.png" alt="CIAP" width="120" height="66" loading="lazy">
+      <ul><li>{L("Toutes les annonces sont <b>modérées par le CIAP avant diffusion</b>.", "Every announcement is <b>moderated by CIAP before it is sent</b>.")}</li>
+        <li>{L("Les adresses des abonnés ne sont <b>jamais rendues publiques</b>.", "Subscribers’ addresses are <b>never made public</b>.")}</li>
+        <li>{L("Le groupe est <b>géré par le CIAP</b> (Conseil Inter-Africain de Philosophie).", "The group is <b>run by CIAP</b> (Inter-African Council for Philosophy).")}</li></ul></div>
   </div>
 </section>
-<section id="proposer" style="background:var(--paper)">
+<section style="background:var(--paper)">
   <div class="wrap two">
-    <div><h2>Proposer une annonce</h2><p class="lead">Institutions, chercheurs et correspondants peuvent soumettre une annonce. Le CIAP la vérifie, la dédoublonne et la valide avant de la publier dans l’agenda et de la diffuser sur la liste.</p>
-      <p class="note">Annonce reçue par WhatsApp ou Telegram : transmettez-la avec son lien d’origine. Les affiches ne sont reproduites qu’avec autorisation.</p></div>
-    <form class="pf" id="pf">
-      <label>Titre de l’annonce *<input name="titre" required></label>
-      <label>Type *<select name="type" required>{opts}</select></label>
-      <label>Organisateur *<input name="organisateur" required></label>
-      <div class="r2"><label>Date de début<input type="date" name="debut"></label><label>Date de fin<input type="date" name="fin"></label></div>
-      <div class="r2"><label>Lieu<input name="lieu"></label><label>Pays<input name="pays"></label></div>
-      <label>Échéance éventuelle<input type="date" name="echeance"></label>
-      <label>Lien source *<input type="url" name="source" required placeholder="https://"></label>
-      <label>Présentation *<textarea name="presentation" rows="5" required></textarea></label>
-      <label>Votre courriel *<input type="email" name="courriel" required></label>
-      <label class="cons"><input type="checkbox" required> <span>Ces informations sont publiques ; l’affiche jointe, s’il y en a une, peut être reproduite.</span></label>
-      <button class="btn red" type="submit">Envoyer l’annonce</button>
-      <p class="note">L’envoi prépare un courriel structuré vers {MAIL}.</p>
+    <div><h2>{L("Ce que vous recevrez", "What you will receive")}</h2>
+      <ul class="tick">{"".join(f"<li>{x}</li>" for x in (["Calls for papers", "Conferences, lectures and seminars", "Publications: books, journal issues", "Grants, fellowships and mobility", "Thesis defences, schools and workshops"] if en else ["Appels à contributions", "Colloques, conférences et séminaires", "Publications : ouvrages, numéros de revues", "Bourses, financements et mobilités", "Soutenances, écoles scientifiques et ateliers"]))}</ul>
+      <p>{L("En philosophie africaine et en études africaines, sur tout le continent, au Maghreb, à Madagascar et dans l’océan Indien, dans les Caraïbes et en Haïti, au Brésil et en Amérique latine, et dans les diasporas.", "In African philosophy and African studies, across the continent, the Maghreb, Madagascar and the Indian Ocean, the Caribbean and Haiti, Brazil and Latin America, and the diasporas.")}</p></div>
+    <div><h2>{L("Prochaines dates de l’agenda", "Coming up in the calendar")}</h2><ul class="evs evs2">{evs}</ul>
+      <p class="more"><a class="lk" href="agenda.html">{L("Tout l’agenda scientifique →", "Full scientific calendar →")}</a></p></div>
+  </div>
+</section>
+<section id="proposer">
+  <div class="wrap two">
+    <div><h2>{L("Soumettre une annonce", "Submit an announcement")}</h2>
+      <p class="lead">{L("Institutions, chercheurs et correspondants peuvent proposer une annonce en français ou en anglais. Le CIAP la vérifie et la valide avant de la diffuser sur la liste et de la publier dans l’agenda.", "Institutions, researchers and correspondents can submit an announcement in French or English. CIAP checks and approves it before sending it to the list and publishing it in the calendar.")}</p>
+      <p>{L("Le formulaire prépare un message structuré dans votre messagerie. Vous pouvez aussi écrire directement à", "The form prepares a structured message in your email app. You can also write directly to")} <a href="mailto:{SUBMIT_TO}">{SUBMIT_TO}</a>.</p>
+      <p class="note">{L("Joignez le lien officiel de l’annonce. Les affiches ne sont reproduites qu’avec l’autorisation de leurs auteurs. Une annonce validée est publique.", "Include the official link to the announcement. Posters are only reproduced with their authors’ permission. An approved announcement is public.")}</p></div>
+    <form class="pf" id="pf" data-to="{SUBMIT_TO}" data-pre="{L("Annonce proposée via ciapphilo.org", "Announcement submitted via ciapphilo.org")}">
+      <label>{L("Titre original de l’annonce", "Original title of the announcement")} *<input name="titre" required></label>
+      <label>{L("Type", "Type")} *<select name="type" required>{opts}</select></label>
+      <label>{L("Organisateur", "Organiser")} *<input name="organisateur" required></label>
+      <div class="r2"><label>{L("Date de début", "Start date")}<input type="date" name="debut"></label><label>{L("Date de fin", "End date")}<input type="date" name="fin"></label></div>
+      <div class="r2"><label>{L("Lieu", "Venue")}<input name="lieu"></label><label>{L("Pays", "Country")}<input name="pays"></label></div>
+      <div class="r2"><label>{L("Modalité", "Format")}<select name="modalite"><option value="">—</option>{"".join(f"<option>{v}</option>" for k, v in (MODAL_EN if en else MODAL).items() if k)}</select></label><label>{L("Langue(s)", "Language(s)")}<input name="langues" placeholder="{L("français, anglais…", "French, English…")}"></label></div>
+      <label>{L("Échéance éventuelle", "Deadline, if any")}<input type="date" name="echeance"></label>
+      <label>{L("Lien officiel", "Official link")} *<input type="url" name="source" required placeholder="https://"></label>
+      <label>{L("Résumé", "Summary")} *<textarea name="presentation" rows="5" required></textarea></label>
+      <label class="cons"><input type="checkbox" required> <span>{L("Je sais qu’une fois validée, l’annonce sera publique.", "I understand that once approved, the announcement will be public.")}</span></label>
+      <button class="btn red" type="submit">{L("Préparer le message", "Prepare the message")}</button>
     </form>
   </div>
+</section>
+<section style="background:var(--paper)">
+  <div class="wrap"><div class="nouv box"><h3>{L("Et les <i>Nouvelles du CIAP</i>", "And <i>Nouvelles du CIAP</i>")}</h3><p>{L("Un service distinct de la liste : la lettre d’information du Conseil (vie du CIAP, revue <i>Conséquence</i>, rendez-vous).", "A separate service from the list: the Council’s newsletter (CIAP news, <i>Conséquence</i> journal, events).")}</p>
+    {DIF_FORM.format(id="em-dif") if not en else '<p class="nouv-att">Subscriptions open soon. To be notified, write to <a href="mailto:contact@ciapphilo.org?subject=Nouvelles%20du%20CIAP">contact@ciapphilo.org</a>.</p>'}</div></div>
 </section>'''
-    nouvelle('diffusion.html', 'African Philosophy Diffusion — la liste de diffusion de la philosophie africaine', 'Rejoignez African Philosophy Diffusion, la liste de diffusion gratuite qui donne de la visibilité à la philosophie africaine, abonnez-vous aux Nouvelles du CIAP ou proposez une annonce.', main)
+
+def diffusion():
+    nouvelle('diffusion.html', 'African Philosophy Diffusion — diffusion scientifique en philosophie africaine · CIAP',
+             'Abonnez-vous à African Philosophy Diffusion, la liste modérée du CIAP : appels à contributions, colloques, séminaires, publications et bourses en philosophie africaine et en études africaines.', diffusion_main(False))
+    EN_MAIN['diffusion.html'] = {'main': en_main(diffusion_main(True)), '_title': 'African Philosophy Diffusion — scholarly announcements in African philosophy · CIAP',
+                                 '_desc': 'Subscribe to African Philosophy Diffusion, CIAP’s moderated list: calls for papers, conferences, seminars, publications and grants in African philosophy and African studies.'}
 
 def observatoire():
     REG = {'ouest': 'Afrique de l’Ouest', 'centre': 'Afrique centrale', 'est': 'Afrique de l’Est', 'australe': 'Afrique australe', 'nord': 'Afrique du Nord et Maghreb', 'pan': 'Réseaux panafricains, internationaux et diasporiques'}
@@ -364,6 +489,7 @@ def techniques():
 if __name__ == '__main__':
     accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero)
     import anglais
-    for n in anglais.EN: PAGES.append(anglais.traduire(n)[0])
+    anglais.EXTRA.update(EN_MAIN)
+    for n in anglais.en_pages(): PAGES.append(anglais.traduire(n)[0])
     techniques()
     print(len(PAGES), 'pages')

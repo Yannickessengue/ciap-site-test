@@ -15,13 +15,33 @@
   document.querySelectorAll('form[data-dif]').forEach(function(f){f.addEventListener('submit',function(e){
     e.preventDefault();var ok=f.querySelector('.dif-ok');ok.hidden=false;});});
   var pf=document.getElementById('pf');
-  if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(pf),b='Annonce proposée via ciapphilo.org\n\n';
+  if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(pf),b=(pf.dataset.pre||'Annonce proposée via ciapphilo.org')+'\n\n';
     pf.querySelectorAll('label').forEach(function(l){var x=l.querySelector('input,select,textarea');if(x&&x.name)b+=l.firstChild.textContent.replace('*','').trim()+' : '+(d.get(x.name)||'')+'\n';});
-    location.href='mailto:contact@ciapphilo.org?subject='+encodeURIComponent('African Philosophy Diffusion — '+d.get('titre'))+'&body='+encodeURIComponent(b);});
-  var evf=document.getElementById('evf');
-  if(evf)evf.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var v=b.dataset.t;
-    evf.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
-    document.querySelectorAll('#evl li').forEach(function(li){li.hidden=!(v==='all'||li.dataset.t===v)});});
+    location.href='mailto:'+(pf.dataset.to||'contact@ciapphilo.org')+'?subject='+encodeURIComponent('African Philosophy Diffusion — '+d.get('titre'))+'&body='+encodeURIComponent(b);});
+  /* agenda : filtres par période, pays, langue, discipline, type et modalité */
+  var agf=document.getElementById('agf'),evl=document.getElementById('evl');
+  if(agf&&evl){
+    var items=[].slice.call(evl.children),n=document.getElementById('agn'),vide=document.getElementById('agv');
+    function iso(d){return d.toISOString().slice(0,10)}
+    function filtrer(){
+      var v={};agf.querySelectorAll('select').forEach(function(s){v[s.dataset.f]=s.value});
+      var now=new Date(),auj=iso(now),k=0;
+      items.forEach(function(li){
+        var d=li.dataset.d,f=li.dataset.f||d,ok=true,p=v.per;
+        if(p==='avenir')ok=!f||f>=auj;
+        else if(p==='passe')ok=!!f&&f<auj;
+        else if(p&&p!=='tout'){var lim=iso(new Date(now.getTime()+(+p)*864e5));ok=!!d&&f>=auj&&d<=lim;}
+        if(ok&&v.p)ok=li.dataset.p===v.p;
+        if(ok&&v.l)ok=(' '+li.dataset.l+' ').indexOf(' '+v.l+' ')>-1;
+        if(ok&&v.di)ok=(' '+li.dataset.di+' ').indexOf(' '+v.di+' ')>-1;
+        if(ok&&v.t)ok=li.dataset.t===v.t;
+        if(ok&&v.m)ok=li.dataset.m===v.m;
+        li.hidden=!ok;if(ok)k++;});
+      if(n)n.textContent=k+' '+(k>1?n.dataset.pl:n.dataset.un);
+      if(vide)vide.hidden=k>0;}
+    agf.addEventListener('change',filtrer);
+    agf.addEventListener('reset',function(){setTimeout(filtrer,0)});
+    filtrer();}
 })();
 /* FR / EN : sur les pages qui ont une version dans l'autre langue, le sélecteur y mène directement
    (au lieu de la traduction automatique) ; écouteur en phase de capture, avant celui de site.js */
@@ -30,7 +50,7 @@
   var sel=document.getElementById('langSel');if(!sel)return;
   var cur=document.documentElement.lang;
   if(cur==='en'){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value==='en')sel.selectedIndex=i;}}
-  var root=new URL(document.querySelector('base')?'../':'./',location.href);
+  var bs=document.querySelector('base'),root=new URL(bs?bs.getAttribute('href'):'./',location.href);
   document.addEventListener('change',function(e){
     if(e.target!==sel)return;var v=sel.value;
     if((v==='en'||v==='fr')&&alt[v]&&v!==cur){

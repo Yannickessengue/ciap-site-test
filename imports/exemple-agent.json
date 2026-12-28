@@ -1,12 +1,82 @@
 {
  "_note": "Exemple de fichier déposé par le CIAP Observatory Agent. Ne pas importer tel quel : données fictives de démonstration.",
  "evenements": [
-  {"titre": "Exemple — Journée d'étude (démonstration)", "type": "journee_etude", "organisateur": "Département de philosophie (exemple)",
-   "date_debut": "2027-03-12", "date_fin": null, "lieu": "Ville (exemple)", "pays": "Pays (exemple)", "modalite": "mixte", "langues": ["fr"],
-   "presentation": "Annonce de démonstration du circuit d'import.", "echeance": null,
-   "sources": [{"url": "https://example.org/annonce", "plateforme": "facebook", "capture_le": "2026-12-05"}],
-   "affiche": {"url": "https://example.org/affiche.jpg", "reproduction_autorisee": false},
-   "lien_inscription": null, "statut_evenement": "confirme", "date_verification": "2026-12-05"}
+  {
+   "titre": "Exemple — Journée d'étude (démonstration)",
+   "type": "journee_etude",
+   "organisateur": "Département de philosophie (exemple)",
+   "date_debut": "2027-03-12",
+   "date_fin": null,
+   "lieu": "Ville (exemple)",
+   "pays": "Pays (exemple)",
+   "modalite": "mixte",
+   "langues": [
+    "fr"
+   ],
+   "echeance": null,
+   "sources": [
+    {
+     "url": "https://example.org/annonce",
+     "plateforme": "facebook",
+     "capture_le": "2026-12-05"
+    }
+   ],
+   "affiche": {
+    "url": "https://example.org/affiche.jpg",
+    "reproduction_autorisee": false
+   },
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "date_verification": "2026-12-05",
+   "titre_original": "Exemple — Journée d'étude (démonstration)",
+   "resume_fr": "Annonce de démonstration du circuit d'import.",
+   "resume_en": "Demonstration announcement for the import workflow.",
+   "disciplines": [
+    "philosophie_africaine"
+   ],
+   "lien_officiel": "https://example.org/annonce",
+   "statut_validation": "valide",
+   "date_validation": "2026-12-27",
+   "valide_par": "modérateur (exemple)"
+  },
+  {
+   "titre": "Exemple — fiche non validée (démonstration)",
+   "type": "journee_etude",
+   "organisateur": "Département de philosophie (exemple)",
+   "date_debut": "2027-03-12",
+   "date_fin": null,
+   "lieu": "Ville (exemple)",
+   "pays": "Pays (exemple)",
+   "modalite": "mixte",
+   "langues": [
+    "fr"
+   ],
+   "echeance": null,
+   "sources": [
+    {
+     "url": "https://example.org/annonce",
+     "plateforme": "facebook",
+     "capture_le": "2026-12-05"
+    }
+   ],
+   "affiche": {
+    "url": "https://example.org/affiche.jpg",
+    "reproduction_autorisee": false
+   },
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "date_verification": "2026-12-05",
+   "titre_original": "Exemple — fiche non validée (démonstration)",
+   "resume_fr": "Annonce de démonstration du circuit d'import.",
+   "resume_en": "Demonstration announcement for the import workflow.",
+   "disciplines": [
+    "philosophie_africaine"
+   ],
+   "lien_officiel": "https://example.org/annonce",
+   "statut_validation": "a_valider",
+   "date_validation": null,
+   "valide_par": "modérateur (exemple)"
+  }
  ],
  "institutions": []
 }
