@@ -109,19 +109,22 @@ def ev_row(e):
             f'<span class="ev-s s-{e["statut_evenement"]}">{st}</span></a></li>')
 
 # La liste African Philosophy Diffusion est gérée hors du site : le site ne fait qu'y renvoyer.
+NOUVELLES_PRETES = False   # passer à True quand le formulaire Infomaniak est branché
 LISTE_URL = 'https://groups.google.com/g/african-philosophy-diffusion'   # adresse provisoire, à remplacer par celle de la liste
 LISTE_PRETE = False   # passer à True quand la liste existe à LISTE_URL
 LISTE_BTN = (f'<a class="btn red" href="{LISTE_URL}" target="_blank" rel="noopener">Rejoindre la liste African Philosophy Diffusion ' + ARROW + '</a>') if LISTE_PRETE else \
     (f'<a class="btn red" href="mailto:{MAIL}?subject=Inscription%20%C3%A0%20African%20Philosophy%20Diffusion">Demander mon inscription à la liste ' + ARROW + '</a>'
      f'<span class="note" style="display:block;margin-top:8px">Ouverture de la liste en cours. En attendant, écrivez à {MAIL}.</span>')
 
-DIF_FORM = '''<form class="dif-f" data-dif>
+DIF_FORM_ACTIF = '''<form class="dif-f" data-dif>
   <label class="sr" for="{id}">Adresse électronique</label>
   <input id="{id}" type="email" required placeholder="votre@courriel" autocomplete="email">
   <button class="btn dark" type="submit">S’abonner</button>
   <p class="cons fine">Gratuit. Désinscription en un clic ; adresse jamais cédée.</p>
   <p class="dif-ok" role="status" hidden>Les inscriptions ouvriront dès que l’outil d’envoi sera branché. Vous recevrez alors un courriel de confirmation.</p>
 </form>'''
+DIF_FORM_ATTENTE = '<p class="nouv-att" data-id="{id}">Abonnement bientôt ouvert. Pour être prévenu·e, écrivez à <a href="mailto:contact@ciapphilo.org?subject=Nouvelles%20du%20CIAP">contact@ciapphilo.org</a>.</p>'
+DIF_FORM = DIF_FORM_ACTIF if NOUVELLES_PRETES else DIF_FORM_ATTENTE
 
 def carte_obs():
     svg = (R / 'assets/carte-reseau.svg').read_text(encoding='utf-8')
@@ -245,7 +248,7 @@ def agenda():
               "eventStatus": "https://schema.org/" + {"annule": "EventCancelled", "reporte": "EventPostponed"}.get(e['statut_evenement'], "EventScheduled")}
         if e.get('date_debut'): ld['startDate'] = e['date_debut']
         if e.get('date_fin'): ld['endDate'] = e['date_fin']
-        main = phero(f'{TYPES.get(e["type"])} · {STATUT[e["statut_evenement"]][0]}', ital(esc(e['titre'])), esc(e['presentation']), '<a href="agenda.html">Agenda</a>') + f'''
+        main = phero(f'{TYPES.get(e["type"])} · {STATUT[e["statut_evenement"]][0]}', ital(esc(e['titre'])), ital(esc(e['presentation'])), '<a href="agenda.html">Agenda</a>') + f'''
 <section>
   <div class="wrap evp">
     <dl class="fiche"><dt>Dates</dt><dd>{esc(fperiode(e))}</dd><dt>Lieu</dt><dd>{esc(lieu)}</dd><dt>Organisateur</dt><dd>{ital(esc(e["organisateur"]))}</dd>
@@ -344,6 +347,10 @@ def anciennes():
         if p.name == 'revue.html':
             ld = {"@context": "https://schema.org", "@type": "Periodical", "name": "Conséquence", "url": SITE + "/revue.html", "inLanguage": ["fr", "en"], "publisher": {"@id": SITE + "/#ciap"}}
         if p.name == 'actualites.html': s = publications.actualites_html(s)
+        if p.name == 'espace-membres.html':
+            s = re.sub(r'<h3>Connexion</h3>.*?<p class="note">L’espace membres ouvrira prochainement\. En attendant, écrivez à contact@ciapphilo\.org\.</p>',
+                       '<h3>Ouverture prochaine</h3><p>L’espace membres ouvrira après l’Assemblée générale, une fois les statuts adoptés et les cotisations fixées par le bureau. Aucune connexion n’est possible pour le moment.</p>'
+                       '<p>Pour toute demande d’adhésion ou de document : <a href="mailto:contact@ciapphilo.org">contact@ciapphilo.org</a>.</p>', s, count=1, flags=re.S)
         if p.name == 'congres.html' and 'id="ethiopie-2032"' not in s:
             s = s.replace('<section class="eth-sec">', '<section class="eth-sec" id="ethiopie-2032">', 1)
         finir(s, p.name, ld=ld, noindex=(p.name == 'espace-membres.html'))

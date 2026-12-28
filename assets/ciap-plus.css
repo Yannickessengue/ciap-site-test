@@ -165,3 +165,4 @@ section:not([style]) .pb{background:var(--paper)}
 .fmbr:hover{background:var(--ocre);color:var(--ink)!important}
 .fbrand>div{display:flex;flex-direction:column;align-items:flex-start}
 @media (max-width:1320px){.menu a.mbr{margin-top:6px}}
+.nouv-att{background:#fff;padding:14px 16px;border-radius:4px;font-size:14.5px;margin:0 0 14px}

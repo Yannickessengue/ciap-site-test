@@ -174,6 +174,40 @@
      "par": "refonte PR 01"
     }
    ]
+  },
+  {
+   "id": "hommage-tanella-boni-toulouse-2027",
+   "titre": "Hommage à Tanella Boni",
+   "type": "autre",
+   "organisateur": "CIAP",
+   "date_debut": "2027-03-18",
+   "date_fin": null,
+   "date_texte": null,
+   "lieu": "Université Toulouse - Jean Jaurès, Toulouse",
+   "pays": "France",
+   "modalite": null,
+   "langues": [
+    "fr"
+   ],
+   "presentation": "Hommage à Tanella Boni (1954-2026), philosophe, poète et romancière, codirectrice de publication de Conséquence. Programme à venir.",
+   "echeance": null,
+   "sources": [
+    {
+     "url": "https://ciapphilo.org/index.html#hommage",
+     "libelle": "Hommage du CIAP à Tanella Boni"
+    }
+   ],
+   "lien_inscription": null,
+   "statut_evenement": "programme_a_venir",
+   "statut_publication": "publie",
+   "date_verification": "2026-12-28",
+   "historique": [
+    {
+     "date": "2026-12-28",
+     "action": "ajout (information du secrétariat)",
+     "par": "CIAP"
+    }
+   ]
   }
  ]
 }

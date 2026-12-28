@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:hommage-tanella-boni-toulouse-2027@ciapphilo.org
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270319
+SUMMARY:Hommage à Tanella Boni
+LOCATION:Université Toulouse - Jean Jaurès, Toulouse, France
+URL:https://ciapphilo.org/evenements/hommage-tanella-boni-toulouse-2027.html
+END:VEVENT
+END:VCALENDAR
