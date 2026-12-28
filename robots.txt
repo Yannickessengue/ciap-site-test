@@ -4,5 +4,6 @@ Disallow: /src/
 Disallow: /tools/
 Disallow: /imports/
 Disallow: /lettres/
+Disallow: /test-nouvelles.html
 
 Sitemap: https://ciapphilo.org/sitemap.xml
