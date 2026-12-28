@@ -51,7 +51,7 @@ def menu(name):
 
 # ------------------------------------------------------------------ en-tête : référencement
 ORG = {"@context": "https://schema.org", "@type": "Organization", "@id": SITE + "/#ciap", "name": "Conseil Inter-Africain de Philosophie",
-       "alternateName": ["CIAP", "Inter-African Council for Philosophy"], "url": SITE + "/", "logo": SITE + "/assets/logo-color.png",
+       "alternateName": ["CIAP", "Inter-African Council for Philosophy", "IACP"], "url": SITE + "/", "logo": SITE + "/assets/logo-color.png",
        "foundingDate": "1973-01-03", "foundingLocation": {"@type": "Place", "name": "Cotonou, Bénin"}, "email": MAIL,
        "sameAs": ["https://www.facebook.com/profile.php?id=61586312145628"]}
 
@@ -63,15 +63,24 @@ def seo(name, title, desc, ld=None, noindex=False):
             {"@type": "ListItem", "position": 1, "name": "Accueil", "item": SITE + "/"},
             {"@type": "ListItem", "position": 2, "name": html.unescape(re.sub(r'<[^>]+>', '', title.split(' — ')[0])), "item": url}]})
     return (f'<link rel="canonical" href="{url}">\n' + ('<meta name="robots" content="noindex, nofollow">\n' if noindex else '') +
-            f'<meta property="og:type" content="website"><meta property="og:site_name" content="CIAP — Conseil Inter-Africain de Philosophie">\n'
+            f'<meta property="og:type" content="website"><meta property="og:site_name" content="CIAP · IACP — Conseil Inter-Africain de Philosophie · Inter-African Council for Philosophy">\n'
             f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">\n'
             f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og-ciap.jpg"><meta property="og:locale" content="fr_FR">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
             + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in lds) +
             '<link rel="stylesheet" href="assets/ciap-plus.css">\n')
 
+NOM_FR, NOM_EN = 'Conseil Inter-Africain de Philosophie', 'Inter-African Council for Philosophy'
+def titre_bilingue(t, name):
+    if name == 'index.html': return f'CIAP · IACP — {NOM_FR} | {NOM_EN}'
+    if 'IACP' in t: return t
+    t = re.sub(r'\s+[—|·-]\s+(?:Agenda du )?CIAP$', '', t)
+    if re.search(r'\bCIAP\b', t): return re.sub(r'\bCIAP\b', 'CIAP (IACP)', t, count=1)
+    return t + ' — CIAP · IACP'
+
 def finir(s, name, title=None, desc=None, ld=None, noindex=False):
-    t = title or re.search(r'<title>(.*?)</title>', s).group(1)
+    title = titre_bilingue(html.unescape(title or re.search(r'<title>(.*?)</title>', s).group(1)), name)
+    t = title
     d = desc or (re.search(r'<meta name="description" content="(.*?)">', s) or [None, ''])[1]
     if title: s = re.sub(r'<title>.*?</title>', f'<title>{esc(title)}</title>', s)
     if desc: s = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{esc(desc)}">', s)
@@ -81,6 +90,9 @@ def finir(s, name, title=None, desc=None, ld=None, noindex=False):
     s = re.sub(r'(Suivre le CIAP sur Facebook</a>)(</div></div>)', lambda m: m.group(1) + f'<a class="fmbr" href="espace-membres.html">{LOCK}<span>Espace membres</span></a>' + m.group(2), s, count=1)
     s = s.replace('<span><a href="mentions-legales.html">Mentions légales</a>', '<span><a href="espace-membres.html">Espace membres</a> · <a href="mentions-legales.html">Mentions légales</a>', 1)
     s = s.replace('<section class="phero">', f'<section class="phero"><div class="ph-af" aria-hidden="true">{SILH}</div>', 1)
+    s = s.replace('<span class="tb-l">Conseil Inter-Africain de Philosophie — cofondé en 1973 par Paulin J. Hountondji</span>', '<span class="tb-l">Conseil Inter-Africain de Philosophie (CIAP) · <span lang="en">Inter-African Council for Philosophy (IACP)</span><span class="tb-f"> · cofondé en 1973 par Paulin J. Hountondji</span></span>', 1)
+    s = s.replace('<p>Conseil Inter-Africain de Philosophie<br>Inter-African Council for Philosophy<br>', '<p>Conseil Inter-Africain de Philosophie (CIAP)<br><span lang="en">Inter-African Council for Philosophy (IACP)</span><br>', 1)
+    s = s.replace('© 2026 Conseil Inter-Africain de Philosophie ·', '© 2026 Conseil Inter-Africain de Philosophie (CIAP) · <span lang="en">Inter-African Council for Philosophy (IACP)</span> ·', 1)
     s = s.replace('<script src="assets/site.js"></script>', '<script src="assets/site.js"></script>\n<script src="assets/ciap-plus.js"></script>')
     s = s.replace('<a href="espace-membres.html">Espace membres</a>', '<a class="tb-x" href="agenda.html">Agenda</a><a class="tb-x" href="diffusion.html">S’abonner aux annonces</a><a href="espace-membres.html">Espace membres</a>', 1)
     (R / name).parent.mkdir(parents=True, exist_ok=True)
@@ -312,7 +324,7 @@ def en_main(m): return m.replace('<a href="index.html">Accueil</a>', '<a href="i
 
 def agenda():
     nouvelle('agenda.html', 'Agenda scientifique — CIAP', 'Agenda des appels à contributions, colloques, conférences, séminaires, publications et bourses en philosophie africaine et en études africaines, résumés en français et en anglais.', agenda_main(False))
-    EN_MAIN['agenda.html'] = {'main': en_main(agenda_main(True)), '_title': 'Scientific calendar — CIAP', '_desc': 'Calendar of calls for papers, conferences, lectures, seminars, publications and grants in African philosophy and African studies, summarised in French and English.'}
+    EN_MAIN['agenda.html'] = {'main': en_main(agenda_main(True)), '_title': 'Scientific calendar — IACP · CIAP', '_desc': 'Calendar of calls for papers, conferences, lectures, seminars, publications and grants in African philosophy and African studies, summarised in French and English.'}
     for e in EVTS:
         lieu = lieu_de(e, False)
         if e.get('date_debut'):
@@ -330,7 +342,7 @@ def agenda():
         if e.get('date_fin'): ld['endDate'] = e['date_fin']
         name = f'evenements/{e["id"]}.html'
         nouvelle(name, f'{e["titre_original"]} — Agenda du CIAP', f'{e["titre_original"]} · {fperiode(e)} · {lieu}. {e.get("resume_fr") or ""}'[:300], fiche_main(e, False), ld=ld, depth=1)
-        EN_MAIN[name] = {'main': en_main(fiche_main(e, True)), '_title': f'{e["titre_original"]} — CIAP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
+        EN_MAIN[name] = {'main': en_main(fiche_main(e, True)), '_title': f'{e["titre_original"]} — IACP calendar', '_desc': f'{e["titre_original"]} · {fperiode(e, True)} · {lieu_de(e, True)}. {e.get("resume_en") or ""}'[:300]}
 
 # ------------------------------------------------------------------ African Philosophy Diffusion (FR et EN à égalité)
 # Le groupe Google est géré par le CIAP ; le site ne fait qu'y renvoyer (aucune donnée d'abonné ne passe par le site).
@@ -372,7 +384,7 @@ def diffusion_main(en):
   <div class="wrap">
     <div class="apd-hd"><h2>{L("Rejoindre la liste", "Join the list")}</h2><p class="lead">{L("Gratuite et ouverte à toutes et à tous, indépendante de l’adhésion au CIAP.", "Free and open to everyone, whether or not you are a CIAP member.")}</p></div>
     <div class="apd-acts">{acts}</div>
-    <div class="apd-mod"><img src="assets/logo-color.png" alt="CIAP" width="120" height="66" loading="lazy">
+    <div class="apd-mod"><img src="assets/logo-ciap-rouge.jpg" alt="CIAP – Conseil Inter-Africain de Philosophie" width="110" height="111" loading="lazy">
       <ul><li>{L("Toutes les annonces sont <b>modérées par le CIAP avant diffusion</b>.", "Every announcement is <b>moderated by CIAP before it is sent</b>.")}</li>
         <li>{L("Les adresses des abonnés ne sont <b>jamais rendues publiques</b>.", "Subscribers’ addresses are <b>never made public</b>.")}</li>
         <li>{L("Le groupe est <b>géré par le CIAP</b> (Conseil Inter-Africain de Philosophie).", "The group is <b>run by CIAP</b> (Inter-African Council for Philosophy).")}</li></ul></div>
@@ -416,7 +428,7 @@ def diffusion_main(en):
 def diffusion():
     nouvelle('diffusion.html', 'African Philosophy Diffusion — diffusion scientifique en philosophie africaine · CIAP',
              'Abonnez-vous à African Philosophy Diffusion, la liste modérée du CIAP : appels à contributions, colloques, séminaires, publications et bourses en philosophie africaine et en études africaines.', diffusion_main(False))
-    EN_MAIN['diffusion.html'] = {'main': en_main(diffusion_main(True)), '_title': 'African Philosophy Diffusion — scholarly announcements in African philosophy · CIAP',
+    EN_MAIN['diffusion.html'] = {'main': en_main(diffusion_main(True)), '_title': 'African Philosophy Diffusion — scholarly announcements in African philosophy · IACP',
                                  '_desc': 'Subscribe to African Philosophy Diffusion, CIAP’s moderated list: calls for papers, conferences, seminars, publications and grants in African philosophy and African studies.'}
 
 def observatoire():
@@ -476,6 +488,16 @@ def anciennes():
             s = re.sub(r'<h3>Connexion</h3>.*?<p class="note">L’espace membres ouvrira prochainement\. En attendant, écrivez à contact@ciapphilo\.org\.</p>',
                        '<h3>Ouverture prochaine</h3><p>L’espace membres ouvrira après l’Assemblée générale, une fois les statuts adoptés et les cotisations fixées par le bureau. Aucune connexion n’est possible pour le moment.</p>'
                        '<p>Pour toute demande d’adhésion ou de document : <a href="mailto:contact@ciapphilo.org">contact@ciapphilo.org</a>.</p>', s, count=1, flags=re.S)
+        if p.name == 'statuts.html':
+            s = re.sub(r'(<section class="phero">.*?</section>)', lambda m: m.group(1) + '''
+<section id="denomination">
+  <div class="wrap two">
+    <div><div class="eyebrow">Projet de statuts · Dénomination</div><h2>Un nom, <em>deux langues</em></h2>
+      <p class="lead">« Il est constitué, entre les personnes morales et physiques adhérant aux présents statuts, une association dénommée Conseil inter-africain de philosophie, en abrégé CIAP, et en anglais Inter-African Council for Philosophy (IACP). »</p></div>
+    <div lang="en"><div class="eyebrow">Draft statutes · Name</div><h2>One name, <em>two languages</em></h2>
+      <p class="lead">“An association named Conseil inter-africain de philosophie, abbreviated CIAP, and in English Inter-African Council for Philosophy (IACP), is hereby established between the legal entities and natural persons adhering to these statutes.”</p></div>
+  </div>
+</section>''', s, count=1, flags=re.S)
         if p.name == 'congres.html' and 'id="ethiopie-2032"' not in s:
             s = s.replace('<section class="eth-sec">', '<section class="eth-sec" id="ethiopie-2032">', 1)
         finir(s, p.name, ld=ld, noindex=(p.name == 'espace-membres.html'))

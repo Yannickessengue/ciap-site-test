@@ -14,7 +14,7 @@ COMMUN = {
  "Éthiopie 2032": "Ethiopia 2032", "Publications &amp; recherches": "Publications &amp; research", "Manuel interafricain": "Inter-African Textbook",
  "Proposer un projet de recherche": "Submit a research project", "Enseignement": "Teaching", "Mémoire": "Memory", "Espace Hountondji": "Hountondji Space",
  "Hommage à Tanella Boni": "Tribute to Tanella Boni", "Cotonou 2025 en images": "Cotonou 2025 in pictures", "Adhérer": "Join",
- "Langue / Language": "Language / Langue", "Choisir la langue": "Choose a language", "Facebook du CIAP": "CIAP on Facebook", "CIAP, accueil": "CIAP, home",
+ "Langue / Language": "Language / Langue", "Choisir la langue": "Choose a language", "Facebook du CIAP": "CIAP on Facebook", "CIAP, accueil": "IACP, home",
  "Pour une fédération africaine de la philosophie": "Towards an African federation of philosophy", "Suivre le CIAP sur Facebook": "Follow CIAP on Facebook",
  "Activités": "Activities", "Actualités &amp; agenda": "News &amp; calendar", "Cap Tokyo 2028": "Road to Tokyo 2028", "Revue Conséquence": "<i>Conséquence</i> journal",
  "Secrétariat général": "General secretariat", "Le réseau du CIAP": "The CIAP network",
@@ -174,6 +174,7 @@ PAGES = {
  "Congrès mondial de philosophie.": "World Congress of Philosophy.",
 },
 "tokyo-2028.html": {
+ 'The relaunch of the Inter-African Council for Philosophy (CIAP) was born at the World Congress of Philosophy in Rome in 2024. Together with the African Philosophy Society, CIAP invites African national philosophical associations to register, prepare joint panels and roundtables, and strengthen the African presence at the 26th World Congress of Philosophy in Tokyo (16–23 August 2028).': 'The relaunch of the Inter-African Council for Philosophy (CIAP) was born at the World Congress of Philosophy in Rome in 2024. Together with the African Philosophy Society, CIAP invites African national philosophical associations to register, prepare joint panels and roundtables, and strengthen the African presence at the 26th World Congress of Philosophy in Tokyo (16–23 August 2028).',
  "_title": "Road to Tokyo 2028 — CIAP", "_desc": "26th World Congress of Philosophy, University of Tokyo, 16–23 August 2028: theme, dates, fees, official links and CIAP’s roadmap for a federated African presence.",
  "Congrès mondial de philosophie": "World Congress of Philosophy", "Cap sur": "Road to",
  "Philosophy: A Place for Open Dialogue — Université de Tokyo, 16 – 23 août 2028. Préparer une présence africaine fédérée au Congrès mondial.":

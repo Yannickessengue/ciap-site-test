@@ -19,6 +19,18 @@ def alternates(name):
     return (f'<link rel="alternate" hreflang="fr" href="{url(name, False)}">\n<link rel="alternate" hreflang="en" href="{url(name, True)}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{url(name, False)}">\n')
 
+# Nom officiel en anglais (statuts) : Inter-African Council for Philosophy, en abrégé IACP.
+def iacp(t): return re.sub(r'(?<!du )(?<!du <i>)\bCIAP\b', 'IACP', t)
+HABILLAGE = [
+ ('<span class="tb-l">Conseil Inter-Africain de Philosophie (CIAP) · <span lang="en">Inter-African Council for Philosophy (IACP)</span><span class="tb-f"> · cofondé en 1973 par Paulin J. Hountondji</span></span>',
+  '<span class="tb-l">Inter-African Council for Philosophy (IACP) · <span lang="fr">Conseil Inter-Africain de Philosophie (CIAP)</span><span class="tb-f"> · co-founded in 1973 by Paulin J. Hountondji</span></span>'),
+ ('<p>Conseil Inter-Africain de Philosophie (CIAP)<br><span lang="en">Inter-African Council for Philosophy (IACP)</span><br>',
+  '<p>Inter-African Council for Philosophy (IACP)<br><span lang="fr">Conseil Inter-Africain de Philosophie (CIAP)</span><br>'),
+ ('© 2026 Conseil Inter-Africain de Philosophie (CIAP) · <span lang="en">Inter-African Council for Philosophy (IACP)</span> ·',
+  '© 2026 Inter-African Council for Philosophy (IACP) · <span lang="fr">Conseil Inter-Africain de Philosophie (CIAP)</span> ·'),
+]
+TITRE_ACCUEIL = 'IACP · CIAP — Inter-African Council for Philosophy | Conseil Inter-Africain de Philosophie'
+
 def traduire(name):
     fr = (R / name).read_text(encoding='utf-8')
     global EN
@@ -34,9 +46,10 @@ def traduire(name):
         k = t.strip()
         if k in d:
             lead = t[:len(t) - len(t.lstrip())]; trail = t[len(t.rstrip()):]
-            return a + lead + d[k] + trail + b
+            return a + lead + iacp(d[k]) + trail + b
         return m.group(0)
     head, body = fr.split('</head>', 1)
+    for a_, b_ in HABILLAGE: body = body.replace(a_, b_)
     # textes entre balises, hors scripts et svg
     parts = re.split(r'(<script.*?</script>|<style.*?</style>)', body, flags=re.S)
     def tr(t):
@@ -46,6 +59,7 @@ def traduire(name):
         if 'main' in x and '<main id="top">' in parts[i]:
             # contenu anglais déjà écrit : on ne traduit que l'habillage (les titres originaux restent intacts)
             a, rest = parts[i].split('<main id="top">', 1); m, b = rest.split('</main>', 1)
+            m = re.sub(r'(>)([^<>]+)(<)', lambda z: z.group(1) + iacp(z.group(2)) + z.group(3), m)
             parts[i] = tr(a) + '<main id="top">' + m + '</main>' + tr(b)
         else: parts[i] = tr(parts[i])
     body = ''.join(parts)
@@ -59,7 +73,7 @@ def traduire(name):
         return m.group(0)
     body = re.sub(r'href="([^":]+?)"', rep_href, body)
     body = body.replace('<option value="en">', '<option value="en" selected>', 1)
-    t, dsc = d['_title'], d['_desc']
+    t, dsc = (TITRE_ACCUEIL if name == 'index.html' else iacp(d['_title'])), iacp(d['_desc'])
     head = re.sub(r'\n?<base href="[^"]*">', '', head)
     head = head.replace('<html lang="fr">', '<html lang="en">').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="' + '../' * (name.count('/') + 1) + '">', 1)
     head = re.sub(r'<title>.*?</title>', f'<title>{html.escape(t)}</title>', head, flags=re.S)

@@ -197,3 +197,7 @@ section:not([style]) .pb{background:var(--paper)}
 .resumes h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px}
 @media (max-width:700px){.resumes{grid-template-columns:1fr}}
 .two .evs a{grid-template-columns:1fr;gap:6px}.two .ev-s{justify-self:start}
+/* barre du haut : nom officiel bilingue (CIAP · IACP) */
+.topbar .tb-l{font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topbar .tb-r a{white-space:nowrap}
+@media (max-width:1700px){.topbar .tb-f{display:none}}
