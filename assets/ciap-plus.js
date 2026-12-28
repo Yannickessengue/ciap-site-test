@@ -12,8 +12,6 @@
     hs.addEventListener('focusin',function(){clearInterval(t)});
     go(0);run();
   }
-  document.querySelectorAll('form[data-dif]').forEach(function(f){f.addEventListener('submit',function(e){
-    e.preventDefault();var ok=f.querySelector('.dif-ok');ok.hidden=false;});});
   var pf=document.getElementById('pf');
   if(pf)pf.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(pf),b=(pf.dataset.pre||'Annonce proposée via ciapphilo.org')+'\n\n';
     pf.querySelectorAll('label').forEach(function(l){var x=l.querySelector('input,select,textarea');if(x&&x.name)b+=l.firstChild.textContent.replace('*','').trim()+' : '+(d.get(x.name)||'')+'\n';});

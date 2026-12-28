@@ -3,6 +3,11 @@
 # Un texte absent du dictionnaire reste en français (c'est voulu pour les textes signés, comme l'hommage d'Abel Kouvouama).
 
 COMMUN = {
+ # formulaire Nouvelles du CIAP (Infomaniak)
+ "Adresse électronique *": "Email address *", "votre@courriel": "your@email", "S’abonner": "Subscribe", "← Retour": "← Back",
+ "Inscription enregistrée. Un courriel de confirmation vous a été envoyé : vérifiez votre boîte de réception.": "Subscription recorded. A confirmation email has been sent to you: please check your inbox.",
+ "Votre adresse sert uniquement à vous envoyer la lettre institutionnelle du CIAP. Désinscription à tout moment par le lien présent dans chaque message.": "Your address is used only to send you the IACP institutional newsletter. Unsubscribe at any time with the link in every message.",
+ "La lettre d’information du Conseil.": "The Council’s newsletter.",
  # barre du haut, menu, pied de page
  "Conseil Inter-Africain de Philosophie — cofondé en 1973 par Paulin J. Hountondji": "Inter-African Council for Philosophy — co-founded in 1973 by Paulin J. Hountondji",
  "Agenda": "Calendar", "S’abonner aux annonces": "Get the announcements", "Espace membres": "Members’ area",

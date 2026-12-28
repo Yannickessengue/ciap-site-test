@@ -121,21 +121,34 @@ def ev_row(e):
             f'<span class="ev-s s-{e["statut_evenement"]}">{st}</span></a></li>')
 
 # La liste African Philosophy Diffusion est gérée hors du site : le site ne fait qu'y renvoyer.
-NOUVELLES_PRETES = False   # passer à True quand le formulaire Infomaniak est branché
+NOUVELLES_PRETES = True   # formulaire Infomaniak branché le 28 déc. 2026
 LISTE_URL = 'https://groups.google.com/g/african-philosophy-diffusion'
 LISTE_PRETE = True   # groupe Google créé, modéré et testé (28 déc. 2026)
 LISTE_BTN = (f'<a class="btn red" href="{LISTE_URL}" target="_blank" rel="noopener">S’abonner à la liste ' + ARROW + '</a>'
              '<a class="btn dark" href="mailto:african-philosophy-diffusion+subscribe@googlegroups.com">S’abonner par e-mail</a>')
 
-DIF_FORM_ACTIF = '''<form class="dif-f" data-dif>
-  <label class="sr" for="{id}">Adresse électronique</label>
-  <input id="{id}" type="email" required placeholder="votre@courriel" autocomplete="email">
-  <button class="btn dark" type="submit">S’abonner</button>
-  <p class="cons fine">Gratuit. Désinscription en un clic ; adresse jamais cédée.</p>
-  <p class="dif-ok" role="status" hidden>Les inscriptions ouvriront dès que l’outil d’envoi sera branché. Vous recevrez alors un courriel de confirmation.</p>
+# Formulaire Nouvelles du CIAP : code d'intégration de l'outil Newsletter d'Infomaniak (formulaire n° 28294),
+# repris tel quel pour les champs, la clé, l'anti-robot (ALTCHA) et les scripts ; seule l'apparence suit le site.
+# Si le formulaire est modifié dans le Manager Infomaniak, recopier ici la nouvelle valeur de "key".
+INF_KEY = 'eyJpdiI6IkdZTUZNRDV2SHYzdXMrWmd0MURFa3ZkVnBaMlg3WU83S3RaUVloaktvbzA9IiwibWFjIjoiZGE2ODg3YWNmOWIwNjVlNDc5YTkwMTgxOTVkZTZhNzg5MjNiZjM0MWZlMWUwNDQ4YWZlOGY3MzA1ZDA1NmI4OSIsInZhbHVlIjoiaGpsZjk1SHJhczdzaTVTOXZZMzZOaEVVVnFVUGx6dmlKeGlJNE1UV01kQT0ifQ=='
+INF_V = '1798459200'
+def nouv_form(id, en=False):
+    L = (lambda f, n: n) if en else (lambda f, n: f)
+    return f'''<form method="post" action="https://newsletter.infomaniak.com/v3/api/1/newsletters/webforms/28294/submit" class="inf-form nouv-f"><input type="text" name="inf_email_check" autocomplete="off" tabindex="-1" aria-hidden="true" style="display:none"><input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><input type="hidden" name="key" value="{INF_KEY}"><input type="hidden" name="webform_id" value="28294">
+<div class="inf-main_caeb849de01d6c60e5eefb19f3719471">
+  <div class="inf-success" style="display:none"><p class="nouv-ok">{L("Inscription enregistrée. Un courriel de confirmation vous a été envoyé : vérifiez votre boîte de réception.", "Subscription recorded. A confirmation email has been sent to you: please check your inbox.")}</p><p><a href="#" class="inf-btn lk">{L("← Retour", "← Back")}</a></p></div>
+  <div class="inf-content">
+    <div class="inf-input inf-input-text"><label for="{id}">{L("Adresse électronique", "Email address")} *</label><input id="{id}" type="email" name="inf[1]" data-inf-meta="1" data-inf-error="" required="required" autocomplete="email" placeholder="{L("votre@courriel", "your@email")}"></div>
+    <script src="https://newsletter.infomaniak.com/v3/static/mcaptcha/altcha.min.js?v={INF_V}" type="module"></script>
+    <altcha-widget hidelogo hidefooter floating challengeurl="https://newsletter.infomaniak.com/v3/altcha-challenge"></altcha-widget>
+    <script src="https://newsletter.infomaniak.com/v3/static/mcaptcha/altcha-index.js?v={INF_V}" defer></script>
+    <script src="https://newsletter.infomaniak.com/v3/static/webform_index.js?v={INF_V}"></script>
+    <div class="inf-submit"><input type="submit" class="btn dark" value="{L("S’abonner", "Subscribe")}"></div>
+    <p class="inf-rgpd fine">{L("Votre adresse sert uniquement à vous envoyer la lettre institutionnelle du CIAP. Désinscription à tout moment par le lien présent dans chaque message.", "Your address is used only to send you the IACP institutional newsletter. Unsubscribe at any time with the link in every message.")}</p>
+  </div>
+</div>
 </form>'''
-DIF_FORM_ATTENTE = '<p class="nouv-att" data-id="{id}">Abonnement bientôt ouvert. Pour être prévenu·e, écrivez à <a href="mailto:contact@ciapphilo.org?subject=Nouvelles%20du%20CIAP">contact@ciapphilo.org</a>.</p>'
-DIF_FORM = DIF_FORM_ACTIF if NOUVELLES_PRETES else DIF_FORM_ATTENTE
+DIF_FORM = nouv_form if NOUVELLES_PRETES else (lambda id, en=False: DIF_FORM_ATTENTE.format(id=id))
 
 def carte_obs():
     svg = (R / 'assets/carte-reseau.svg').read_text(encoding='utf-8')
@@ -211,7 +224,7 @@ def accueil():
     <div><div class="eyebrow">African Philosophy Diffusion</div><h2 id="dif-h">Diffusion scientifique <em>en philosophie africaine</em></h2>
       <p>La liste d’annonces du CIAP, modérée avant chaque envoi : appels à contributions, colloques, séminaires, publications et bourses, en français et en anglais, directement dans votre messagerie.</p>
       <div class="cta2" style="margin:22px 0 0">{LISTE_BTN}</div></div>
-    <div class="nouv"><h3><i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil.</p>{DIF_FORM.format(id="em-acc")}<a class="lk" href="diffusion.html">Tout sur la liste →</a></div>
+    <div class="nouv"><h3><i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil.</p>{DIF_FORM("em-acc")}<a class="lk" href="diffusion.html">Tout sur la liste →</a></div>
   </div>
 </section>
 <section class="evobs" aria-labelledby="ev-h">
@@ -423,7 +436,7 @@ def diffusion_main(en):
 </section>
 <section style="background:var(--paper)">
   <div class="wrap"><div class="nouv box"><h3>{L("Et les <i>Nouvelles du CIAP</i>", "And <i>Nouvelles du CIAP</i>")}</h3><p>{L("Un service distinct de la liste : la lettre d’information du Conseil (vie du CIAP, revue <i>Conséquence</i>, rendez-vous).", "A separate service from the list: the Council’s newsletter (CIAP news, <i>Conséquence</i> journal, events).")}</p>
-    {DIF_FORM.format(id="em-dif") if not en else '<p class="nouv-att">Subscriptions open soon. To be notified, write to <a href="mailto:contact@ciapphilo.org?subject=Nouvelles%20du%20CIAP">contact@ciapphilo.org</a>.</p>'}</div></div>
+    {DIF_FORM("em-dif", en)}</div></div>
 </section>'''
 
 def diffusion():

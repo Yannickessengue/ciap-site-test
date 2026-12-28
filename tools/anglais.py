@@ -54,18 +54,19 @@ def traduire(name):
     head, body = fr.split('</head>', 1)
     for a_, b_ in HABILLAGE: body = body.replace(a_, b_)
     # textes entre balises, hors scripts et svg
-    parts = re.split(r'(<script.*?</script>|<style.*?</style>)', body, flags=re.S)
+    def hors_scripts(t, f):
+        ps = re.split(r'(<script.*?</script>|<style.*?</style>)', t, flags=re.S)
+        return ''.join(f(p) if i % 2 == 0 else p for i, p in enumerate(ps))
     def tr(t):
         t = re.sub(r'(>)([^<>]+)(<)', rep_text, t)
-        return re.sub(r'((?:alt|aria-label|title|placeholder)=")([^"]+)(")', rep_text, t)
-    for i in range(0, len(parts), 2):
-        if 'main' in x and '<main id="top">' in parts[i]:
-            # contenu anglais déjà écrit : on ne traduit que l'habillage (les titres originaux restent intacts)
-            a, rest = parts[i].split('<main id="top">', 1); m, b = rest.split('</main>', 1)
-            m = re.sub(r'(>)([^<>]+)(<)', lambda z: z.group(1) + iacp(z.group(2)) + z.group(3), m)
-            parts[i] = tr(a) + '<main id="top">' + m + '</main>' + tr(b)
-        else: parts[i] = tr(parts[i])
-    body = ''.join(parts)
+        return re.sub(r'((?:alt|aria-label|title|placeholder|value)=")([^"]+)(")', rep_text, t)
+    if 'main' in x:
+        # contenu anglais déjà écrit : on ne traduit que l'habillage (les titres originaux restent intacts)
+        pre, rest = body.split('<main id="top">', 1); m, post = rest.split('</main>', 1)
+        m = hors_scripts(m, lambda t: re.sub(r'(>)([^<>]+)(<)', lambda z: z.group(1) + iacp(z.group(2)) + z.group(3), t))
+        body = hors_scripts(pre, tr) + '<main id="top">' + m + '</main>' + hors_scripts(post, tr)
+    else:
+        body = hors_scripts(body, tr)
     body = body.replace('<sup>e</sup>', '<sup>th</sup>').replace('<sup>er</sup>', '<sup>st</sup>')
     # liens : vers les pages anglaises quand elles existent, ancres internes de la page
     def rep_href(m):
