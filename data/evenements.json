@@ -257,6 +257,59 @@
    ],
    "lien_officiel": "https://ciapphilo.org/index.html#hommage",
    "statut_validation": "valide"
+  },
+  {
+   "id": "ecas-2027-african-prisms-lisbonne",
+   "titre": "ECAS2027 — 11th European Conference of African Studies: African Prisms",
+   "titre_original": "ECAS2027 — 11th European Conference of African Studies: African Prisms",
+   "type": "colloque",
+   "organisateur": "AEGIS (Africa-Europe Group for Interdisciplinary Studies) et Centre for International Studies (CEI-Iscte)",
+   "date_debut": "2027-06-30",
+   "date_fin": "2027-07-03",
+   "date_texte": null,
+   "lieu": "Iscte – Instituto Universitário de Lisboa, Lisbonne",
+   "pays": "Portugal",
+   "modalite": "presentiel",
+   "langues": [
+    "en",
+    "fr",
+    "pt"
+   ],
+   "presentation": "11e Conférence européenne des études africaines, sur le thème « African Prisms ». Appel à communications ouvert jusqu’au 4 janvier 2027 : propositions déposées en ligne (titre, résumé court et résumé long de 250 mots au plus). Langue de travail : anglais ; panels en français ou en portugais possibles, après accord des responsables de panel.",
+   "resume_fr": "11e Conférence européenne des études africaines, sur le thème « African Prisms ». Appel à communications ouvert jusqu’au 4 janvier 2027 : propositions déposées en ligne (titre, résumé court et résumé long de 250 mots au plus). Langue de travail : anglais ; panels en français ou en portugais possibles, après accord des responsables de panel.",
+   "resume_en": "11th European Conference of African Studies, on the theme “African Prisms”. Call for papers open until 4 January 2027: proposals submitted online (title, short abstract and long abstract of up to 250 words). Working language: English; panels in French or Portuguese are possible with the convenors’ agreement.",
+   "disciplines": [
+    "etudes_africaines",
+    "interdisciplinaire"
+   ],
+   "echeance": "2027-01-04",
+   "sources": [
+    {
+     "url": "https://www.ecasconference.org/2027/call-for-papers/",
+     "libelle": "ECAS2027 — Call for papers (site officiel)",
+     "libelle_en": "ECAS2027 — Call for papers (official website)"
+    },
+    {
+     "url": "https://www.ecasconference.org/2027/",
+     "libelle": "ECAS2027 — site officiel",
+     "libelle_en": "ECAS2027 — official website"
+    }
+   ],
+   "lien_officiel": "https://www.ecasconference.org/2027/call-for-papers/",
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "statut_publication": "publie",
+   "statut_validation": "valide",
+   "date_validation": "2026-12-28",
+   "valide_par": "CIAP (consigne du 28 décembre 2026)",
+   "date_verification": "2026-12-28",
+   "historique": [
+    {
+     "date": "2026-12-28",
+     "action": "ajout depuis le site officiel ECAS2027",
+     "par": "secrétariat (veille)"
+    }
+   ]
   }
  ]
 }

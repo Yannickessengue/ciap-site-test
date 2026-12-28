@@ -18,6 +18,10 @@ def fperiode(e, en=False):
     if not b or a == b: return fdate(a, en)
     if a[:7] == b[:7]:
         return (f'{MONTHS[int(a[5:7])-1]} {int(a[8:])}–{int(b[8:])}, {a[:4]}' if en else f'{int(a[8:])}–{int(b[8:])} {MOIS[int(a[5:7])-1]} {a[:4]}')
+    if a[:4] == b[:4]:
+        ja, jb = int(a[8:]), int(b[8:])
+        if en: return f'{MONTHS[int(a[5:7])-1]} {ja} – {MONTHS[int(b[5:7])-1]} {jb}, {a[:4]}'
+        return f'{ja}{"er" if ja == 1 else ""} {MOIS[int(a[5:7])-1]} – {jb}{"er" if jb == 1 else ""} {MOIS[int(b[5:7])-1]} {a[:4]}'
     return f'{fdate(a, en)} – {fdate(b, en)}'
 
 STATUT = {'confirme': ('Confirmé', 'Confirmed'), 'en_preparation': ('En préparation', 'In preparation'),
@@ -59,3 +63,26 @@ PAYS_EN = {'Afrique du Sud': 'South Africa', 'Algérie': 'Algeria', 'Angola': 'A
   'États-Unis': 'United States', 'Royaume-Uni': 'United Kingdom', 'Allemagne': 'Germany', 'Italie': 'Italy', 'Espagne': 'Spain', 'Portugal': 'Portugal',
   'Japon': 'Japan', 'Chine': 'China', 'Inde': 'India', 'En ligne': 'Online'}
 def pays(p, en=False): return (PAYS_EN.get(p, p) if en else p) if p else ''
+
+# régions de l'agenda (filtre) : d'après le pays, ou le champ "region" de la fiche
+REGIONS = {'ouest': ('Afrique de l’Ouest', 'West Africa'), 'centre': ('Afrique centrale', 'Central Africa'), 'est': ('Afrique de l’Est et Corne', 'East Africa and the Horn'),
+           'australe': ('Afrique australe', 'Southern Africa'), 'nord': ('Afrique du Nord et Maghreb', 'North Africa and the Maghreb'),
+           'ocean_indien': ('Madagascar et océan Indien', 'Madagascar and the Indian Ocean'), 'europe': ('Europe', 'Europe'),
+           'ameriques': ('Amériques et Caraïbes', 'Americas and the Caribbean'), 'asie': ('Asie', 'Asia'), 'en_ligne': ('En ligne', 'Online'),
+           'plusieurs': ('Plusieurs régions', 'Several regions')}
+_R = {'ouest': 'Bénin Burkina Faso Cap-Vert Côte d’Ivoire Gambie Ghana Guinée Guinée-Bissau Liberia Mali Mauritanie Niger Nigeria Sénégal Sierra Leone Togo',
+      'centre': 'Cameroun Centrafrique Congo RD Congo Gabon Guinée équatoriale Sao Tomé-et-Principe Tchad Burundi Rwanda Angola',
+      'est': 'Djibouti Érythrée Éthiopie Kenya Ouganda Somalie Soudan Soudan du Sud Tanzanie',
+      'australe': 'Afrique du Sud Botswana Eswatini Lesotho Malawi Mozambique Namibie Zambie Zimbabwe',
+      'nord': 'Algérie Égypte Libye Maroc Tunisie', 'ocean_indien': 'Madagascar Maurice Comores Seychelles',
+      'europe': 'France Belgique Suisse Royaume-Uni Allemagne Italie Espagne Portugal', 'ameriques': 'Haïti Brésil Canada États-Unis', 'asie': 'Japon Chine Inde'}
+PAYS_REGION = {}
+for _k, _v in _R.items():
+    for _p in sorted(PAYS_EN, key=len, reverse=True):
+        if _p in _v and _p not in PAYS_REGION: PAYS_REGION[_p] = _k
+def region_de(e):
+    if e.get('region'): return e['region']
+    if e.get('pays'): return PAYS_REGION.get(e['pays'], '')
+    if (e.get('lieu') or '').startswith('En ligne') or e.get('modalite') == 'en_ligne': return 'en_ligne'
+    if 'diaspora' in (e.get('lieu') or ''): return 'plusieurs'
+    return ''

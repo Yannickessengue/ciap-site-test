@@ -31,13 +31,28 @@
       p.addEventListener('click',function(e){if(e.pointerType==='touch'||e.pointerType==='pen'){if(cur!==p){show(p);return;}}location.href=hm.dataset.href;});
       p.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();location.href=hm.dataset.href;}});});
   });
+  /* adhésion : manifestation d'intérêt envoyée par la messagerie */
+  var mi=document.getElementById('mi');
+  if(mi)mi.addEventListener('submit',function(e){e.preventDefault();var d=new FormData(mi),en=document.documentElement.lang==='en';
+    var b=(en?'Expression of interest submitted via ciapphilo.org':'Manifestation d’intérêt envoyée depuis ciapphilo.org')+'\n\n';
+    mi.querySelectorAll('label[for]').forEach(function(l){var x=document.getElementById(l.getAttribute('for'));if(x&&x.name)b+=l.textContent.trim()+' : '+(d.get(x.name)||'')+'\n';});
+    b=(d.get('qui')||'')+'\n'+b;
+    location.href='mailto:'+mi.dataset.to+'?subject='+encodeURIComponent((en?'Expression of interest — ':'Manifestation d’intérêt — ')+(d.get('institution')||d.get('nom')||''))+'&body='+encodeURIComponent(b);});
+  /* dates limites : compte à rebours, échéances passées retirées */
+  (function(){var auj=new Date().toISOString().slice(0,10),en=document.documentElement.lang==='en';
+    document.querySelectorAll('.dl li').forEach(function(li){var e=li.dataset.e;if(e<auj){li.remove();return;}
+      var j=Math.round((new Date(e)-new Date(auj))/864e5),x=li.querySelector('.dl-j');
+      x.textContent=j===0?(en?'Today':'Aujourd’hui'):(en?j+(j>1?' days left':' day left'):'J-'+j);if(j<=7)x.classList.add('urg');});
+    document.querySelectorAll('.ev-e[data-e]').forEach(function(x){if(x.dataset.e<auj)x.classList.add('past');});
+    var dl=document.querySelector('.dl');if(dl&&!dl.querySelector('li'))dl.remove();})();
   /* agenda : filtres par période, pays, langue, discipline, type et modalité */
   var agf=document.getElementById('agf'),evl=document.getElementById('evl');
   if(agf&&evl){
     var items=[].slice.call(evl.children),n=document.getElementById('agn'),vide=document.getElementById('agv');
     function iso(d){return d.toISOString().slice(0,10)}
     function filtrer(){
-      var v={};agf.querySelectorAll('select').forEach(function(s){v[s.dataset.f]=s.value});
+      var v={};agf.querySelectorAll('select,input').forEach(function(s){v[s.dataset.f]=s.value});
+      var q=(v.q||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
       var now=new Date(),auj=iso(now),k=0;
       items.forEach(function(li){
         var d=li.dataset.d,f=li.dataset.f||d,ok=true,p=v.per;
@@ -45,6 +60,9 @@
         else if(p==='passe')ok=!!f&&f<auj;
         else if(p&&p!=='tout'){var lim=iso(new Date(now.getTime()+(+p)*864e5));ok=!!d&&f>=auj&&d<=lim;}
         if(ok&&v.p)ok=li.dataset.p===v.p;
+        if(ok&&v.r)ok=li.dataset.r===v.r;
+        if(ok&&v.s)ok=v.s==='ouvert'?(!!li.dataset.e&&li.dataset.e>=auj):li.dataset.s===v.s;
+        if(ok&&q)ok=q.split(/\s+/).every(function(w){return li.dataset.q.normalize('NFD').replace(/[\u0300-\u036f]/g,'').indexOf(w)>-1});
         if(ok&&v.l)ok=(' '+li.dataset.l+' ').indexOf(' '+v.l+' ')>-1;
         if(ok&&v.di)ok=(' '+li.dataset.di+' ').indexOf(' '+v.di+' ')>-1;
         if(ok&&v.t)ok=li.dataset.t===v.t;
@@ -52,7 +70,8 @@
         li.hidden=!ok;if(ok)k++;});
       if(n)n.textContent=k+' '+(k>1?n.dataset.pl:n.dataset.un);
       if(vide)vide.hidden=k>0;}
-    agf.addEventListener('change',filtrer);
+    agf.addEventListener('change',filtrer);agf.addEventListener('input',filtrer);
+    agf.addEventListener('submit',function(e){e.preventDefault()});
     agf.addEventListener('reset',function(){setTimeout(filtrer,0)});
     filtrer();}
 })();

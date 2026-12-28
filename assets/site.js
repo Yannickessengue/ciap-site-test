@@ -32,14 +32,15 @@ var now=new Date(), filt='all';
 function esc(s){return s.replace(/[&<>]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;'}[c]})}
 function render(){
   var h='',cur='';
+  var EN=document.documentElement.lang==='en',RUB_EN={'Ouverture':'Opening','Hommages à Paulin Hountondji':'Tributes to Paulin Hountondji','Dialogues critiques et fécondité conceptuelle':'Critical dialogues and conceptual fruitfulness','Paulin Hountondji : un « combat pour le sens »':'Paulin Hountondji: a “struggle for meaning”','Recensions':'Reviews'};
   ARTICLES.forEach(function(x,i){
     var open=x.libre||now>=fin;
     if(filt==='open'&&!open||filt==='emb'&&open)return;
-    if(x.r!==cur){cur=x.r;h+='<div class="rub">'+esc(cur)+'</div>';}
+    if(x.r!==cur){cur=x.r;h+='<div class="rub">'+esc(EN&&RUB_EN[cur]||cur)+'</div>';}
     var acc=open
-      ?'<span class="chip open">'+unl+'Libre accès</span>'+(x.pdf?'<a href="'+x.pdf+'" target="_blank" rel="noopener">Lire le PDF</a>':'<span class="d">PDF à venir</span>')
-      :'<span class="chip emb">'+lock+'Embargo</span><button data-i="'+i+'">Demander l’accès</button>';
-    h+='<div class="art"><div><div class="t">'+esc(x.t)+'</div><div class="a">'+esc(x.a)+'<i>p. '+x.p+' · '+x.l+'</i></div></div><div class="acc">'+acc+'</div></div>';
+      ?'<span class="chip open">'+unl+(EN?'Open access':'Libre accès')+'</span>'+(x.pdf?'<a href="'+x.pdf+'" target="_blank" rel="noopener">'+(EN?'Read the PDF':'Lire le PDF')+'</a>':'<span class="d">'+(EN?'PDF to come':'PDF à venir')+'</span>')
+      :'<span class="chip emb">'+lock+'Embargo</span><button data-i="'+i+'">'+(EN?'Request access':'Demander l’accès')+'</button>';
+    h+='<div class="art"><div><div class="t">'+esc(x.t)+'</div><div class="a">'+esc(x.a)+' <span class="sep">· </span><i>p. '+x.p+' · '+x.l+'</i></div></div><div class="acc">'+acc+'</div></div>';
   });
   document.getElementById('toc').innerHTML=h;
 }

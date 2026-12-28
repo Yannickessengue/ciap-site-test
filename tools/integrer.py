@@ -26,11 +26,11 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 # ------------------------------------------------------------------ menu
 MENU = [
  ('Le CIAP', 'le-ciap.html', [('Histoire &amp; gouvernance', 'le-ciap.html'), ('Statuts', 'statuts.html'), ('Documents', 'documents.html'), ('Partenaires', 'partenaires.html')]),
- ('Actualités', 'actualites.html', [('Actualités', 'actualites.html'), ('Agenda scientifique', 'agenda.html'), ('African Philosophy Diffusion', 'diffusion.html'), ('Médias', 'medias.html')]),
- ('Observatoire', 'observatoire.html', [('Carte et répertoire', 'observatoire.html'), ('Sociétés membres', 'societes.html'), ('Enregistrer sa société', 'societes.html#enregistrer')]),
+ ('Agenda &amp; diffusion', 'agenda.html', [('Agenda scientifique', 'agenda.html'), ('African Philosophy Diffusion', 'diffusion.html'), ('<i>Nouvelles du CIAP</i>', 'diffusion.html#nouvelles'), ('Actualités', 'actualites.html'), ('Médias', 'medias.html')]),
+ ('Observatoire', 'observatoire.html', [('Carte et répertoire', 'observatoire.html'), ('Annuaire des sociétés', 'societes.html'), ('Enregistrer sa société', 'societes.html#enregistrer')]),
  ('Tokyo 2028', 'tokyo-2028.html', [('Cap sur Tokyo 2028', 'tokyo-2028.html'), ('Congrès &amp; rencontres', 'congres.html'), ('Biennale de philosophie (BIPSEFA)', 'biennale.html'), ('Éthiopie 2032', 'congres.html#ethiopie-2032')]),
  ('Publications', 'publications.html', [('Revue <i>Conséquence</i>', 'revue.html'), ('Publications &amp; recherches', 'publications.html'), ('Manuel interafricain', 'manuel-interafricain.html'), ('Proposer un projet de recherche', 'publications.html#projets'), ('Enseignement', 'enseignement.html')]),
- ('Mémoire', 'espace-hountondji.html', [('Espace Hountondji', 'espace-hountondji.html'), ('Hommage à Tanella Boni', 'index.html#hommage'), ('Cotonou 2025 en images', 'medias.html#gal')]),
+ ('Mémoire &amp; archives', 'memoire.html', [('Espace Mémoire', 'memoire.html'), ('Espace Hountondji', 'espace-hountondji.html'), ('Hommage à Tanella Boni', 'tanella-boni.html'), ('Archives historiques', 'memoire.html#archives'), ('Cotonou 2025 en images', 'medias.html#gal')]),
 ]
 def section_of(name):
     for i, (_, h, subs) in enumerate(MENU):
@@ -72,13 +72,31 @@ def seo(name, title, desc, ld=None, noindex=False):
 
 NOM_FR, NOM_EN = 'Conseil Inter-Africain de Philosophie', 'Inter-African Council for Philosophy'
 def titre_bilingue(t, name):
+    t = t.replace('Sociétés membres', 'Annuaire des sociétés de philosophie')
     if name == 'index.html': return f'CIAP/IACP — {NOM_FR} | {NOM_EN}'
     if 'IACP' in t: return t
     t = re.sub(r'\s+[—|·-]\s+(?:Agenda du )?CIAP$', '', t)
     if re.search(r'\bCIAP\b', t): return re.sub(r'\bCIAP\b', 'CIAP/IACP', t, count=1)
     return t + ' — CIAP/IACP'
 
+CORRECTIONS = [  # consigne du 28 décembre 2026
+ ('<a href="societes.html">Sociétés membres</a>', '<a href="societes.html">Annuaire des sociétés</a>'),
+ ('<a href="societes.html" class="on">Sociétés membres</a>', '<a href="societes.html" class="on">Annuaire des sociétés</a>'),
+ ('<a class="btn white" href="societes.html">Sociétés membres', '<a class="btn white" href="societes.html">Annuaire des sociétés'),
+ ('<h1>Sociétés <em>membres</em></h1>', '<h1>Annuaire des <em>sociétés de philosophie</em></h1>'),
+ ('<a href="index.html">Accueil</a> · Sociétés membres</div>', '<a href="index.html">Accueil</a> · Annuaire des sociétés</div>'),
+ ('<p>Il publie les statuts et les orientations philosophiques du Conseil. Faute de moyens, la revue entre ensuite en sommeil.</p>',
+  '<p>Il publie le préambule des statuts et les orientations philosophiques du Conseil. Faute de moyens, la revue entre ensuite en sommeil.</p>'),
+ ('Les statuts du CIAP et leur préambule ont été publiés dans le premier numéro de <i>Conséquence</i> (1974), puis dans le <i>Bulletin d’information du CIAP</i> n°2 (Cotonou, 1981). Le texte intégral n’est plus disponible aujourd’hui : sa recherche se poursuit.',
+  'Le préambule des statuts du CIAP a été publié dans le premier numéro de <i>Conséquence</i> (1974), et non leur texte intégral. Le <i>Bulletin d’information du CIAP</i> n°2 (Cotonou, 1981) reste une piste à vérifier. Le texte intégral des statuts n’est pas disponible aujourd’hui : sa recherche se poursuit.'),
+ ('<p>Le numéro fondateur, avec les statuts du CIAP : numérisation en cours.</p>', '<p>Le numéro fondateur, avec le préambule des statuts du CIAP : numérisation en cours.</p>'),
+ ('<div class="cg red"><div class="w">Publication annoncée</div>', '<div class="cg red"><div class="w">Paru en 2025</div>'),
+ ('Danièle Dona-Fologo et Abel Kouvouama. Un ouvrage dédié à Paulin J. Hountondji.</p></div>',
+  'Danièle Dona-Fologo et Abel Kouvouama. Un ouvrage dédié à Paulin J. Hountondji.</p><p style="margin-top:12px"><a class="lk" href="manuel-interafricain.html">Fiche et plaquette PDF →</a></p></div>'),
+]
+
 def finir(s, name, title=None, desc=None, ld=None, noindex=False):
+    for a_, b_ in CORRECTIONS: s = s.replace(a_, b_)
     title = titre_bilingue(html.unescape(title or re.search(r'<title>(.*?)</title>', s).group(1)), name)
     t = title
     d = desc or (re.search(r'<meta name="description" content="(.*?)">', s) or [None, ''])[1]
@@ -136,7 +154,7 @@ def nouv_form(id, en=False):
     L = (lambda f, n: n) if en else (lambda f, n: f)
     return f'''<form method="post" action="https://newsletter.infomaniak.com/v3/api/1/newsletters/webforms/28294/submit" class="inf-form nouv-f"><input type="text" name="inf_email_check" autocomplete="off" tabindex="-1" aria-hidden="true" style="display:none"><input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"><input type="hidden" name="key" value="{INF_KEY}"><input type="hidden" name="webform_id" value="28294">
 <div class="inf-main_caeb849de01d6c60e5eefb19f3719471">
-  <div class="inf-success" style="display:none"><p class="nouv-ok">{L("Inscription enregistrée. Un courriel de confirmation vous a été envoyé : vérifiez votre boîte de réception.", "Subscription recorded. A confirmation email has been sent to you: please check your inbox.")}</p><p><a href="#" class="inf-btn lk">{L("← Retour", "← Back")}</a></p></div>
+  <div class="inf-success" style="display:none"><p class="nouv-ok">{L("Vérifiez votre messagerie pour confirmer votre inscription.", "Check your inbox to confirm your subscription.")}</p><p><a href="#" class="inf-btn lk">{L("← Retour", "← Back")}</a></p></div>
   <div class="inf-content">
     <div class="inf-input inf-input-text"><label for="{id}">{L("Adresse électronique", "Email address")} *</label><input id="{id}" type="email" name="inf[1]" data-inf-meta="1" data-inf-error="" required="required" autocomplete="email" placeholder="{L("votre@courriel", "your@email")}"></div>
     <script src="https://newsletter.infomaniak.com/v3/static/mcaptcha/altcha.min.js?v={INF_V}" type="module"></script>
@@ -266,7 +284,7 @@ def accueil():
     <div><div class="eyebrow">African Philosophy Diffusion</div><h2 id="dif-h">Diffusion scientifique <em>en philosophie africaine</em></h2>
       <p>La liste d’annonces du CIAP, modérée avant chaque envoi : appels à contributions, colloques, séminaires, publications et bourses, en français et en anglais, directement dans votre messagerie.</p>
       <div class="cta2" style="margin:22px 0 0">{LISTE_BTN}</div></div>
-    <div class="nouv"><h3><i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil.</p>{DIF_FORM("em-acc")}<a class="lk" href="diffusion.html">Tout sur la liste →</a></div>
+    <div class="nouv"><h3><i>Nouvelles du CIAP</i></h3><p>La lettre d’information du Conseil.</p>{DIF_FORM("em-acc")}<a class="lk" href="diffusion.html#nouvelles">À propos de la lettre →</a></div>
   </div>
 </section>
 <section class="evobs" aria-labelledby="ev-h">
@@ -281,11 +299,14 @@ def accueil():
     s = s.replace(hero, new_hero + ajout, 1)
     s = re.sub(r'<div class="une">.*?</div>\s*</div>\s*</section>', lambda m: publications.UNE + '\n  </div>\n</section>', s, count=1, flags=re.S)
     s = s.replace('<section class="eth-sec">', '<section class="eth-sec" id="ethiopie-2032">', 1)
+    # hommage à Tanella Boni : un extrait sur l'accueil, le texte intégral sur sa page
+    s = re.sub(r'(<div class="exergue" id="exg">.*?)<div class="more">.*?</div>\s*(<div class="sig">)', r'\1\2', s, count=1, flags=re.S)
+    s = s.replace('<button class="tog" id="tog">Lire le texte intégral</button>', '<a class="tog" href="tanella-boni.html">Lire l’hommage intégral →</a>', 1)
     finir(s, 'index.html')
 
 # ------------------------------------------------------------------ nouvelles pages
 # ------------------------------------------------------------------ agenda scientifique (FR et EN à égalité)
-from commun import TYPES_EN, MODAL, MODAL_EN, LANGUES, DISCIPLINES, pays
+from commun import TYPES_EN, MODAL, MODAL_EN, LANGUES, DISCIPLINES, REGIONS, region_de, pays
 EN_MAIN = {}   # pages dont la version anglaise est écrite ici (et non traduite par dictionnaire) : nom -> {main, _title, _desc}
 
 def lab(d, k, en): v = d.get(k); return (v[1] if en else v[0]) if isinstance(v, tuple) else (v or k)
@@ -298,13 +319,16 @@ def lieu_de(e, en):
 def ev_card(e, en):
     st = STATUT.get(e['statut_evenement'], ('', ''))[1 if en else 0]
     res = e.get('resume_en' if en else 'resume_fr') or ''
-    ech = (f'<span class="ev-e">{"Deadline" if en else "Échéance"} : {fdate(e["echeance"], en)}</span>' if e.get('echeance') else '')
+    ech = (f'<span class="ev-e" data-e="{e["echeance"]}">{"Deadline" if en else "Date limite"} : {fdate(e["echeance"], en)}</span>' if e.get('echeance') else '')
     meta = ' · '.join(x for x in [lieu_de(e, en), typ(e['type'], en), (MODAL_EN if en else MODAL).get(e.get('modalite'))] if x)
-    attrs = (f'data-d="{e.get("date_debut") or ""}" data-f="{e.get("date_fin") or e.get("date_debut") or ""}" data-p="{esc(e.get("pays") or "")}" '
+    grp = 'confirme' if e['statut_evenement'] == 'confirme' else 'annule' if e['statut_evenement'] in ('annule', 'reporte') else 'prepa'
+    q = ' '.join(x for x in [e['titre_original'], e.get('resume_fr'), e.get('resume_en'), e['organisateur'], e.get('lieu'), e.get('pays'), pays(e.get('pays'), True)] if x).lower()
+    attrs = (f'data-r="{region_de(e)}" data-s="{grp}" data-e="{e.get("echeance") or ""}" data-q="{esc(q)}" '
+             f'data-d="{e.get("date_debut") or ""}" data-f="{e.get("date_fin") or e.get("date_debut") or ""}" data-p="{esc(e.get("pays") or "")}" '
              f'data-l="{" ".join(e.get("langues") or [])}" data-di="{" ".join(e.get("disciplines") or [])}" data-t="{e["type"]}" data-m="{e.get("modalite") or ""}"')
     return (f'<li {attrs}><a href="evenements/{e["id"]}.html"><span class="ev-d">{esc(fperiode(e, en))}</span>'
-            f'<span class="ev-t"><b lang="{(e.get("langues") or ["fr"])[0] if (e.get("langues") or ["fr"])[0] in ("fr", "en", "pt", "ar", "es") else "fr"}">{ital(esc(e["titre_original"]))}</b>'
-            f'<span class="ev-r">{ital(esc(res))}</span><small>{esc(meta)}</small>{ech}</span>'
+            f'<span class="ev-t">{ech}<b lang="{(e.get("langues") or ["fr"])[0] if (e.get("langues") or ["fr"])[0] in ("fr", "en", "pt", "ar", "es") else "fr"}">{ital(esc(e["titre_original"]))}</b>'
+            f'<span class="ev-r">{ital(esc(res))}</span><small>{esc(meta)}</small></span>'
             f'<span class="ev-s s-{e["statut_evenement"]}">{st}</span></a></li>')
 
 def filtres(en):
@@ -312,15 +336,20 @@ def filtres(en):
         o = ''.join(f'<option value="{esc(v)}">{esc(t)}</option>' for v, t in opts)
         return f'<label>{label}<select data-f="{nom}"><option value="">{"All" if en else "Tous"}</option>{o}</select></label>'
     per = [('avenir', 'Upcoming' if en else 'À venir'), ('30', 'Next 30 days' if en else '30 prochains jours'), ('90', 'Next 3 months' if en else '3 prochains mois'),
-           ('365', 'Next 12 months' if en else '12 prochains mois'), ('passe', 'Past' if en else 'Passés'), ('tout', 'All dates' if en else 'Toutes les dates')]
+           ('365', 'Next 12 months' if en else '12 prochains mois'), ('passe', 'Archives (past)' if en else 'Archives (passés)'), ('tout', 'All dates' if en else 'Toutes les dates')]
     o_per = ''.join(f'<option value="{v}"{" selected" if v == "avenir" else ""}>{t}</option>' for v, t in per)
     ps = sorted({e['pays'] for e in EVTS if e.get('pays')}, key=lambda p: pays(p, en))
     ls = [k for k in LANGUES if any(k in (e.get('langues') or []) for e in EVTS)]
     ds = [k for k in DISCIPLINES if any(k in (e.get('disciplines') or []) for e in EVTS)]
     ts = sorted({e['type'] for e in EVTS}, key=lambda t: typ(t, en))
     ms = [k for k in ('presentiel', 'en_ligne', 'mixte') if any(e.get('modalite') == k for e in EVTS)]
+    rs = [k for k in REGIONS if any(region_de(e) == k for e in EVTS)]
+    sts = [('ouvert', 'Open calls' if en else 'Appels ouverts'), ('confirme', 'Confirmed events' if en else 'Événements confirmés'), ('prepa', 'Projects in preparation' if en else 'Projets en préparation')]
     return (f'<form class="agf" id="agf" aria-label="{"Filter the calendar" if en else "Filtrer l’agenda"}">'
+            f'<label class="agq">{"Search" if en else "Rechercher"}<input type="search" data-f="q" placeholder="{"Title, organiser, city…" if en else "Titre, organisateur, ville…"}"></label>'
             f'<label>{"Dates" if en else "Période"}<select data-f="per">{o_per}</select></label>'
+            + sel('s', 'Status' if en else 'Statut', sts)
+            + sel('r', 'Region' if en else 'Région', [(k, lab(REGIONS, k, en)) for k in rs])
             + sel('p', 'Country' if en else 'Pays', [(p, pays(p, en)) for p in ps])
             + sel('l', 'Language' if en else 'Langue', [(k, lab(LANGUES, k, en)) for k in ls])
             + sel('di', 'Discipline', [(k, lab(DISCIPLINES, k, en)) for k in ds])
@@ -329,6 +358,12 @@ def filtres(en):
             + f'<button type="reset" class="lk">{"Reset" if en else "Réinitialiser"}</button></form>'
             f'<p class="agn" id="agn" aria-live="polite" data-un="{"announcement" if en else "annonce"}" data-pl="{"announcements" if en else "annonces"}"></p>'
             f'<p class="agv" id="agv" hidden>{"No announcement matches these filters." if en else "Aucune annonce ne correspond à ces filtres."}</p>')
+
+def dates_limites(en):
+    xs = sorted([e for e in EVTS if e.get('echeance') and e['echeance'] >= TODAY], key=lambda e: e['echeance'])
+    if not xs: return ''
+    li = ''.join(f'<li data-e="{e["echeance"]}"><a href="evenements/{e["id"]}.html"><span class="dl-d">{fdate(e["echeance"], en)}</span><span class="dl-t"><b>{ital(esc(e["titre_original"]))}</b><small>{esc(lieu_de(e, en))} · {esc(typ(e["type"], en))}</small></span><span class="dl-j"></span></a></li>' for e in xs)
+    return f'<div class="dl"><h2>{"Upcoming deadlines" if en else "Dates limites à venir"}</h2><ul>{li}</ul></div>'
 
 def agenda_main(en):
     rows = ''.join(ev_card(e, en) for e in sort_ev(EVTS))
@@ -341,6 +376,7 @@ def agenda_main(en):
     return hero + f'''
 <section>
   <div class="wrap">
+    {dates_limites(en)}
     {filtres(en)}
     <ul class="evs evs2" id="evl">{rows}</ul>
     {prop}
@@ -476,7 +512,7 @@ def diffusion_main(en):
     </form>
   </div>
 </section>
-<section style="background:var(--paper)">
+<section id="nouvelles" style="background:var(--paper)">
   <div class="wrap"><div class="nouv box"><h3>{L("Et les <i>Nouvelles du CIAP</i>", "And <i>Nouvelles du CIAP</i>")}</h3><p>{L("Un service distinct de la liste : la lettre d’information du Conseil (vie du CIAP, revue <i>Conséquence</i>, rendez-vous).", "A separate service from the list: the Council’s newsletter (CIAP news, <i>Conséquence</i> journal, events).")}</p>
     {DIF_FORM("em-dif", en)}</div></div>
 </section>'''
@@ -532,6 +568,62 @@ def hountondji():
     nouvelle('espace-hountondji.html', 'Espace Hountondji — CIAP', 'Espace de mémoire consacré à Paulin J. Hountondji (1942-2024), initiateur et premier secrétaire général du Conseil Inter-Africain de Philosophie.', main,
              ld={"@context": "https://schema.org", "@type": "Person", "name": "Paulin J. Hountondji", "birthDate": "1942", "deathDate": "2024"})
 
+# ------------------------------------------------------------------ Mémoire & archives
+def hommage_tanella():
+    s = (ORIG / 'index.html').read_text(encoding='utf-8')
+    i = s.find('id="hommage"'); a = s.rfind('<section', 0, i); b = s.find('</section>', i) + 10
+    return s[a:b]
+
+def tanella():
+    sec = hommage_tanella()
+    sec = sec.replace('<section id="hommage" class="hom">', '<section id="hommage" class="hom hom-page">', 1)
+    sec = sec.replace('<div class="exergue" id="exg">', '<div class="exergue open" id="exg">', 1)
+    sec = sec.replace('<div class="k">En exergue</div>', '<div class="k">Hommage intégral</div>', 1)
+    sec = re.sub(r'<button class="tog" id="tog">.*?</button>', '', sec, count=1)
+    sec = sec.replace('<div class="more">', '<div class="more" style="max-height:none">', 1)
+    sec = sec.replace('<figcaption>Tanella Boni — Salon du livre de Genève, 2012</figcaption>',
+                      '<figcaption>Tanella Boni — Salon du livre de Genève, 2012. <span class="cred">Crédit photographique à préciser.</span></figcaption>', 1)
+    main = phero('Mémoire &amp; archives', 'Tanella <em>Boni</em>', 'Abidjan, 20 mai 1954 — 15 septembre 2026. Philosophe, poète et romancière, figure capitale de la relance du Conseil Inter-Africain de Philosophie.', '<a href="memoire.html">Mémoire &amp; archives</a> · Tanella Boni') + sec + f'''
+<section style="background:var(--paper)">
+  <div class="wrap two">
+    <div><h2>Rendez-vous</h2><ul class="evs evs2">{''.join(ev_card(e, False) for e in EVTS if e['id'] == 'hommage-tanella-boni-toulouse-2027')}</ul></div>
+    <div><h2>Photographies</h2><p>Les photographies de cette page sont reproduites pour l’hommage. Leurs auteurs et les autorisations de reproduction restent à confirmer ; toute précision est bienvenue à <a href="mailto:{MAIL}?subject=Tanella%20Boni%20%E2%80%94%20cr%C3%A9dits">{MAIL}</a>.</p>
+      <p class="more"><a class="lk" href="memoire.html">← Espace Mémoire</a> <a class="lk" href="espace-hountondji.html">Espace Hountondji →</a></p></div>
+  </div>
+</section>'''
+    nouvelle('tanella-boni.html', 'Hommage à Tanella Boni (1954-2026) — CIAP', 'Hommage du Conseil Inter-Africain de Philosophie à Tanella Boni (1954-2026), philosophe, poète et romancière : texte intégral d’Abel Kouvouama, repères biographiques, photographies.', main,
+             ld={"@context": "https://schema.org", "@type": "Person", "name": "Tanella Boni", "birthDate": "1954-05-20", "deathDate": "2026-09-15", "birthPlace": "Abidjan"})
+
+CHRONO = [  # repères déjà publiés sur le site ; documents à authentifier
+ ('3 janvier 1973', 'Fondation du CIAP à Cotonou', 'Olu John Sodipo, Abdoulaye Elimane Kane, Kwasi Wiredu, Paulin J. Hountondji, Aloyse-Raymond Ndiaye et Henry Odera Oruka.', 'le-ciap.html'),
+ ('1974', 'Premier numéro de <i>Conséquence</i>', 'Il publie le préambule des statuts et les orientations philosophiques du Conseil. Exemplaire à numériser.', 'revue.html'),
+ ('1981', '<i>Bulletin d’information du CIAP</i> n°2', 'Cotonou. Contenu à vérifier : piste possible pour le texte des statuts.', 'statuts.html'),
+ ('1985-1988', 'Répertoire bibliographique et colloques de Dakar et de Yamoussoukro', 'Paulin J. Hountondji compile un répertoire de la recherche philosophique africaine ; les colloques préparent le <i>Manuel interafricain de philosophie</i>.', 'manuel-interafricain.html'),
+ ('5 août 2024', 'Rencontre de Rome', 'Au XXVe Congrès mondial de philosophie, la rencontre qui donne naissance à la relance du CIAP.', 'tokyo-2028.html'),
+ ('3-5 février 2025', 'Colloque d’hommage à Paulin J. Hountondji', 'Cotonou.', 'espace-hountondji.html'),
+ ('26 juillet 2025', 'Réunion de relance', 'Élection d’un nouveau bureau et réactivation de la revue <i>Conséquence</i>.', 'le-ciap.html'),
+ ('15 janvier 2026', 'Réunion du CIAP', 'Revue, site, statuts et préparation du Congrès mondial de Tokyo.', 'documents.html'),
+ ('2026', 'Numéro de relance de <i>Conséquence</i>', 'Hommage à Paulin J. Hountondji.', 'revue.html'),
+]
+
+def memoire():
+    cards = [('espace-hountondji.html', 'Espace Hountondji', 'Paulin J. Hountondji (1942-2024), initiateur et premier secrétaire général du CIAP.'),
+             ('tanella-boni.html', 'Tanella Boni', 'Philosophe, poète et romancière (1954-2026) : l’hommage intégral du CIAP.'),
+             ('medias.html#gal', 'Cotonou 2025 en images', 'Le colloque international d’hommage à Paulin J. Hountondji.'),
+             ('#archives', 'Archives historiques', 'Chronologie, documents, sources et demandes de pièces.')]
+    cg = ''.join(f'<a class="mem-c" href="{h}"><b>{t}</b><span>{d}</span></a>' for h, t, d in cards)
+    ch = ''.join(f'<li><div class="y">{d}</div><div><h3>{t}</h3><p>{x}</p><a class="lk" href="{h}">Voir →</a></div></li>' for d, t, x, h in CHRONO)
+    main = phero('Mémoire &amp; archives', 'Espace <em>Mémoire</em>', 'Les figures, les documents et les dates qui fondent le Conseil Inter-Africain de Philosophie, de Cotonou 1973 à la relance.', 'Mémoire &amp; archives') + f'''
+<section><div class="wrap"><div class="mem-g">{cg}</div></div></section>
+<section id="archives" style="background:var(--paper)">
+  <div class="wrap two">
+    <div><h2>Archives <em>historiques</em></h2><p class="lead">Une chronologie en construction. Chaque document ne sera publié qu’après authentification ; les comptes rendus de 2025 et 2026 le seront après validation du bureau, sans données personnelles inutiles.</p>
+      <div class="box" style="margin-top:22px"><h3>Demandes de pièces</h3><p>Vous détenez <i>Conséquence</i> n°1 (1974), le <i>Bulletin d’information du CIAP</i> n°2 (1981), des photographies, des correspondances ou des comptes rendus anciens ? Écrivez à <a href="mailto:{MAIL}?subject=Archives%20du%20CIAP">{MAIL}</a>.</p></div></div>
+    <ol class="chrono">{ch}</ol>
+  </div>
+</section>'''
+    nouvelle('memoire.html', 'Mémoire & archives — CIAP', 'Espace Mémoire du CIAP : Paulin J. Hountondji, Tanella Boni, Cotonou 2025 et la chronologie des archives historiques du Conseil depuis 1973.', main)
+
 def anciennes():
     for p in sorted(ORIG.glob('*.html')):
         if p.name == 'index.html': continue
@@ -539,11 +631,49 @@ def anciennes():
         ld = None
         if p.name == 'revue.html':
             ld = {"@context": "https://schema.org", "@type": "Periodical", "name": "Conséquence", "url": SITE + "/revue.html", "inLanguage": ["fr", "en"], "publisher": {"@id": SITE + "/#ciap"}}
-        if p.name == 'actualites.html': s = publications.actualites_html(s)
+        if p.name == 'actualites.html':
+            s = publications.actualites_html(s)
+            # « Prochains rendez-vous » : tiré de l'agenda ; les rendez-vous passés sont archivés d'eux-mêmes
+            futurs = [e for e in sort_ev(EVTS) if not (e.get('date_fin') or e.get('date_debut')) or (e.get('date_fin') or e.get('date_debut')) >= TODAY][:6]
+            li = ''.join(f'<li><div class="agd">{esc(fperiode(e))}</div><div><b><a href="evenements/{e["id"]}.html">{ital(esc(e["titre_original"]))}</a></b><span>{esc(lieu_de(e, False))}</span></div>'
+                         f'<span class="tag {"f" if e["statut_evenement"] == "confirme" else "c"}">{STATUT[e["statut_evenement"]][0]}</span></li>' for e in futurs)
+            s = re.sub(r'<ul class="agl">.*?</ul>', f'<ul class="agl">{li}</ul><p class="more" style="margin-top:14px"><a class="lk" href="agenda.html">Tout l’agenda scientifique →</a></p>', s, count=1, flags=re.S)
         if p.name == 'espace-membres.html':
             s = re.sub(r'<h3>Connexion</h3>.*?<p class="note">L’espace membres ouvrira prochainement\. En attendant, écrivez à contact@ciapphilo\.org\.</p>',
                        '<h3>Ouverture prochaine</h3><p>L’espace membres ouvrira après l’Assemblée générale, une fois les statuts adoptés et les cotisations fixées par le bureau. Aucune connexion n’est possible pour le moment.</p>'
                        '<p>Pour toute demande d’adhésion ou de document : <a href="mailto:contact@ciapphilo.org">contact@ciapphilo.org</a>.</p>', s, count=1, flags=re.S)
+        if p.name == 'confidentialite.html':
+            s = s.replace('Version de travail, à valider par le bureau avant l’activation des formulaires.', 'Version de travail mise à jour le 28 décembre 2026, après l’ouverture de la liste African Philosophy Diffusion et de la lettre <i>Nouvelles du CIAP</i> ; à valider par le bureau.', 1)
+            s = s.replace('<p>Par le formulaire d’adhésion et les demandes d’accès aux articles : nom et prénom, adresse électronique, pays, institution ou société, type d’adhésion, message. Aucune donnée n’est collectée sans action volontaire de votre part.</p>',
+                '<p>Par les manifestations d’intérêt pour l’adhésion, les demandes d’accès aux articles et les annonces proposées : nom et prénom, adresse électronique, pays, institution ou société, message. Ces formulaires préparent un courriel dans votre propre messagerie : le site lui-même n’enregistre rien. Par les deux abonnements décrits ci-dessous : votre adresse électronique. Aucune donnée n’est collectée sans action volontaire de votre part.</p>'
+                '<h3>Deux abonnements distincts</h3>'
+                '<p><b>African Philosophy Diffusion</b> (annonces scientifiques) est un groupe Google géré par le CIAP. L’inscription se fait sur la page du groupe ou par un courriel à african-philosophy-diffusion+subscribe@googlegroups.com ; les données sont traitées par Google (Google Groupes) selon ses propres conditions. Les annonces sont modérées et les adresses des abonnés ne sont pas rendues publiques ; un message proposé puis validé est publié dans les archives du groupe, avec son expéditeur.</p>'
+                '<p><b><i>Nouvelles du CIAP</i></b> (lettre institutionnelle) utilise l’outil Newsletter d’Infomaniak (Suisse). L’inscription est confirmée par un courriel (double validation) ; chaque lettre contient un lien de désinscription.</p>'
+                '<p>Les deux listes sont indépendantes : s’inscrire à l’une n’inscrit pas à l’autre, et le CIAP ne les fusionne pas sans votre consentement.</p>', 1)
+            s = s.replace('<ul><li>Traiter les demandes d’adhésion et la gestion des membres ;</li>', '<ul><li>Répondre aux manifestations d’intérêt et, une fois l’adhésion ouverte, gérer les membres ;</li><li>diffuser les annonces scientifiques (African Philosophy Diffusion) ;</li><li>envoyer la lettre institutionnelle (<i>Nouvelles du CIAP</i>) ;</li>', 1)
+            s = s.replace('<p>Les données sont réservées au secrétariat général et au bureau du CIAP. Elles ne sont ni vendues ni cédées à des tiers.</p>', '<p>Les données sont réservées au secrétariat général et au bureau du CIAP, et aux prestataires techniques nommés ci-dessus (Google pour la liste, Infomaniak pour la lettre et la messagerie). Elles ne sont ni vendues ni cédées à des tiers.</p>', 1)
+            s = s.replace('durée de l’adhésion, puis trois ans, pour les membres.</p>', 'durée de l’adhésion, puis trois ans, pour les membres ; jusqu’à la désinscription pour les deux abonnements.</p>', 1)
+            s = s.replace('Les polices de caractères sont chargées depuis Google Fonts. Ces services peuvent recevoir votre adresse IP.</p>', 'Les polices de caractères sont chargées depuis Google Fonts ; le formulaire de la lettre charge les scripts d’Infomaniak, avec une vérification anti-robot sans cookie publicitaire. Ces services peuvent recevoir votre adresse IP.</p>', 1)
+        if p.name == 'adherer.html':
+            # manifestation d'intérêt réellement envoyée (par la messagerie), distincte de l'adhésion formelle
+            s = re.sub(r'<form id="f" novalidate>.*?</form>', '''<form id="mi" class="mi" data-to="contact@ciapphilo.org">
+      <p class="mi-k">Manifestation d’intérêt — ce n’est pas encore une adhésion formelle</p>
+      <fieldset class="mi-q"><legend>Vous écrivez</legend>
+        <label><input type="radio" name="qui" value="Au nom d’une société ou d’une institution" required> Au nom d’une société ou d’une institution</label>
+        <label><input type="radio" name="qui" value="À titre individuel"> À titre individuel</label></fieldset>
+      <div class="row">
+        <div><label for="n">Nom et prénom</label><input id="n" name="nom" required></div>
+        <div><label for="e">Courriel</label><input id="e" name="courriel" type="email" required></div>
+      </div>
+      <div class="row">
+        <div><label for="p">Pays</label><input id="p" name="pays"></div>
+        <div><label for="t">Catégorie envisagée</label><select id="t" name="categorie"><option>Société ou institution</option><option>Membre individuel</option><option>Jeune chercheur</option></select></div>
+      </div>
+      <label for="i">Société, institution ou université</label><input id="i" name="institution">
+      <label for="m">Message</label><textarea id="m" name="message" rows="3"></textarea>
+      <label class="consent"><input type="checkbox" required> J’accepte que mes données soient traitées par le CIAP pour répondre à ma demande, conformément à la <a href="confidentialite.html">politique de confidentialité</a>.</label><div style="margin-top:22px"><button class="btn red" type="submit">Préparer mon message</button></div>
+      <p class="note">Votre messagerie s’ouvre avec un message prêt à envoyer au secrétariat (contact@ciapphilo.org). L’adhésion formelle, avec ses cotisations, ouvrira après l’adoption des statuts et la décision du bureau ; aucun paiement n’est demandé d’ici là. Pour inscrire une société dans l’annuaire, utilisez plutôt le formulaire <a href="societes.html#enregistrer">Enregistrer sa société</a>.</p>
+    </form>''', s, count=1, flags=re.S)
         if p.name == 'statuts.html':
             s = re.sub(r'(<section class="phero">.*?</section>)', lambda m: m.group(1) + '''
 <section id="denomination">
@@ -565,7 +695,7 @@ def techniques():
     (R / 'robots.txt').write_text(f'User-agent: *\nDisallow: /espace-membres.html\nDisallow: /src/\nDisallow: /tools/\nDisallow: /imports/\nDisallow: /lettres/\nDisallow: /test-nouvelles.html\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
 
 if __name__ == '__main__':
-    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero)
+    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero); tanella(); memoire()
     import anglais
     anglais.EXTRA.update(EN_MAIN)
     anglais.HABILLAGE.append((carte_hero(), carte_hero(True)))

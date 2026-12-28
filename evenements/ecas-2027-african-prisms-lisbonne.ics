@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:ecas-2027-african-prisms-lisbonne@ciapphilo.org
+DTSTAMP:20261228T000000Z
+DTSTART;VALUE=DATE:20270630
+DTEND;VALUE=DATE:20270704
+SUMMARY:ECAS2027 — 11th European Conference of African Studies: African Prisms
+LOCATION:Iscte – Instituto Universitário de Lisboa, Lisbonne, Portugal
+URL:https://www.ecasconference.org/2027/call-for-papers/
+END:VEVENT
+END:VCALENDAR

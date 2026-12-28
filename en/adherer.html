@@ -33,11 +33,11 @@
     <a class="brand notranslate" href="en/index.html" aria-label="IACP, home"><img class="c" src="assets/logo-color.png" alt="IACP"><span class="wm"><b>IACP</b><small>Inter-African Council<br>for Philosophy</small></span></a>
     <ul class="menu" id="menu">
       <li class="dd"><a href="en/le-ciap.html">IACP</a><ul class="sub"><li><a href="en/le-ciap.html">History &amp; governance</a></li><li><a href="statuts.html">Statutes</a></li><li><a href="documents.html">Documents</a></li><li><a href="partenaires.html">Partners</a></li></ul></li>
-      <li class="dd"><a href="actualites.html">News</a><ul class="sub"><li><a href="actualites.html">News</a></li><li><a href="en/agenda.html">Scientific calendar</a></li><li><a href="en/diffusion.html">African Philosophy Diffusion</a></li><li><a href="medias.html">Media</a></li></ul></li>
-      <li class="dd"><a href="observatoire.html">Observatory</a><ul class="sub"><li><a href="observatoire.html">Map and directory</a></li><li><a href="societes.html">Member societies</a></li><li><a href="societes.html#enregistrer">Register your society</a></li></ul></li>
+      <li class="dd"><a href="en/agenda.html">Calendar &amp; announcements</a><ul class="sub"><li><a href="en/agenda.html">Scientific calendar</a></li><li><a href="en/diffusion.html">African Philosophy Diffusion</a></li><li><a href="en/diffusion.html#nouvelles"><i>Nouvelles du CIAP</i></a></li><li><a href="actualites.html">News</a></li><li><a href="medias.html">Media</a></li></ul></li>
+      <li class="dd"><a href="observatoire.html">Observatory</a><ul class="sub"><li><a href="observatoire.html">Map and directory</a></li><li><a href="societes.html">Directory of societies</a></li><li><a href="societes.html#enregistrer">Register your society</a></li></ul></li>
       <li class="dd"><a href="en/tokyo-2028.html">Tokyo 2028</a><ul class="sub"><li><a href="en/tokyo-2028.html">Road to Tokyo 2028</a></li><li><a href="en/congres.html">Congresses &amp; meetings</a></li><li><a href="biennale.html">Philosophy Biennial (BIPSEFA)</a></li><li><a href="en/congres.html#ethiopie-2032">Ethiopia 2032</a></li></ul></li>
       <li class="dd"><a href="publications.html">Publications</a><ul class="sub"><li><a href="en/revue.html">Revue <i>Conséquence</i></a></li><li><a href="publications.html">Publications &amp; research</a></li><li><a href="manuel-interafricain.html">Inter-African Textbook</a></li><li><a href="publications.html#projets">Submit a research project</a></li><li><a href="enseignement.html">Teaching</a></li></ul></li>
-      <li class="dd"><a href="espace-hountondji.html">Memory</a><ul class="sub"><li><a href="espace-hountondji.html">Hountondji Space</a></li><li><a href="en/index.html#hommage">Tribute to Tanella Boni</a></li><li><a href="medias.html#gal">Cotonou 2025 in pictures</a></li></ul></li>
+      <li class="dd"><a href="memoire.html">Memory &amp; archives</a><ul class="sub"><li><a href="memoire.html">Memory space</a></li><li><a href="espace-hountondji.html">Hountondji Space</a></li><li><a href="tanella-boni.html">Tribute to Tanella Boni</a></li><li><a href="memoire.html#archives">Historical archives</a></li><li><a href="medias.html#gal">Cotonou 2025 in pictures</a></li></ul></li>
       <li><a class="mbr" href="espace-membres.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members’ area</span></a></li>
       <li><a class="cta on" href="en/adherer.html">Join</a></li>
     </ul>
@@ -70,20 +70,23 @@
         <div class="tier"><div class="no">III</div><div><h3>Early-career researcher</h3><p>PhD students and recent PhDs.</p></div></div>
       </div>
     </div>
-    <form id="f" novalidate>
+    <form id="mi" class="mi" data-to="contact@ciapphilo.org">
+      <p class="mi-k">Expression of interest — this is not yet a formal membership</p>
+      <fieldset class="mi-q"><legend>You are writing</legend>
+        <label><input type="radio" name="qui" value="On behalf of a society or institution" required> On behalf of a society or institution</label>
+        <label><input type="radio" name="qui" value="As an individual"> As an individual</label></fieldset>
       <div class="row">
-        <div><label for="n">Full name</label><input id="n"></div>
-        <div><label for="e">E-mail</label><input id="e" type="email"></div>
+        <div><label for="n">Full name</label><input id="n" name="nom" required></div>
+        <div><label for="e">E-mail</label><input id="e" name="courriel" type="email" required></div>
       </div>
       <div class="row">
-        <div><label for="p">Country</label><input id="p"></div>
-        <div><label for="t">Membership</label><select id="t"><option>Individual member</option><option>Institutional member</option><option>Early-career researcher</option></select></div>
+        <div><label for="p">Country</label><input id="p" name="pays"></div>
+        <div><label for="t">Intended category</label><select id="t" name="categorie"><option>Society or institution</option><option>Individual member</option><option>Early-career researcher</option></select></div>
       </div>
-      <label for="i">Institution or society</label><input id="i">
-      <label for="m">Message</label><textarea id="m" rows="3"></textarea>
-      <label class="consent"><input type="checkbox" required> I agree to IACP processing my data to handle my request, in accordance with the <a href="confidentialite.html">privacy policy</a>.</label><div style="margin-top:22px"><button class="btn red" type="submit">Send my request</button></div>
-      <p class="note">Online membership will open soon. In the meantime, send your request to contact@ciapphilo.org.</p>
-      <div class="ok" id="ok">Thank you. Please also send your request to contact@ciapphilo.org.</div>
+      <label for="i">Society, institution or university</label><input id="i" name="institution">
+      <label for="m">Message</label><textarea id="m" name="message" rows="3"></textarea>
+      <label class="consent"><input type="checkbox" required> I agree to IACP processing my data to answer my request, in accordance with the <a href="confidentialite.html">privacy policy</a>.</label><div style="margin-top:22px"><button class="btn red" type="submit">Prepare my message</button></div>
+      <p class="note">Your email app opens with a message ready to send to the secretariat (contact@ciapphilo.org). Formal membership, with its fees, will open once the statutes are adopted and the bureau has decided; no payment is requested until then. To list a society in the directory, use the form <a href="societes.html#enregistrer">Register your society</a>.</p>
     </form>
   </div>
 </section>
@@ -105,7 +108,7 @@
     <div class="fleft">
       <div class="fbrand"><img src="assets/logo-white.png" alt="IACP"><div><p>Inter-African Council for Philosophy (IACP)<br><span lang="fr">Conseil Inter-Africain de Philosophie (CIAP)</span><br>Towards an African federation of philosophy</p><a class="fbbig" href="https://www.facebook.com/profile.php?id=61586312145628" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M14 8h3V4h-3c-2.8 0-5 2.2-5 5v2H7v4h2v9h4v-9h3l1-4h-4V9c0-.6.4-1 1-1z"/></svg>Follow IACP on Facebook</a><a class="fmbr" href="espace-membres.html"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><span>Members’ area</span></a></div></div>
       <div class="cols">
-        <div><h4>IACP</h4><ul><li><a href="en/le-ciap.html">History &amp; governance</a></li><li><a href="societes.html">Member societies</a></li><li><a href="statuts.html">Statutes</a></li><li><a href="documents.html">Documents</a></li><li><a href="partenaires.html">Partners</a></li></ul></div>
+        <div><h4>IACP</h4><ul><li><a href="en/le-ciap.html">History &amp; governance</a></li><li><a href="societes.html">Directory of societies</a></li><li><a href="statuts.html">Statutes</a></li><li><a href="documents.html">Documents</a></li><li><a href="partenaires.html">Partners</a></li></ul></div>
         <div><h4>Activities</h4><ul><li><a href="actualites.html">News &amp; calendar</a></li><li><a href="en/tokyo-2028.html">Road to Tokyo 2028</a></li><li><a href="en/congres.html">Congresses &amp; meetings</a></li><li><a href="en/revue.html"><i>Conséquence</i> journal</a></li><li><a href="enseignement.html">Teaching</a></li><li><a href="medias.html">Media</a></li></ul></div>
         <div><h4>Contact</h4><ul><li>contact@ciapphilo.org</li><li>General secretariat</li><li><a href="en/adherer.html">Join</a></li><li><a href="espace-membres.html">Members’ area</a></li><li><a href="https://africanphilosophysociety.org/" target="_blank" rel="noopener">African Philosophy Society</a></li></ul></div>
       </div>

@@ -1,3 +1,4 @@
+import re
 """Publications & recherches, Manuel interafricain, Biennale (BIPSEFA), actualités associées.
 Appelé par integrer.py. Contenus tirés des documents transmis au CIAP (plaquette du manuel,
 avant-propos de la Biennale, programme de la 4e édition, page de l'éditeur PAARI)."""
@@ -12,6 +13,13 @@ def esc(s):
     return html.escape(s or '', quote=True)
 
 def carte(p):
+    if p['lien'].startswith('biennale.html#'):
+        # pas encore de fiche éditeur : pas de lien qui renverrait la page sur elle-même
+        meta = ' · '.join(x for x in [p.get('editeur'), p.get('annee')] if x)
+        det = f'<p class="pb-det">{esc(p["details"])}</p>' if p.get('details') else ''
+        return (f'<article class="pb" id="{p["id"]}"><div class="pb-cov"><img src="{p["couverture"]}" alt="Couverture : {esc(p["titre"])}" loading="lazy" width="600" height="920"></div>'
+                f'<div class="pb-tx"><span class="pb-k">{TYPES.get(p["type"], "")}</span><h3><i>{esc(p["titre"])}</i></h3><p class="pb-a">{esc(p["auteurs"])}</p>'
+                f'<p class="pb-m">{esc(meta)}</p><p>{esc(p["resume"])}</p>{det}<p class="note">Lien vers la fiche de l’éditeur à ajouter.</p></div></article>')
     ext = ' target="_blank" rel="noopener"' if p.get('externe') else ''
     meta = ' · '.join(x for x in [p.get('editeur'), p.get('annee')] if x)
     det = f'<p class="pb-det">{esc(p["details"])}</p>' if p.get('details') else ''
@@ -152,8 +160,19 @@ def article(j, m, tag, titre, texte, lien, lib):
     return (f'<article class="nw" data-t="{tag}"><div class="nwd"><b>{j}</b><span>{m}</span></div><div><span class="tag p">{tag}</span>'
             f'<h3>{titre}</h3><p>{texte}</p><a href="{lien}"{ext}>{lib}</a></div></article>')
 
+MOIS_N = {m: i + 1 for i, m in enumerate(['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'])}
+def date_art(a):
+    j = re.search(r'<div class="nwd"><b>([^<]*)</b><span>([^<]*)</span>', a)
+    jour, mois = j.group(1), j.group(2).split()
+    if len(mois) == 1: return f'{mois[0]}-02-01'   # numéro de relance de Conséquence : février 2026
+    return f'{mois[1]}-{MOIS_N[mois[0]]:02d}-{int(jour) if jour.isdigit() else 1:02d}'
+
 def actualites_html(s):
-    return s.replace('<div id="news">', '<div id="news">' + ''.join(article(*a) for a in ACTUS), 1)
+    # actualités : toutes les publications, de la plus récente à la plus ancienne
+    m = re.search(r'<div id="news">(.*?)</div>\s*</div>\s*<aside', s, re.S)
+    arts = re.findall(r'<article class="nw".*?</article>', m.group(1), re.S) + [article(*a) for a in ACTUS]
+    arts.sort(key=date_art, reverse=True)
+    return s[:m.start(1)] + ''.join(arts) + s[m.end(1):]
 
 UNE = '''<div class="une">
       <a class="c" href="manuel-interafricain.html"><div class="im" style="background-image:url(assets/publications/manuel-interafricain.jpg);background-color:#fff;background-size:contain;background-repeat:no-repeat"></div><div class="tx"><div class="k">Publication · 2025</div><h3>Le <i>Manuel interafricain de philosophie</i></h3><p>Le manuel des lycées né des colloques de Dakar et de Yamoussoukro, dédié à Paulin J. Hountondji. Plaquette à télécharger.</p></div></a>
