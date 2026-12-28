@@ -1,0 +1,69 @@
+"""Version anglaise des pages principales (en/…), produite à partir des pages françaises construites.
+python3 tools/anglais.py   (à lancer après tools/integrer.py ; integrer.py l'appelle lui-même)
+Les textes absents de src/en/traductions.py restent en français (textes signés, pages non traduites)."""
+import re, sys, pathlib, html
+R = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(R / 'src/en'))
+import importlib, traductions
+importlib.reload(traductions)
+SITE = 'https://ciapphilo.org'
+EN = list(traductions.PAGES)
+
+def url(name, en):
+    base = SITE + '/' + ('en/' if en else '')
+    return base + ('' if name == 'index.html' else name)
+
+def alternates(name):
+    return (f'<link rel="alternate" hreflang="fr" href="{url(name, False)}">\n<link rel="alternate" hreflang="en" href="{url(name, True)}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{url(name, False)}">\n')
+
+def traduire(name):
+    fr = (R / name).read_text(encoding='utf-8')
+    d = {**traductions.COMMUN, **traductions.PAGES[name]}
+    def rep_text(m):
+        a, t, b = m.group(1), m.group(2), m.group(3)
+        k = t.strip()
+        if k in d:
+            lead = t[:len(t) - len(t.lstrip())]; trail = t[len(t.rstrip()):]
+            return a + lead + d[k] + trail + b
+        return m.group(0)
+    head, body = fr.split('</head>', 1)
+    # textes entre balises, hors scripts et svg
+    parts = re.split(r'(<script.*?</script>|<style.*?</style>)', body, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r'(>)([^<>]+)(<)', rep_text, parts[i])
+        parts[i] = re.sub(r'((?:alt|aria-label|title|placeholder)=")([^"]+)(")', rep_text, parts[i])
+    body = ''.join(parts)
+    body = body.replace('<sup>e</sup>', '<sup>th</sup>').replace('<sup>er</sup>', '<sup>st</sup>')
+    # liens : vers les pages anglaises quand elles existent, ancres internes de la page
+    def rep_href(m):
+        h = m.group(1)
+        if h.startswith('#'): return f'href="en/{name}{h}"'
+        p = h.split('#')[0]
+        if p in EN: return f'href="en/{h}"'
+        return m.group(0)
+    body = re.sub(r'href="([^":]+?)"', rep_href, body)
+    body = body.replace('<option value="en">', '<option value="en" selected>', 1)
+    t, dsc = d['_title'], d['_desc']
+    head = head.replace('<html lang="fr">', '<html lang="en">').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="../">', 1)
+    head = re.sub(r'<title>.*?</title>', f'<title>{html.escape(t)}</title>', head, flags=re.S)
+    head = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{html.escape(dsc)}">', head)
+    head = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{html.escape(t)}">', head)
+    head = re.sub(r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{html.escape(dsc)}">', head)
+    head = head.replace('content="fr_FR"', 'content="en_GB"')
+    head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url(name, True)}">\n' + alternates(name), head)
+    fr_head = re.sub(r'(<link rel="canonical" href="[^"]*">)', lambda m: m.group(1) + '\n' + alternates(name), fr.split('</head>', 1)[0], count=1)
+    (R / name).write_text(fr_head + '</head>' + fr.split('</head>', 1)[1], encoding='utf-8')
+    out = R / 'en' / name
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(head + '</head>' + body, encoding='utf-8')
+    # textes restés en français (contrôle)
+    reste = [x.strip() for x in re.findall(r'>([^<>]+)<', re.sub(r'<script.*?</script>|<style.*?</style>', '', body.split('<main', 1)[1].split('</main>')[0], flags=re.S))
+             if re.search(r'[a-zà-ÿ]{3}', x) and x.strip() not in d.values()]
+    return 'en/' + name, reste
+
+if __name__ == '__main__':
+    for n in EN:
+        p, reste = traduire(n)
+        print(p, 'textes non traduits :', len(reste))
+        for x in reste[:60]: print('   ·', x[:110])

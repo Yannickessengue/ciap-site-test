@@ -23,3 +23,20 @@
     evf.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});
     document.querySelectorAll('#evl li').forEach(function(li){li.hidden=!(v==='all'||li.dataset.t===v)});});
 })();
+/* FR / EN : sur les pages qui ont une version dans l'autre langue, le sélecteur y mène directement
+   (au lieu de la traduction automatique) ; écouteur en phase de capture, avant celui de site.js */
+(function(){
+  var alt={};document.querySelectorAll('link[rel=alternate][hreflang]').forEach(function(l){alt[l.getAttribute('hreflang')]=l.getAttribute('href');});
+  var sel=document.getElementById('langSel');if(!sel)return;
+  var cur=document.documentElement.lang;
+  if(cur==='en'){for(var i=0;i<sel.options.length;i++){if(sel.options[i].value==='en')sel.selectedIndex=i;}}
+  var root=new URL(document.querySelector('base')?'../':'./',location.href);
+  document.addEventListener('change',function(e){
+    if(e.target!==sel)return;var v=sel.value;
+    if((v==='en'||v==='fr')&&alt[v]&&v!==cur){
+      e.stopImmediatePropagation();
+      document.cookie='googtrans=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/';
+      var path=alt[v].replace('https://ciapphilo.org/','');if(path===''||/\/$/.test(path))path+='index.html';
+      location.href=new URL(path,root).href;}
+  },true);
+})();

@@ -357,10 +357,13 @@ def anciennes():
 
 def techniques():
     excl = {'espace-membres.html'}
-    urls = ''.join(f'<url><loc>{SITE}/{"" if p == "index.html" else p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in PAGES if p not in excl)
+    urls = ''.join(f'<url><loc>{SITE}/{p[:-10] if p.endswith("index.html") else p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in PAGES if p not in excl)
     (R / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
     (R / 'robots.txt').write_text(f'User-agent: *\nDisallow: /espace-membres.html\nDisallow: /src/\nDisallow: /tools/\nDisallow: /imports/\nDisallow: /lettres/\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
 
 if __name__ == '__main__':
-    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero); techniques()
+    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero)
+    import anglais
+    for n in anglais.EN: PAGES.append(anglais.traduire(n)[0])
+    techniques()
     print(len(PAGES), 'pages')
