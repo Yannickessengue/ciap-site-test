@@ -637,7 +637,7 @@ def memoire():
 import os
 PREPROD = os.environ.get('CIAP_PREPROD') == '1'
 JE_ID = 'hommage-tanella-boni-toulouse-2027'
-APPEL_PDF = 'assets/documents/ciap-appel-contributions-tanella-boni-18-mars-2027-epreuve.pdf'
+APPEL_PDF = 'assets/documents/ciap-appel-contributions-tanella-boni-18-mars-2027.pdf'
 
 # Textes en attente de validation (appel détaillé, Mot du président) : gardés hors du dépôt public,
 # dans prive/textes_preprod.py (ignoré par git), et chargés seulement en préproduction.
@@ -646,14 +646,21 @@ if PREPROD:
     sys.path.insert(0, str(R / 'prive'))
     from textes_preprod import APPEL, MOT
 
+SOUMISSION_ACTION = 'https://formsubmit.co/ciap.philosophie@gmail.com'  # à remplacer par l’alias FormSubmit après confirmation
+
 def form_soumission(en):
     L = (lambda f, n: n) if en else (lambda f, n: f)
     def f(n, lab, t='text', req=True, full=False, help=''):
         h = f'<span class="help">{help}</span>' if help else ''
         inp = f'<textarea name="{n}" rows="7"{" required" if req else ""}></textarea>' if t == 'area' else f'<input type="{t}" name="{n}"{" required" if req else ""}>'
         return f'<label class="fld{" full" if full else ""}"><span>{lab}{" *" if req else ""}</span>{inp}{h}</label>'
-    return f'''<form class="sub-f" id="sub-f" data-statut="brouillon" novalidate onsubmit="return false">
-  <p class="sub-demo">{L("Formulaire de démonstration (préproduction) : aucun envoi, aucun enregistrement.", "Demonstration form (pre-production): nothing is sent or stored.")}</p>
+    ar = L("Bonjour, le Conseil Inter-Africain de Philosophie (CIAP) a bien reçu votre proposition pour la journée d’étude « Écriture, dignité et humanité chez Tanella Boni » (18 mars 2027). Cet accusé de réception ne vaut pas acceptation : le comité scientifique vous communiquera sa décision à partir du 19 février 2027. Vos données servent uniquement à l’examen de votre proposition.",
+           "Hello, the Inter-African Council for Philosophy (IACP) has received your proposal for the study day “Écriture, dignité et humanité chez Tanella Boni” (18 March 2027). This acknowledgement is not an acceptance: the scientific committee will send its decision from 19 February 2027. Your data are used only to review your proposal.")
+    return f'''<form class="sub-f" id="sub-f" action="{SOUMISSION_ACTION}" method="POST" enctype="multipart/form-data" accept-charset="UTF-8">
+  <input type="hidden" name="_subject" value="{L("Proposition", "Proposal")} – Journée d’étude Tanella Boni 2027 ({L("FR", "EN")})">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_autoresponse" value="{ar}">
+  <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
   <div class="sub-g">{f("nom", L("Nom et prénom", "Full name"))}{f("email", L("Adresse électronique", "Email address"), "email")}
   {f("affiliation", L("Affiliation (ou « indépendant »)", "Affiliation (or “independent”)"))}{f("pays", L("Pays", "Country"), req=False)}
   <label class="fld"><span>{L("Type de contribution", "Type of contribution")} *</span><select name="type"><option>{L("Communication scientifique", "Scholarly paper")}</option><option>{L("Autre (à préciser)", "Other (please specify)")}</option></select></label>
@@ -661,17 +668,19 @@ def form_soumission(en):
   {f("titre", L("Titre de la proposition", "Title of the proposal"), full=True)}
   {f("resume", L("Résumé", "Abstract"), "area", full=True, help=L("250 à 400 mots.", "250 to 400 words."))}
   {f("mots_cles", L("Mots-clés", "Keywords"), full=True, help=L("Trois à cinq, séparés par des virgules.", "Three to five, separated by commas."))}
-  {f("bio", L("Notice biographique", "Biographical note"), "area", full=True, help=L("100 mots au maximum.", "Up to 100 words."))}</div>
-  <label class="chk"><input type="checkbox" required> <span>{L("J’ai lu la notice sur le traitement de mes données : elles servent uniquement à l’examen de ma proposition par le comité scientifique et ne sont ajoutées à aucune liste de diffusion.", "I have read the notice on the processing of my data: it is used only for the scientific committee’s review of my proposal and is not added to any mailing list.")}</span></label>
-  <button class="btn red" type="submit" disabled>{L("Envoyer la proposition", "Submit the proposal")}</button>
+  {f("bio", L("Notice biographique", "Biographical note"), "area", full=True, help=L("100 mots au maximum.", "Up to 100 words."))}
+  <label class="fld full"><span>{L("Fichier (facultatif)", "File (optional)")}</span><input type="file" name="fichier" accept=".pdf,.doc,.docx,.odt"><span class="help">{L("PDF, Word ou ODT, 10 Mo au maximum.", "PDF, Word or ODT, 10 MB maximum.")}</span></label></div>
+  <label class="chk"><input type="checkbox" name="consentement" value="oui" required> <span>{L("J’ai lu la notice sur le traitement de mes données : elles servent uniquement à l’examen de ma proposition par le comité scientifique et ne sont ajoutées à aucune liste de diffusion.", "I have read the notice on the processing of my data: it is used only for the scientific committee’s review of my proposal and is not added to any mailing list.")}</span></label>
+  <button class="btn red" type="submit">{L("Envoyer la proposition", "Submit the proposal")}</button>
 </form>'''
 
 def journee_main(e, en):
     L = (lambda f, n: n) if en else (lambda f, n: f)
     v = e['visuels']; a = e['appel']
     btns = f'<a class="btn yel" href="{v["affiche_pdf"]}" download type="application/pdf">{L("Télécharger l’affiche (PDF)", "Download the poster (PDF)")}</a>'
+    btns += f'<a class="btn ghost" href="{APPEL_PDF}" download type="application/pdf">{L("Télécharger l’appel à contributions (PDF)", "Download the call for contributions (PDF, in French)")}</a>'
     if PREPROD:
-        btns += f'<a class="btn ghost" href="#appel">{L("Lire l’appel", "Read the call")}</a><a class="btn ghost" href="{APPEL_PDF}" download type="application/pdf">{L("Appel à contributions (PDF, épreuve)", "Call for contributions (PDF, proof, in French)")}</a>'
+        btns += f'<a class="btn ghost" href="#appel">{L("Lire l’appel", "Read the call")}</a>'
     autre = (f'<a href="./evenements/{e["id"]}.html" hreflang="fr" lang="fr">Version française</a>' if en else f'<a href="en/evenements/{e["id"]}.html" hreflang="en" lang="en">English version</a>')
     hero = f'''<div class="crumbs-bar"><div class="wrap crumbs"><a href="index.html">{L("Accueil", "Home")}</a> · <a href="agenda.html">{L("Agenda", "Calendar")}</a> · {L("Journée d’étude Tanella Boni", "Tanella Boni study day")} · {autre}</div></div>
 <section class="phero ev">
@@ -689,7 +698,8 @@ def journee_main(e, en):
     cal = [('2027-02-05', L('Date limite de soumission', 'Submission deadline')), ('2027-02-19', L('Notification des décisions', 'Notification of decisions')),
            ('2027-03-05', L('Résumés définitifs et notices biographiques', 'Final abstracts and biographical notes')), ('2027-03-18', L('Journée d’étude, Université Toulouse – Jean Jaurès', 'Study day, Université Toulouse – Jean Jaurès'))]
     cal_li = ''.join(f'<li><b>{fdate(d, en)}</b><span>{t}</span></li>' for d, t in cal)
-    statut = (L('L’appel détaillé et la soumission en ligne ouvriront après validation des modalités par le comité scientifique.', 'The detailed call and online submission will open once the committee has approved the arrangements.'))
+    statut = (L(f'L’appel à contributions est disponible en PDF. Contact : <a href="mailto:ciap.philosophie@gmail.com">ciap.philosophie@gmail.com</a>. La soumission en ligne ouvrira après validation des modalités par le comité scientifique.', f'The call for contributions is available as a PDF (in French). Contact: <a href="mailto:ciap.philosophie@gmail.com">ciap.philosophie@gmail.com</a>. Online submission will open once the committee has approved the arrangements.'))
+    statut += f' <a class="lk" href="{APPEL_PDF}" download type="application/pdf">{L("Appel à contributions (PDF, 2 pages)", "Call for contributions (PDF, 2 pages, in French)")}</a>'
     appel = (f'<div id="appel" class="appel-tx">{APPEL["en" if en else "fr"]}</div><h3 id="soumettre">{L("Soumettre une proposition", "Submit a proposal")}</h3>{form_soumission(en)}' if PREPROD else '')
     return hero + f'''
 <section class="je">
