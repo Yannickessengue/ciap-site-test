@@ -150,19 +150,19 @@
    "category_fr": "Université et département",
    "category_en": "University and department",
    "language": "EN",
-   "url": "https://humanities.uct.ac.za/department-philosophy/contact-details",
+   "url": "https://humanities.uct.ac.za/department-philosophy",
    "domain": "humanities.uct.ac.za",
    "summary_fr": "Ressource institutionnelle : Department of Philosophy.",
    "summary_en": "Institutional resource: Department of Philosophy.",
-   "source_url": "https://humanities.uct.ac.za/department-philosophy/contact-details",
+   "source_url": "https://humanities.uct.ac.za/department-philosophy",
    "recorded_on": "2026-12-29",
    "status": "source_documentee",
    "fisp_member": null,
    "link_type": "Site institutionnel",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "La page renvoie un contenu illisible (binaire) : à rouvrir dans un navigateur."
+    "statut": "verifie",
+    "date": "2026-12-29",
+    "note": null
    }
   },
   {
@@ -231,19 +231,19 @@
    "category_fr": "Université et département",
    "category_en": "University and department",
    "language": "FR / AR",
-   "url": "https://fsh.univ-alger2.dz/index.php/fr/article-fr-fr",
-   "domain": "fsh.univ-alger2.dz",
-   "summary_fr": "Présentation institutionnelle de la faculté et de son département de philosophie.",
-   "summary_en": "Institutional presentation of the faculty and its philosophy department.",
-   "source_url": "https://fsh.univ-alger2.dz/index.php/fr/article-fr-fr",
+   "url": "https://www.asjp.cerist.dz/en/PresentationRevue/230",
+   "domain": "www.asjp.cerist.dz",
+   "summary_fr": "Le site du département ne répond pas ; lien vers la revue Dirassat falsafiya (« Études philosophiques »), publiée par le département de philosophie, sur la plateforme nationale ASJP.",
+   "summary_en": "The department’s website does not respond; link to the journal Dirassat falsafiya (“Philosophical Studies”), published by the Department of Philosophy, on the national ASJP platform.",
+   "source_url": "https://www.asjp.cerist.dz/en/PresentationRevue/230",
    "recorded_on": "2026-12-29",
    "status": "source_documentee",
    "fisp_member": null,
-   "link_type": "Site institutionnel",
+   "link_type": "Page partenaire officielle",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "Le site ne répond pas (erreur côté serveur)."
+    "statut": "verifie",
+    "date": "2026-12-29",
+    "note": null
    }
   },
   {
@@ -459,7 +459,7 @@
    "verification": {
     "statut": "en_attente",
     "date": null,
-    "note": "Le site ne répond pas (erreur côté serveur)."
+    "note": "Le site du département ne répond pas (29 déc. 2026, deux essais) ; aucune autre page officielle trouvée."
    }
   },
   {
@@ -690,19 +690,19 @@
    "category_fr": "Université et département",
    "category_en": "University and department",
    "language": "AR / EN",
-   "url": "https://www.uot.edu.ly/lit/in/?lang=en",
-   "domain": "www.uot.edu.ly",
+   "url": "https://uot.edu.ly/al/in/about.php?lang=en",
+   "domain": "uot.edu.ly",
    "summary_fr": "Département de philosophie : licence et présentation des programmes.",
    "summary_en": "Department of Philosophy: undergraduate degree and programme information.",
-   "source_url": "https://www.uot.edu.ly/lit/in/programs.php?lang=en",
+   "source_url": "https://uot.edu.ly/al/in/about.php?lang=en",
    "recorded_on": "2026-12-29",
    "status": "source_documentee",
    "fisp_member": null,
    "link_type": "Site institutionnel",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "Le site ne répond pas (erreur côté serveur)."
+    "statut": "verifie",
+    "date": "2026-12-29",
+    "note": null
    }
   },
   {
@@ -1188,7 +1188,7 @@
    "verification": {
     "statut": "en_attente",
     "date": null,
-    "note": "Le site ne répond pas ; le lien entre le CRFEA et le département de philosophie reste à établir."
+    "note": "Le site du CRFEA ne répond pas (deux essais) ; aucun site du département de philosophie de l’UNIKIN trouvé."
    }
   },
   {
@@ -1215,7 +1215,7 @@
    "verification": {
     "statut": "en_attente",
     "date": null,
-    "note": "Le site ne répond pas (erreur côté serveur)."
+    "note": "Le site du Philosophicum ne répond pas (deux essais) ; aucune autre page officielle trouvée."
    }
   },
   {
@@ -1350,7 +1350,7 @@
    "verification": {
     "statut": "en_attente",
     "date": null,
-    "note": "Le site n’a pas pu être consulté (robots.txt illisible)."
+    "note": "Le site de l’Université de Sfax et celui de la FLSH Sfax (flshs.rnu.tn) n’ont pas pu être consultés par l’outil de vérification ; à ouvrir dans un navigateur."
    }
   },
   {
@@ -1404,7 +1404,7 @@
    "verification": {
     "statut": "en_attente",
     "date": null,
-    "note": "Le site n’a pas pu être consulté (robots.txt illisible)."
+    "note": "Les sites de l’Université de Tunis El Manar et de l’ISSHT (issht.rnu.tn) n’ont pas pu être consultés par l’outil de vérification ; à ouvrir dans un navigateur."
    }
   },
   {
@@ -1485,7 +1485,7 @@
    "verification": {
     "statut": "en_attente",
     "date": null,
-    "note": "L’URL mène au département de philosophie d’une autre université (Capital University, ex-Helwan), pas à Cairo University."
+    "note": "L’URL menait à Capital University (ex-Helwan). Aucune page officielle du département de philosophie de Cairo University trouvée ; seule sa revue Diogène est en ligne (journals.ekb.eg)."
    }
   }
  ],
