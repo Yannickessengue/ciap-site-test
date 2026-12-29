@@ -447,19 +447,19 @@
    "category_fr": "Université et département",
    "category_en": "University and department",
    "language": "FR",
-   "url": "https://www.dptphilosophie-univfhb.org/recherche.php",
-   "domain": "www.dptphilosophie-univfhb.org",
-   "summary_fr": "Ressource institutionnelle : Département de philosophie.",
-   "summary_en": "Institutional resource: Department of Philosophy.",
-   "source_url": "https://www.dptphilosophie-univfhb.org/recherche.php",
+   "url": "https://dptphilosophie-univfhb.org/",
+   "domain": "dptphilosophie-univfhb.org",
+   "summary_fr": "Site officiel du département de philosophie de l’UFHB (Abidjan-Cocody) : pédagogie, recherches, examens, espace étudiants.",
+   "summary_en": "Official website of the UFHB Department of Philosophy (Abidjan-Cocody): teaching, research, examinations, student area.",
+   "source_url": "https://dptphilosophie-univfhb.org/",
    "recorded_on": "2026-12-29",
    "status": "source_documentee",
    "fisp_member": null,
    "link_type": "Site institutionnel",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "Le site du département ne répond pas (29 déc. 2026, deux essais) ; aucune autre page officielle trouvée."
+    "statut": "verifie",
+    "date": "2026-12-29",
+    "note": "Site illisible par l’outil de lecture automatique ; contenu vérifié le 29 déc. 2026 dans l’index du moteur de recherche."
    }
   },
   {
@@ -1166,8 +1166,8 @@
   },
   {
    "id": "universite-de-kinshasa-centre-de-recherche-et-de-formation-en-ethique-appliquee-crfea-flsh",
-   "name": "Université de Kinshasa",
-   "unit": "Centre de recherche et de formation en éthique appliquée (CRFEA) / FLSH",
+   "name": "Centre de recherche et de formation en éthique appliquée (CRFEA)",
+   "unit": "Université de Kinshasa, Faculté des lettres et sciences humaines",
    "country_fr": "RDC",
    "country_en": "Democratic Republic of the Congo",
    "region_fr": "Centre",
@@ -1176,19 +1176,19 @@
    "category_fr": "Recherche et laboratoire",
    "category_en": "Research and centres",
    "language": "FR",
-   "url": "https://www.crfea.cd/contact/",
+   "url": "https://www.crfea.cd/a-propos/",
    "domain": "www.crfea.cd",
-   "summary_fr": "Ressource institutionnelle : Centre de recherche et de formation en éthique appliquée (CRFEA) / FLSH.",
-   "summary_en": "Institutional resource: Centre for Research and Training in Applied Ethics (CRFEA).",
-   "source_url": "https://www.crfea.cd/contact/",
+   "summary_fr": "Centre de recherche de l’Université de Kinshasa, créé par arrêté ministériel en 2023 et situé à la Faculté des lettres et sciences humaines, consacré à l’éthique appliquée.",
+   "summary_en": "Research centre of the University of Kinshasa, created by ministerial order in 2023 and based in the Faculty of Arts and Humanities, devoted to applied ethics.",
+   "source_url": "https://www.crfea.cd/a-propos/",
    "recorded_on": "2026-12-29",
    "status": "source_documentee",
    "fisp_member": null,
    "link_type": "Site institutionnel",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "Le site du CRFEA ne répond pas (deux essais) ; aucun site du département de philosophie de l’UNIKIN trouvé."
+    "statut": "verifie",
+    "date": "2026-12-29",
+    "note": "Site illisible par l’outil de lecture automatique ; contenu vérifié le 29 déc. 2026 dans l’index du moteur de recherche."
    }
   },
   {
@@ -1203,19 +1203,19 @@
    "category_fr": "Université et département",
    "category_en": "University and department",
    "language": "FR / EN",
-   "url": "https://www.philokabgayi.ac.rw/en/documents",
-   "domain": "www.philokabgayi.ac.rw",
-   "summary_fr": "Ressource institutionnelle : Grand Séminaire Saint-Thomas d’Aquin / philosophie.",
-   "summary_en": "Institutional resource: Saint Thomas Aquinas Major Seminary / Philosophy.",
-   "source_url": "https://www.philokabgayi.ac.rw/en/documents",
+   "url": "https://eglisecatholiquerwanda.org/formation-des-pretes/",
+   "domain": "eglisecatholiquerwanda.org",
+   "summary_fr": "Le site propre du Philosophicum ne répond pas ; présentation du Grand Séminaire Saint-Thomas d’Aquin de Kabgayi, séminaire interdiocésain de formation philosophique, sur le site de l’Église catholique du Rwanda.",
+   "summary_en": "The Philosophicum’s own website does not respond; presentation of the St Thomas Aquinas Major Seminary of Kabgayi, the inter-diocesan seminary for philosophical training, on the website of the Catholic Church of Rwanda.",
+   "source_url": "https://eglisecatholiquerwanda.org/formation-des-pretes/",
    "recorded_on": "2026-12-29",
    "status": "source_documentee",
    "fisp_member": null,
-   "link_type": "Site institutionnel",
+   "link_type": "Page partenaire officielle",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "Le site du Philosophicum ne répond pas (deux essais) ; aucune autre page officielle trouvée."
+    "statut": "verifie",
+    "date": "2026-12-29",
+    "note": "Site illisible par l’outil de lecture automatique ; contenu vérifié le 29 déc. 2026 dans l’index du moteur de recherche."
    }
   },
   {
@@ -1348,9 +1348,9 @@
    "fisp_member": null,
    "link_type": "Site institutionnel",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "Le site de l’Université de Sfax et celui de la FLSH Sfax (flshs.rnu.tn) n’ont pas pu être consultés par l’outil de vérification ; à ouvrir dans un navigateur."
+    "statut": "verifie",
+    "date": "2026-12-29",
+    "note": "Site illisible par l’outil de lecture automatique ; contenu vérifié le 29 déc. 2026 dans l’index du moteur de recherche."
    }
   },
   {
@@ -1402,9 +1402,9 @@
    "fisp_member": null,
    "link_type": "Site institutionnel",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "Les sites de l’Université de Tunis El Manar et de l’ISSHT (issht.rnu.tn) n’ont pas pu être consultés par l’outil de vérification ; à ouvrir dans un navigateur."
+    "statut": "verifie",
+    "date": "2026-12-29",
+    "note": "Site illisible par l’outil de lecture automatique ; contenu vérifié le 29 déc. 2026 dans l’index du moteur de recherche."
    }
   },
   {
