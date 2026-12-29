@@ -677,7 +677,7 @@ def form_soumission(en):
 def journee_main(e, en):
     L = (lambda f, n: n) if en else (lambda f, n: f)
     v = e['visuels']; a = e['appel']
-    btns = f'<a class="btn yel" href="{v["affiche_pdf"]}" download type="application/pdf">{L("Télécharger l’affiche (PDF)", "Download the poster (PDF)")}</a>'
+    btns = f'<a class="btn red" href="#soumettre">{L("Soumettre une proposition", "Submit a proposal")}</a><a class="btn yel" href="{v["affiche_pdf"]}" download type="application/pdf">{L("Télécharger l’affiche (PDF)", "Download the poster (PDF)")}</a>'
     btns += f'<a class="btn ghost" href="{APPEL_PDF}" download type="application/pdf">{L("Télécharger l’appel à contributions (PDF)", "Download the call for contributions (PDF, in French)")}</a>'
     if PREPROD:
         btns += f'<a class="btn ghost" href="#appel">{L("Lire l’appel", "Read the call")}</a>'
@@ -698,9 +698,9 @@ def journee_main(e, en):
     cal = [('2027-02-05', L('Date limite de soumission', 'Submission deadline')), ('2027-02-19', L('Notification des décisions', 'Notification of decisions')),
            ('2027-03-05', L('Résumés définitifs et notices biographiques', 'Final abstracts and biographical notes')), ('2027-03-18', L('Journée d’étude, Université Toulouse – Jean Jaurès', 'Study day, Université Toulouse – Jean Jaurès'))]
     cal_li = ''.join(f'<li><b>{fdate(d, en)}</b><span>{t}</span></li>' for d, t in cal)
-    statut = (L(f'L’appel à contributions est disponible en PDF. Contact : <a href="mailto:ciap.philosophie@gmail.com">ciap.philosophie@gmail.com</a>. La soumission en ligne ouvrira après validation des modalités par le comité scientifique.', f'The call for contributions is available as a PDF (in French). Contact: <a href="mailto:ciap.philosophie@gmail.com">ciap.philosophie@gmail.com</a>. Online submission will open once the committee has approved the arrangements.'))
+    statut = (L(f'L’appel à contributions est disponible en PDF. Contact : <a href="mailto:ciap.philosophie@gmail.com">ciap.philosophie@gmail.com</a>. Les propositions se soumettent avec le formulaire ci-dessous.', f'The call for contributions is available as a PDF (in French). Contact: <a href="mailto:ciap.philosophie@gmail.com">ciap.philosophie@gmail.com</a>. Proposals are submitted with the form below.'))
     statut += f' <a class="lk" href="{APPEL_PDF}" download type="application/pdf">{L("Appel à contributions (PDF, 2 pages)", "Call for contributions (PDF, 2 pages, in French)")}</a>'
-    appel = (f'<div id="appel" class="appel-tx">{APPEL["en" if en else "fr"]}</div><h3 id="soumettre">{L("Soumettre une proposition", "Submit a proposal")}</h3>{form_soumission(en)}' if PREPROD else '')
+    appel = (f'<div id="appel" class="appel-tx">{APPEL["en" if en else "fr"]}</div>' if PREPROD else '') + f'<h3 id="soumettre">{L("Soumettre une proposition", "Submit a proposal")}</h3>{form_soumission(en)}'
     return hero + f'''
 <section class="je">
   <div class="wrap je-g">
