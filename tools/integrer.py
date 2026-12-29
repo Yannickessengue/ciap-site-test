@@ -672,6 +672,7 @@ def form_soumission(en):
   <label class="fld full"><span>{L("Fichier (facultatif)", "File (optional)")}</span><input type="file" name="fichier" accept=".pdf,.doc,.docx,.odt"><span class="help">{L("PDF, Word ou ODT, 10 Mo au maximum.", "PDF, Word or ODT, 10 MB maximum.")}</span></label></div>
   <label class="chk"><input type="checkbox" name="consentement" value="oui" required> <span>{L("J’ai lu la notice sur le traitement de mes données : elles servent uniquement à l’examen de ma proposition par le comité scientifique et ne sont ajoutées à aucune liste de diffusion.", "I have read the notice on the processing of my data: it is used only for the scientific committee’s review of my proposal and is not added to any mailing list.")}</span></label>
   <button class="btn red" type="submit">{L("Envoyer la proposition", "Submit the proposal")}</button>
+  <p class="help">{L("En cas de difficulté d’envoi, adressez votre proposition à", "If the form cannot be sent, email your proposal to")} <a href="mailto:ciap.philosophie@gmail.com?subject={L("Proposition%20%E2%80%93%20Journ%C3%A9e%20d%E2%80%99%C3%A9tude%20Tanella%20Boni%202027", "Proposal%20%E2%80%93%20Tanella%20Boni%20study%20day%202027")}">ciap.philosophie@gmail.com</a>.</p>
 </form>'''
 
 def journee_main(e, en):
