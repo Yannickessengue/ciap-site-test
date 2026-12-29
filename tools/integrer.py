@@ -11,7 +11,7 @@ import json, re, html, pathlib, datetime, sys
 R = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(R / 'tools'))
 from commun import esc, ital, fdate, fperiode, STATUT, TYPES, sort_ev
-import publications
+import publications, repertoire
 
 SITE = 'https://ciapphilo.org'
 MAIL = 'contact@ciapphilo.org'
@@ -27,7 +27,7 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 MENU = [
  ('Le CIAP', 'le-ciap.html', ([('Mot du président', 'president.html')] if __import__('os').environ.get('CIAP_PREPROD') == '1' else []) + [('Histoire &amp; gouvernance', 'le-ciap.html'), ('Statuts', 'statuts.html'), ('Documents', 'documents.html'), ('Partenaires', 'partenaires.html')]),
  ('Agenda &amp; diffusion', 'agenda.html', [('Agenda scientifique', 'agenda.html'), ('African Philosophy Diffusion', 'diffusion.html'), ('<i>Nouvelles du CIAP</i>', 'diffusion.html#nouvelles'), ('Actualités', 'actualites.html'), ('Médias', 'medias.html')]),
- ('Observatoire', 'observatoire.html', [('Carte et répertoire', 'observatoire.html'), ('Annuaire des sociétés', 'societes.html'), ('Enregistrer sa société', 'societes.html#enregistrer')]),
+ ('Observatoire', 'observatoire.html', [('Carte et répertoire', 'observatoire.html'), ('Répertoire des sites', 'repertoire-sites.html'), ('Annuaire des sociétés', 'societes.html'), ('Enregistrer sa société', 'societes.html#enregistrer')]),
  ('Tokyo 2028', 'tokyo-2028.html', [('Cap sur Tokyo 2028', 'tokyo-2028.html'), ('Congrès &amp; rencontres', 'congres.html'), ('Biennale de philosophie (BIPSEFA)', 'biennale.html'), ('Éthiopie 2032', 'congres.html#ethiopie-2032')]),
  ('Publications', 'publications.html', [('Revue <i>Conséquence</i>', 'revue.html'), ('Publications &amp; recherches', 'publications.html'), ('Manuel interafricain', 'manuel-interafricain.html'), ('Proposer un projet de recherche', 'publications.html#projets'), ('Enseignement', 'enseignement.html')]),
  ('Mémoire &amp; archives', 'memoire.html', [('Espace Mémoire', 'memoire.html'), ('Espace Hountondji', 'espace-hountondji.html'), ('Hommage à Tanella Boni', 'tanella-boni.html'), ('Archives historiques', 'memoire.html#archives'), ('Cotonou 2025 en images', 'medias.html#gal')]),
@@ -64,8 +64,8 @@ def seo(name, title, desc, ld=None, noindex=False):
             {"@type": "ListItem", "position": 2, "name": html.unescape(re.sub(r'<[^>]+>', '', title.split(' — ')[0])), "item": url}]})
     return (f'<link rel="canonical" href="{url}">\n' + ('<meta name="robots" content="noindex, nofollow">\n' if noindex else '') +
             f'<meta property="og:type" content="website"><meta property="og:site_name" content="CIAP/IACP — Conseil Inter-Africain de Philosophie · Inter-African Council for Philosophy">\n'
-            f'<meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(desc)}">\n'
-            f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/og-ciap.jpg"><meta property="og:locale" content="fr_FR">\n'
+            f'<meta property="og:title" content="{esc(repertoire.OG_TITLE.get(name, title))}"><meta property="og:description" content="{esc(desc)}">\n'
+            f'<meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/{repertoire.OG_IMG.get(name, "assets/og-ciap.jpg")}"><meta property="og:locale" content="fr_FR">\n'
             f'<meta name="twitter:card" content="summary_large_image">\n'
             + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in lds) +
             '<link rel="stylesheet" href="assets/ciap-plus.css">\n')
@@ -97,6 +97,8 @@ CORRECTIONS = [  # consigne du 28 décembre 2026
 
 def finir(s, name, title=None, desc=None, ld=None, noindex=False):
     for a_, b_ in CORRECTIONS: s = s.replace(a_, b_)
+    s = s.replace('<li><a href="societes.html">Annuaire des sociétés</a></li>', '<li><a href="societes.html">Annuaire des sociétés</a></li><li><a href="repertoire-sites.html">Répertoire des sites</a></li>')
+    s = s.replace('<div class="callout"><div><h3>Votre société n’apparaît pas', '<div class="propose"><div><h3>Les sites de la philosophie en Afrique</h3><p>Départements, sociétés, centres de recherche, collectifs et réseaux : leurs sites web sont réunis, pays par pays, dans le répertoire numérique du CIAP.</p></div><a class="btn line" href="repertoire-sites.html">Répertoire des sites</a></div>\n    <div class="callout"><div><h3>Votre société n’apparaît pas', 1)
     title = titre_bilingue(html.unescape(title or re.search(r'<title>(.*?)</title>', s).group(1)), name)
     t = title
     d = desc or (re.search(r'<meta name="description" content="(.*?)">', s) or [None, ''])[1]
@@ -295,7 +297,7 @@ def accueil():
   <div class="wrap evobs-in">
     <div><div class="eyebrow">Agenda scientifique</div><h2 id="ev-h">Prochains <em>rendez-vous</em></h2>
       <ul class="evs">{evs}</ul>
-      <p class="more"><a class="lk" href="agenda.html">Tout l’agenda →</a> <a class="lk" href="diffusion.html#proposer">Annoncer un événement →</a></p></div>
+      <p class="more"><a class="lk" href="agenda.html">Tout l’agenda →</a> <a class="lk" href="diffusion.html#proposer">Annoncer un événement →</a> <a class="lk" href="repertoire-sites.html">Répertoire des sites →</a></p></div>
     <a class="obs-card" href="observatoire.html"><div class="eyebrow">Observatoire</div><h3>La carte des sociétés de philosophie</h3>
       {carte_obs()}<span class="lk">Explorer la carte et le répertoire →</span></a>
   </div>
@@ -543,6 +545,7 @@ def observatoire():
             f'<dl><dt>CIAP</dt><dd>{CIAP[x["affiliation_ciap"]]}</dd><dt>FISP</dt><dd>{FISP[x["affiliation_fisp"]]}</dd><dt>Vérifié</dt><dd>{fdate(x["date_verification"]) if x.get("date_verification") else "à vérifier"}</dd></dl></li>'
             for x in xs) + '</ul>'
     main = phero('Observatoire', 'L’Afrique des <em>sociétés de philosophie</em>', 'Connaître et représenter les sociétés, associations, réseaux et institutions philosophiques d’Afrique, des Caraïbes et des diasporas. Chaque fiche indique sa source et sa date de vérification.', 'Observatoire') + f'''
+<section class="rp-band"><div class="wrap"><div class="propose" style="margin-top:0"><div><div class="eyebrow">Nouveau · ressources numériques</div><h3>Les lieux de la philosophie en Afrique</h3><p>{len(repertoire.PUB)} sites de départements, sociétés, centres de recherche, collectifs et réseaux, classés par pays, avec lien direct et date de vérification.</p></div><a class="btn red" href="repertoire-sites.html">Ouvrir le répertoire des sites</a></div></div></section>
 <section>
   <div class="wrap two obs">
     <div><h2>Cartographie</h2>{LEGENDE}<p class="note">Couverture visée : tout le continent, le Maghreb, Madagascar et les îles, les mondes anglophone, lusophone, arabophone et hispanophone, Haïti et les Caraïbes, le Brésil et l’Amérique latine, les diasporas.</p></div>
@@ -805,9 +808,16 @@ def techniques():
     (R / 'robots.txt').write_text(f'User-agent: *\nDisallow: /espace-membres.html\nDisallow: /src/\nDisallow: /tools/\nDisallow: /imports/\nDisallow: /lettres/\nDisallow: /test-nouvelles.html\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
 
 if __name__ == '__main__':
-    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero); tanella(); memoire(); preprod_pages()
+    accueil(); anciennes(); agenda(); diffusion(); observatoire(); hountondji(); publications.pages(nouvelle, phero); tanella(); memoire(); repertoire.pages(nouvelle, phero, EN_MAIN, en_main); preprod_pages()
     import anglais
     anglais.EXTRA.update(EN_MAIN)
+    anglais.OGT.update(repertoire.OG_TITLE)
+    n_ = len(repertoire.PUB)
+    anglais.traductions.COMMUN.update({'Répertoire des sites': 'Directory of websites', 'Répertoire des sites →': 'Directory of websites →',
+        'Ouvrir le répertoire des sites': 'Open the directory of websites', 'Nouveau · ressources numériques': 'New · digital resources',
+        'Les lieux de la philosophie en Afrique': 'Philosophical spaces across Africa', 'Les sites de la philosophie en Afrique': 'Philosophy websites across Africa',
+        f'{n_} sites de départements, sociétés, centres de recherche, collectifs et réseaux, classés par pays, avec lien direct et date de vérification.': f'{n_} websites of departments, societies, research centres, student groups and networks, by country, with direct link and date checked.',
+        'Départements, sociétés, centres de recherche, collectifs et réseaux : leurs sites web sont réunis, pays par pays, dans le répertoire numérique du CIAP.': 'Departments, societies, research centres, student groups and networks: their websites are gathered, country by country, in the IACP digital directory.'})
     anglais.HABILLAGE.append((carte_hero(), carte_hero(True)))
     for n in anglais.en_pages(): PAGES.append(anglais.traduire(n)[0])
     techniques()

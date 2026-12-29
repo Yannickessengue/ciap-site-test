@@ -7,7 +7,8 @@ sys.path.insert(0, str(R / 'src/en'))
 import importlib, traductions
 importlib.reload(traductions)
 SITE = 'https://ciapphilo.org'
-EXTRA = {}   # pages dont integrer.py fournit lui-même le contenu anglais : nom -> {main, _title, _desc}
+EXTRA = {}
+OGT = {}     # og:title imposé (fiches du répertoire)   # pages dont integrer.py fournit lui-même le contenu anglais : nom -> {main, _title, _desc}
 def en_pages(): return list(traductions.PAGES) + [n for n in EXTRA if n not in traductions.PAGES]
 EN = en_pages()
 
@@ -82,9 +83,10 @@ def traduire(name):
     head = head.replace('<html lang="fr">', '<html lang="en">').replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<base href="' + '../' * (name.count('/') + 1) + '">', 1)
     head = re.sub(r'<title>.*?</title>', f'<title>{html.escape(t)}</title>', head, flags=re.S)
     head = re.sub(r'<meta name="description" content=".*?">', f'<meta name="description" content="{html.escape(dsc)}">', head)
-    head = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{html.escape(t)}">', head)
+    head = re.sub(r'<meta property="og:title" content=".*?">', f'<meta property="og:title" content="{html.escape(OGT.get(name, t))}">', head)
     head = re.sub(r'<meta property="og:description" content=".*?">', f'<meta property="og:description" content="{html.escape(dsc)}">', head)
     head = head.replace('content="fr_FR"', 'content="en_GB"')
+    head = re.sub(r'<meta property="og:url" content="[^"]*">', f'<meta property="og:url" content="{url(name, True)}">', head)
     head = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{url(name, True)}">\n' + alternates(name), head)
     fr_head = re.sub(r'(<link rel="canonical" href="[^"]*">)', lambda m: m.group(1) + '\n' + alternates(name), fr_src.split('</head>', 1)[0], count=1)
     (R / name).write_text(fr_head + '</head>' + fr_src.split('</head>', 1)[1], encoding='utf-8')
