@@ -60,7 +60,7 @@ def suggest(en):
     return f'mailto:{MAIL}?subject={sub}&body={body}'
 
 def carte(e, en):
-    part = e['link_type'].startswith('Page ')
+    part = e['link_type'].startswith(('Page partenaire', 'Page du partenaire'))
     t = (f'<article class="rp-c" id="{e["id"]}"><p class="rp-k">{esc(e["category_en" if en else "category_fr"])} · {esc(e["language"])}</p>'
          f'<h3><a href="repertoire-sites/{e["id"]}.html">{esc(e["name"])}</a></h3>')
     if not e['summary_fr'].startswith('Ressource institutionnelle :') and ' / ' not in e['unit']:
@@ -118,7 +118,7 @@ def main_liste(en, phero):
 </section>'''
 
 def main_fiche(e, en, phero):
-    part = e['link_type'].startswith('Page ')
+    part = e['link_type'].startswith(('Page partenaire', 'Page du partenaire'))
     pays = e['country_en' if en else 'country_fr']
     head = phero(L(en, 'Répertoire des sites', 'Directory of websites') + ' · ' + esc(pays), esc(e['name']),
                  esc(e['summary_en' if en else 'summary_fr']),

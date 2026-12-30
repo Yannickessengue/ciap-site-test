@@ -1473,19 +1473,19 @@
    "category_fr": "Université et département",
    "category_en": "University and department",
    "language": "EN / AR",
-   "url": "https://arts.capu.edu.eg/en/component/sppagebuilder/page/299",
-   "domain": "arts.capu.edu.eg",
-   "summary_fr": "Département couvrant notamment les traditions philosophiques islamiques, la philosophie politique et les études anciennes.",
-   "summary_en": "Philosophy department covering Islamic philosophy, politics and ancient thought among other fields.",
-   "source_url": "https://arts.capu.edu.eg/en/component/sppagebuilder/page/299",
+   "url": "https://cu.edu.eg/old/page.php?pg=contentFront%2FSubSectionData.php&SubSectionId=832",
+   "domain": "cu.edu.eg",
+   "summary_fr": "Le site de la Faculté des lettres (arts.cu.edu.eg) ne répond pas ; lien vers le portail officiel de l’Université du Caire, qui répertorie le département de philosophie parmi les départements de la Faculté des lettres.",
+   "summary_en": "The Faculty of Arts website (arts.cu.edu.eg) does not respond; link to the official Cairo University portal, which lists the Department of Philosophy among the Faculty of Arts departments.",
+   "source_url": "https://cu.edu.eg/old/page.php?pg=contentFront%2FSubSectionData.php&SubSectionId=832",
    "recorded_on": "2026-12-29",
    "status": "source_documentee",
    "fisp_member": null,
-   "link_type": "Site institutionnel",
+   "link_type": "Page institutionnelle (ancien portail)",
    "verification": {
-    "statut": "en_attente",
-    "date": null,
-    "note": "L’URL menait à Capital University (ex-Helwan). Aucune page officielle du département de philosophie de Cairo University trouvée ; seule sa revue Diogène est en ligne (journals.ekb.eg)."
+    "statut": "verifie",
+    "date": "2026-12-30",
+    "note": "Site illisible par l’outil de lecture automatique ; contenu vérifié le 30 déc. 2026 dans l’index du moteur de recherche (ancien portail officiel cu.edu.eg)."
    }
   },
   {
