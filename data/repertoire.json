@@ -1595,6 +1595,33 @@
     "date": "2026-12-30",
     "note": null
    }
+  },
+  {
+   "id": "ens-bouzareah-departement-de-philosophie-dz",
+   "name": "École normale supérieure de Bouzaréah — Département de philosophie",
+   "unit": "ENS Bouzaréah, Alger",
+   "country_fr": "Algérie",
+   "country_en": "Algeria",
+   "category": "dept",
+   "category_fr": "Université et département",
+   "category_en": "University and department",
+   "language": "FR / AR / EN",
+   "summary_fr": "Département de philosophie de l’École normale supérieure de Bouzaréah : formation des enseignants de philosophie du primaire et du secondaire.",
+   "summary_en": "Department of Philosophy of the École normale supérieure de Bouzaréah: training of primary and secondary philosophy teachers.",
+   "domain": "ensb.dz",
+   "url": "https://ensb.dz/en/departement/philosophy-department-2/",
+   "source_url": "https://ensb.dz/wp-content/uploads/2025/07/Department-of-Philosophy.pdf",
+   "link_type": "Site institutionnel",
+   "fisp_member": null,
+   "status": "source_documentee",
+   "verification": {
+    "statut": "verifie",
+    "date": "2026-12-30",
+    "note": "Page du département vérifiée dans l’index du moteur de recherche ; document officiel du département (juillet 2025) lu le 30 déc. 2026."
+   },
+   "recorded_on": "2026-12-30",
+   "region_fr": "Nord",
+   "region_en": "North"
   }
  ],
  "note": "Répertoire des ressources numériques (CIAP). Seules les fiches au statut « verifie » sont publiées. fisp_member null = non renseigné ; le référencement ne vaut pas affiliation au CIAP."
