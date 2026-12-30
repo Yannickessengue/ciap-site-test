@@ -1,7 +1,7 @@
 {
  "schema": "ciap.directory.v1",
  "scope": "Afrique — continent et îles",
- "date": "2026-12-29",
+ "date": "2026-12-30",
  "entries": [
   {
    "id": "azanian-philosophical-society-aps-afrique-du-sud-south-africa",
@@ -1486,6 +1486,114 @@
     "statut": "en_attente",
     "date": null,
     "note": "L’URL menait à Capital University (ex-Helwan). Aucune page officielle du département de philosophie de Cairo University trouvée ; seule sa revue Diogène est en ligne (journals.ekb.eg)."
+   }
+  },
+  {
+   "id": "aji-nfekrou-philosophy-4-communities-ma",
+   "name": "Aji N’Fekrou | Philosophy 4 Communities",
+   "unit": "Casablanca — ateliers de philosophie communautaire",
+   "country_fr": "Maroc",
+   "country_en": "Morocco",
+   "region_fr": "Nord",
+   "region_en": "Northern",
+   "category": "network",
+   "category_fr": "Réseau et initiative",
+   "category_en": "Network and initiative",
+   "language": "FR / AR (darija)",
+   "url": "https://if-maroc.org/casablanca/evenements/les-ateliers-if/",
+   "domain": "if-maroc.org",
+   "summary_fr": "Initiative d’ateliers participatifs de philosophie dans le cadre communautaire, notamment en darija et en français ; source du partenaire d’accueil.",
+   "summary_en": "A community initiative for participatory philosophical discussion in Moroccan Arabic and French; documented by its venue partner.",
+   "source_url": "https://if-maroc.org/casablanca/evenements/les-ateliers-if/",
+   "recorded_on": "2026-12-30",
+   "status": "source_documentee",
+   "fisp_member": null,
+   "link_type": "Page du partenaire institutionnel",
+   "verification": {
+    "statut": "verifie",
+    "date": "2026-12-30",
+    "note": null
+   }
+  },
+  {
+   "id": "university-mauritius-philosophical-thoughts-mu",
+   "name": "University of Mauritius",
+   "unit": "Department of Social Studies / Philosophical Thoughts Across Continents",
+   "country_fr": "Maurice",
+   "country_en": "Mauritius",
+   "region_fr": "Est",
+   "region_en": "Eastern",
+   "category": "dept",
+   "category_fr": "Université et département",
+   "category_en": "University and department",
+   "language": "EN / FR",
+   "url": "https://online.uom.ac.mu/moduledirectory/ModuleDescription.asp?moduleId=7905",
+   "domain": "online.uom.ac.mu",
+   "summary_fr": "Le catalogue universitaire présente un module consacré aux pensées philosophiques à travers les continents, sans attester un département autonome.",
+   "summary_en": "The university catalogue lists a module on philosophical thought across continents; it does not establish a standalone philosophy department.",
+   "source_url": "https://online.uom.ac.mu/moduledirectory/ModuleDescription.asp?moduleId=7905",
+   "recorded_on": "2026-12-30",
+   "status": "source_documentee",
+   "fisp_member": null,
+   "link_type": "Site institutionnel",
+   "verification": {
+    "statut": "verifie",
+    "date": "2026-12-30",
+    "note": null
+   }
+  },
+  {
+   "id": "annales-universite-bangui-surandara-cf",
+   "name": "Annales de l’Université de Bangui — SURANDARA",
+   "unit": "Série A : lettres et sciences humaines",
+   "country_fr": "République centrafricaine",
+   "country_en": "Central African Republic",
+   "region_fr": "Centre",
+   "region_en": "Central",
+   "category": "research",
+   "category_fr": "Recherche et laboratoire",
+   "category_en": "Research and centres",
+   "language": "FR",
+   "url": "https://www.surandara-ub.org/equipe/",
+   "domain": "www.surandara-ub.org",
+   "summary_fr": "Revue multidisciplinaire dont la philosophie figure parmi les disciplines de la série A.",
+   "summary_en": "Multidisciplinary journal whose Series A includes philosophy among its fields.",
+   "source_url": "https://www.surandara-ub.org/equipe/",
+   "recorded_on": "2026-12-30",
+   "status": "source_documentee",
+   "fisp_member": null,
+   "link_type": "Site institutionnel",
+   "verification": {
+    "statut": "verifie",
+    "date": "2026-12-30",
+    "note": null
+   }
+  },
+  {
+   "id": "universite-bangui-philosophie-cf",
+   "name": "Université de Bangui",
+   "unit": "FLSH / Département de philosophie",
+   "country_fr": "République centrafricaine",
+   "country_en": "Central African Republic",
+   "region_fr": "Centre",
+   "region_en": "Central",
+   "category": "dept",
+   "category_fr": "Université et département",
+   "category_en": "University and department",
+   "language": "FR",
+   "url": "https://www.surandara-ub.org/flsh/",
+   "domain": "www.surandara-ub.org",
+   "summary_fr": "La faculté des lettres et sciences humaines répertorie un département de philosophie dans son organisation académique.",
+   "summary_en": "The Faculty of Arts and Humanities lists a Department of Philosophy in its academic structure.",
+   "source_url": "https://www.surandara-ub.org/flsh/",
+   "recorded_on": "2026-12-30",
+   "status": "source_documentee",
+   "fisp_member": null,
+   "link_type": "Site institutionnel",
+   "verification": {
+    "statut": "verifie",
+    "date": "2026-12-30",
+    "note": null
    }
   }
  ],

@@ -1,0 +1,974 @@
+{
+ "schema": "ciap.map.v1",
+ "as_of": "2026-12-30",
+ "directory_source": "CIAP_annuaire_web_v1.json",
+ "data_status": "projet_deploiement; revalider liens avant publication, recompter selon selection finale",
+ "scope": "54 États africains + Sahara occidental présenté distinctement selon la cartographie existante",
+ "resource_total": 59,
+ "resource_country_count": 28,
+ "fisp_society_count": 6,
+ "fisp_country_count": 5,
+ "ciap_affiliation_note": "Le tableau vide indique absence de décision d’affiliation documentée dans ce jeu de données, pas absence de membres. Importer les décisions validées par le bureau CIAP depuis le registre officiel, jamais déduire à partir des ressources.",
+ "countries": {
+  "DZ": {
+   "iso2": "DZ",
+   "country_fr": "Algérie",
+   "country_en": "Algeria",
+   "region_fr": "Nord",
+   "country_scope": "etat",
+   "resource_count": 3,
+   "resource_breakdown": {
+    "dept": 3
+   },
+   "resource_ids": [
+    "universite-alger-2-faculte-des-sciences-humaines-departement-de-philosophie",
+    "universite-batna-1-departement-de-philosophie",
+    "universite-mohamed-boudiaf-msila-departement-de-philosophie"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "AO": {
+   "iso2": "AO",
+   "country_fr": "Angola",
+   "country_en": "Angola",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "BJ": {
+   "iso2": "BJ",
+   "country_fr": "Bénin",
+   "country_en": "Benin",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "BW": {
+   "iso2": "BW",
+   "country_fr": "Botswana",
+   "country_en": "Botswana",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "university-of-botswana-faculty-of-humanities-education-and-social-sciences-philosophy-theology-and-historical-studies"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "BF": {
+   "iso2": "BF",
+   "country_fr": "Burkina Faso",
+   "country_en": "Burkina Faso",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "BI": {
+   "iso2": "BI",
+   "country_fr": "Burundi",
+   "country_en": "Burundi",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "CV": {
+   "iso2": "CV",
+   "country_fr": "Cabo Verde",
+   "country_en": "Cabo Verde",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "universidade-de-cabo-verde-praia-coordenacao-filosofia-historia-cultura-e-artes"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "CM": {
+   "iso2": "CM",
+   "country_fr": "Cameroun",
+   "country_en": "Cameroon",
+   "region_fr": "Centre",
+   "country_scope": "etat",
+   "resource_count": 2,
+   "resource_breakdown": {
+    "network": 1,
+    "dept": 1
+   },
+   "resource_ids": [
+    "groupe-jogoo-philosophie-africaine-debats-questions-reseau-de-recherche-research-network",
+    "universite-de-maroua-falsh-philosophie"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "CF": {
+   "iso2": "CF",
+   "country_fr": "République centrafricaine",
+   "country_en": "Central African Republic",
+   "region_fr": "Centre",
+   "country_scope": "etat",
+   "resource_count": 2,
+   "resource_breakdown": {
+    "research": 1,
+    "dept": 1
+   },
+   "resource_ids": [
+    "annales-universite-bangui-surandara-cf",
+    "universite-bangui-philosophie-cf"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "TD": {
+   "iso2": "TD",
+   "country_fr": "Tchad",
+   "country_en": "Chad",
+   "region_fr": "Centre",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "universite-de-ndjamena-departement-de-philosophie"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "KM": {
+   "iso2": "KM",
+   "country_fr": "Comores",
+   "country_en": "Comoros",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "CG": {
+   "iso2": "CG",
+   "country_fr": "Congo",
+   "country_en": "Republic of the Congo",
+   "region_fr": "Centre",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "universite-marien-ngouabi-brazzaville-flash-philosophie"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "CD": {
+   "iso2": "CD",
+   "country_fr": "RDC",
+   "country_en": "Democratic Republic of the Congo",
+   "region_fr": "Centre",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "research": 1
+   },
+   "resource_ids": [
+    "universite-de-kinshasa-centre-de-recherche-et-de-formation-en-ethique-appliquee-crfea-flsh"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "CI": {
+   "iso2": "CI",
+   "country_fr": "Côte d’Ivoire",
+   "country_en": "Côte d’Ivoire",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "universite-felix-houphouet-boigny-abidjan-departement-de-philosophie"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [
+    {
+     "name": "Association Ivoirienne des Professeurs de Philosophie (AIPP)",
+     "source_url": "https://www.fisp.org/members/national-societies",
+     "verified_on": "2026-12-30"
+    }
+   ],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "DJ": {
+   "iso2": "DJ",
+   "country_fr": "Djibouti",
+   "country_en": "Djibouti",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "EG": {
+   "iso2": "EG",
+   "country_fr": "Égypte",
+   "country_en": "Egypt",
+   "region_fr": "Nord",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "cairo-university-faculty-of-arts-department-of-philosophy"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "GQ": {
+   "iso2": "GQ",
+   "country_fr": "Guinée équatoriale",
+   "country_en": "Equatorial Guinea",
+   "region_fr": "Centre",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "ER": {
+   "iso2": "ER",
+   "country_fr": "Érythrée",
+   "country_en": "Eritrea",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "SZ": {
+   "iso2": "SZ",
+   "country_fr": "Eswatini",
+   "country_en": "Eswatini",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "ET": {
+   "iso2": "ET",
+   "country_fr": "Éthiopie",
+   "country_en": "Ethiopia",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "GA": {
+   "iso2": "GA",
+   "country_fr": "Gabon",
+   "country_en": "Gabon",
+   "region_fr": "Centre",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "GM": {
+   "iso2": "GM",
+   "country_fr": "Gambie",
+   "country_en": "Gambia",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "GH": {
+   "iso2": "GH",
+   "country_fr": "Ghana",
+   "country_en": "Ghana",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 3,
+   "resource_breakdown": {
+    "student": 1,
+    "research": 1,
+    "dept": 1
+   },
+   "resource_ids": [
+    "association-of-philosophy-and-classics-students-aphiclas-university-of-ghana-legon",
+    "institute-of-african-studies-religions-and-philosophy-section-university-of-ghana-legon",
+    "university-of-ghana-legon-school-of-arts-department-of-philosophy-and-classics"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "GN": {
+   "iso2": "GN",
+   "country_fr": "Guinée",
+   "country_en": "Guinea",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "GW": {
+   "iso2": "GW",
+   "country_fr": "Guinée-Bissau",
+   "country_en": "Guinea-Bissau",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "KE": {
+   "iso2": "KE",
+   "country_fr": "Kenya",
+   "country_en": "Kenya",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 4,
+   "resource_breakdown": {
+    "dept": 4
+   },
+   "resource_ids": [
+    "egerton-university-department-of-philosophy-history-and-religious-studies",
+    "kenyatta-university-department-of-philosophy-and-religious-studies",
+    "kisii-university-department-of-philosophy-and-religious-studies",
+    "university-of-nairobi-department-of-philosophy-religious-studies"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "LS": {
+   "iso2": "LS",
+   "country_fr": "Lesotho",
+   "country_en": "Lesotho",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "national-university-of-lesotho-roma-faculty-of-humanities-department-of-philosophy"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "LR": {
+   "iso2": "LR",
+   "country_fr": "Liberia",
+   "country_en": "Liberia",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "LY": {
+   "iso2": "LY",
+   "country_fr": "Libye",
+   "country_en": "Libya",
+   "region_fr": "Nord",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "universite-de-tripoli-department-of-philosophy"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "MG": {
+   "iso2": "MG",
+   "country_fr": "Madagascar",
+   "country_en": "Madagascar",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "MW": {
+   "iso2": "MW",
+   "country_fr": "Malawi",
+   "country_en": "Malawi",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "university-of-malawi-zomba-department-of-philosophy"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "ML": {
+   "iso2": "ML",
+   "country_fr": "Mali",
+   "country_en": "Mali",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "MR": {
+   "iso2": "MR",
+   "country_fr": "Mauritanie",
+   "country_en": "Mauritania",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "MU": {
+   "iso2": "MU",
+   "country_fr": "Maurice",
+   "country_en": "Mauritius",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "university-mauritius-philosophical-thoughts-mu"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "MA": {
+   "iso2": "MA",
+   "country_fr": "Maroc",
+   "country_en": "Morocco",
+   "region_fr": "Nord",
+   "country_scope": "etat",
+   "resource_count": 7,
+   "resource_breakdown": {
+    "network": 1,
+    "research": 1,
+    "dept": 5
+   },
+   "resource_ids": [
+    "aji-nfekrou-philosophy-4-communities-ma",
+    "laboratoire-sciences-de-leducation-philosophie-et-humanites-universite-moulay-ismail-meknes",
+    "universite-abdelmalek-essaadi-theologie-et-philosophie-islamique",
+    "universite-ibn-tofail-kenitra-filiere-philosophie",
+    "universite-mohammed-v-rabat-faculte-des-lettres-et-des-sciences-humaines-departement-de-philosophie",
+    "universite-moulay-ismail-meknes-filiere-philosophie",
+    "universite-sidi-mohamed-ben-abdellah-fes-ecole-normale-superieure-licence-deducation-philosophie"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [
+    {
+     "name": "Association Marocaine de Philosophie (AMP)",
+     "source_url": "https://www.fisp.org/members/national-societies",
+     "verified_on": "2026-12-30"
+    }
+   ],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "MZ": {
+   "iso2": "MZ",
+   "country_fr": "Mozambique",
+   "country_en": "Mozambique",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 3,
+   "resource_breakdown": {
+    "dept": 3
+   },
+   "resource_ids": [
+    "universidade-eduardo-mondlane-maputo-faculdade-de-filosofia",
+    "universidade-licungo-beira-faculdade-de-psicologia-e-ciencias-de-educacao-ensino-de-filosofia",
+    "universidade-licungo-quelimane-faculdade-de-ciencias-sociais-filosofia-social-e-politica"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "NA": {
+   "iso2": "NA",
+   "country_fr": "Namibie",
+   "country_en": "Namibia",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "NE": {
+   "iso2": "NE",
+   "country_fr": "Niger",
+   "country_en": "Niger",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "research": 1
+   },
+   "resource_ids": [
+    "universite-abdou-moumouni-niamey-lerphiccs-revue-nazari"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "NG": {
+   "iso2": "NG",
+   "country_fr": "Nigeria",
+   "country_en": "Nigeria",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 5,
+   "resource_breakdown": {
+    "soc": 1,
+    "dept": 3,
+    "network": 1
+   },
+   "resource_ids": [
+    "african-philosophy-society-aps-awka-nnamdi-azikiwe-university",
+    "obafemi-awolowo-university-ile-ife-department-of-philosophy",
+    "olabisi-onabanjo-university-ago-iwoye-faculty-of-arts-department-of-philosophy",
+    "the-conversational-society-of-philosophy-csp-calabar",
+    "university-of-nigeria-nsukka-department-of-philosophy"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [
+    {
+     "name": "The Association of Philosophy Professionals of Nigeria (APPON)",
+     "source_url": "https://www.fisp.org/members/national-societies",
+     "verified_on": "2026-12-30"
+    },
+    {
+     "name": "Philosophers Association of Nigeria (PAN)",
+     "source_url": "https://www.fisp.org/members/national-societies",
+     "verified_on": "2026-12-30"
+    }
+   ],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "RW": {
+   "iso2": "RW",
+   "country_fr": "Rwanda",
+   "country_en": "Rwanda",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "philosophicum-de-kabgayi-grand-seminaire-saint-thomas-daquin-philosophie"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "ST": {
+   "iso2": "ST",
+   "country_fr": "São Tomé-et-Príncipe",
+   "country_en": "São Tomé and Príncipe",
+   "region_fr": "Centre",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "SN": {
+   "iso2": "SN",
+   "country_fr": "Sénégal",
+   "country_en": "Senegal",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [
+    {
+     "name": "Société Sénégalaise de Philosophie (SO.SE.PHI)",
+     "source_url": "https://www.fisp.org/members/national-societies",
+     "verified_on": "2026-12-30"
+    }
+   ],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "SC": {
+   "iso2": "SC",
+   "country_fr": "Seychelles",
+   "country_en": "Seychelles",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "SL": {
+   "iso2": "SL",
+   "country_fr": "Sierra Leone",
+   "country_en": "Sierra Leone",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "SO": {
+   "iso2": "SO",
+   "country_fr": "Somalie",
+   "country_en": "Somalia",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "ZA": {
+   "iso2": "ZA",
+   "country_fr": "Afrique du Sud",
+   "country_en": "South Africa",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 8,
+   "resource_breakdown": {
+    "soc": 2,
+    "research": 1,
+    "student": 1,
+    "dept": 4
+   },
+   "resource_ids": [
+    "azanian-philosophical-society-aps-afrique-du-sud-south-africa",
+    "institute-for-pan-african-thought-and-conversation-ipatc-johannesburg",
+    "philosophical-society-of-southern-africa-pssa-afrique-australe-southern-africa",
+    "south-african-postgraduate-philosophy-society-sapps-reseau-universitaire-university-network",
+    "stellenbosch-university-department-of-philosophy",
+    "university-of-cape-town-department-of-philosophy",
+    "university-of-kwazulu-natal-durban-pietermaritzburg-school-of-arts-philosophy",
+    "university-of-the-witwatersrand-department-of-philosophy"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [
+    {
+     "name": "Philosophical Society of Southern Africa (PSSA)",
+     "source_url": "https://www.fisp.org/members/national-societies",
+     "verified_on": "2026-12-30"
+    }
+   ],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "SS": {
+   "iso2": "SS",
+   "country_fr": "Soudan du Sud",
+   "country_en": "South Sudan",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "SD": {
+   "iso2": "SD",
+   "country_fr": "Soudan",
+   "country_en": "Sudan",
+   "region_fr": "Nord",
+   "country_scope": "etat",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "TZ": {
+   "iso2": "TZ",
+   "country_fr": "Tanzanie",
+   "country_en": "Tanzania",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "university-of-dar-es-salaam-department-of-philosophy-and-religious-studies"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "TG": {
+   "iso2": "TG",
+   "country_fr": "Togo",
+   "country_en": "Togo",
+   "region_fr": "Ouest",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "universite-de-lome-fshs-departement-de-philosophie"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "TN": {
+   "iso2": "TN",
+   "country_fr": "Tunisie",
+   "country_en": "Tunisia",
+   "region_fr": "Nord",
+   "country_scope": "etat",
+   "resource_count": 4,
+   "resource_breakdown": {
+    "dept": 4
+   },
+   "resource_ids": [
+    "universite-de-kairouan-departement-de-philosophie-faculte-des-lettres-et-des-sciences-humaines",
+    "universite-de-sfax-faculte-des-lettres-et-sciences-humaines",
+    "universite-de-tunis-faculte-des-sciences-humaines-et-sociales-departement-philosophie",
+    "universite-de-tunis-el-manar-institut-superieur-des-sciences-humaines-de-tunis"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "UG": {
+   "iso2": "UG",
+   "country_fr": "Ouganda",
+   "country_en": "Uganda",
+   "region_fr": "Est",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "makerere-university-kampala-school-of-liberal-and-performing-arts-department-of-philosophy"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "ZM": {
+   "iso2": "ZM",
+   "country_fr": "Zambie",
+   "country_en": "Zambia",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "university-of-zambia-department-of-philosophy-applied-ethics"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "ZW": {
+   "iso2": "ZW",
+   "country_fr": "Zimbabwe",
+   "country_en": "Zimbabwe",
+   "region_fr": "Australe",
+   "country_scope": "etat",
+   "resource_count": 1,
+   "resource_breakdown": {
+    "dept": 1
+   },
+   "resource_ids": [
+    "great-zimbabwe-university-department-of-ethics-philosophy-religion-theology"
+   ],
+   "resource_status": "candidate_documentee",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  },
+  "EH": {
+   "iso2": "EH",
+   "country_fr": "Sahara occidental",
+   "country_en": "Western Sahara",
+   "region_fr": "Nord",
+   "country_scope": "territoire_distinct",
+   "resource_count": 0,
+   "resource_breakdown": {},
+   "resource_ids": [],
+   "resource_status": "donnees_a_completer",
+   "fisp_societies": [],
+   "ciap_affiliations": [],
+   "ciap_affiliation_status": "non_confirmee"
+  }
+ },
+ "_note_ciap": "Recalculé à la construction du site d’après les fiches publiées (data/repertoire.json). Affiliations FISP revérifiées le 30 déc. 2026 sur https://www.fisp.org/members/national-societies. ciap_affiliations vide = aucune décision documentée, pas absence de membres."
+}

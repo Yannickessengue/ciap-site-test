@@ -382,3 +382,4 @@ main .note{text-align:left;hyphens:manual}
 [hidden]{display:none!important}
 @media(max-width:1000px){.rp-grid{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:680px){.rp-grid{grid-template-columns:1fr}.rp-f{grid-template-columns:1fr}.rp-dl{grid-template-columns:1fr;gap:2px}.rp-dl dd{margin-bottom:10px}}
+.leg li{flex-wrap:wrap}.leg li small{flex-basis:100%;padding-left:28px;margin-top:2px}

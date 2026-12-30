@@ -174,53 +174,72 @@ def nouv_form(id, en=False):
 </form>'''
 DIF_FORM = nouv_form if NOUVELLES_PRETES else (lambda id, en=False: DIF_FORM_ATTENTE.format(id=id))
 
-def carte_obs():
-    svg = (R / 'assets/carte-reseau.svg').read_text(encoding='utf-8')
-    svg = re.sub(r'<style>.*?</style>', '', svg, flags=re.S)
-    col = {}
+# ------------------------------------------------------------------ cartographie (données du 30 déc. 2026)
+# Trois informations distinctes, jamais confondues :
+#  1. sociétés affiliées à la FISP (répertoire officiel de la FISP, data/carte.json) -> rouge ;
+#  2. initiatives, institutions et ressources recensées (répertoire des sites publié, Observatoire) -> jaune ;
+#  3. affiliation au CIAP : affichée seulement si le bureau l'a validée (aucune dans les données actuelles).
+CARTE = json.loads((R / 'data/carte.json').read_text(encoding='utf-8'))
+def couverture():
+    m = {}
+    for c in CARTE['countries'].values():
+        m[c['country_fr']] = {'en': c['country_en'], 'fisp': [f['name'] for f in c['fisp_societies']], 'res': 0, 'inst': [], 'ciap': c['ciap_affiliations']}
+    for e in repertoire.PUB:
+        if e['country_fr'] in m: m[e['country_fr']]['res'] += 1
     for x in INST:
         for p in re.split(r'\s*·\s*', x['pays']):
-            v = 'fisp' if x['affiliation_fisp'] == 'membre_verifie' else 'encours'
-            col[p] = 'fisp' if 'fisp' in (col.get(p), v) else v
+            p = 'RDC' if p == 'RD Congo' else p
+            if p in m:
+                m[p]['inst'].append(x['nom'])
+                if x['affiliation_fisp'] == 'membre_verifie' and x['nom'] not in m[p]['fisp'] and not any(x['nom'].split(' (')[0].lower() in f.lower() for f in m[p]['fisp']): pass
+    return m
+COUV = couverture()
+def etat(c): return 'fisp' if c['fisp'] else ('encours' if (c['res'] or c['inst']) else 'nd')
+def info(n, c, en):
+    L = (lambda f, e_: e_) if en else (lambda f, e_: f)
+    t = []
+    if c['fisp']: t += [L('Société affiliée à la FISP : ', 'FISP-affiliated society: ') + f for f in c['fisp']]
+    if c['res']: t.append(L(f'{c["res"]} ressource{"s" if c["res"] > 1 else ""} web vérifiée{"s" if c["res"] > 1 else ""}', f'{c["res"]} checked web resource{"s" if c["res"] > 1 else ""}'))
+    if c['inst'] and not c['fisp']: t.append(L('Initiative ou institution recensée', 'Initiative or institution listed'))
+    if not t: t.append(L('Pas encore de donnée vérifiée', 'No checked data yet'))
+    return (c['en'] if en else n), t
+STATS = {'res': len(repertoire.PUB), 'res_pays': sum(1 for c in COUV.values() if c['res']), 'fisp': sum(len(c['fisp']) for c in COUV.values()), 'fisp_pays': sum(1 for c in COUV.values() if c['fisp']),
+         'ciap': sum(len(c['ciap']) for c in COUV.values()), 'pays': sum(1 for c in COUV.values() if etat(c) != 'nd')}
+
+def colorer(svg, en, tip):
+    k = [0]
     def rep(m):
         t = m.group(0); n = re.search(r'data-c="([^"]+)"', t)
-        k = col.get(n.group(1)) if n else None
-        t = re.sub(r'class="[^"]*"', f'class="c {k or "nd"}"', t)
-        return t.replace('<path', f'<path tabindex="0" aria-label="{n.group(1)}"', 1) if n else t
-    svg = re.sub(r'<path[^>]*>', rep, svg)
-    return svg.replace('<svg ', '<svg class="obs-map" role="img" aria-label="Carte : présence des sociétés de philosophie selon les données disponibles" ', 1)
+        if not n or n.group(1) not in COUV: return t
+        c = COUV[n.group(1)]; e = etat(c); nom, lignes = info(n.group(1), c, en)
+        if e != 'nd': k[0] += 1
+        t = re.sub(r'class="[^"]*"', f'class="c {e}{" isl" if t.startswith("<circle") else ""}"' + (f' style="--i:{k[0]}"' if e != 'nd' else ''), t, count=1)
+        tag = t[1:t.index(' ')]
+        t = t.replace('<' + tag, f'<{tag} tabindex="0" aria-label="{esc(nom)} : {esc(" ; ".join(lignes))}"' + (f' role="button" data-tip="{esc(" | ".join(lignes))}"' if tip else ''), 1)
+        if not tip: t = (t[:-2] + '>' if t.endswith('/>') else t) + f'<title>{esc(nom)} — {esc(" ; ".join(lignes))}</title>' + (f'</{tag}>' if t.endswith('/>') else '')
+        return t
+    return re.sub(r'<(?:path|circle)[^>]*>', rep, svg)
 
-LEGENDE = '''<ul class="leg">
- <li><i class="k fisp"></i>Société affiliée à la FISP <small>(répertoire officiel de la FISP, vérifié le 28 décembre 2026)</small></li>
- <li><i class="k encours"></i>Société identifiée, démarches ou contacts en cours</li>
- <li><i class="k nd"></i>Aucune société identifiée dans les données disponibles</li>
+def carte_obs(en=False):
+    svg = (R / 'assets/carte-afrique.svg').read_text(encoding='utf-8')
+    svg = re.sub(r'<style>.*?</style>', '', svg, flags=re.S)
+    svg = colorer(svg, en, False)
+    lab = 'Map: philosophical presence by country according to the data available' if en else 'Carte : présence philosophique par pays selon les données disponibles'
+    return svg.replace('<svg ', f'<svg class="obs-map" role="img" aria-label="{lab}" ', 1)
+
+LEGENDE = f'''<ul class="leg">
+ <li><i class="k fisp"></i>Pays comptant une société affiliée à la FISP <small>({STATS['fisp']} sociétés dans {STATS['fisp_pays']} pays, répertoire officiel de la FISP vérifié le 30 décembre 2026)</small></li>
+ <li><i class="k encours"></i>Initiatives, institutions ou ressources recensées <small>(répertoire des sites et Observatoire ; ne vaut pas affiliation)</small></li>
+ <li><i class="k nd"></i>Aucune donnée vérifiée pour l’instant</li>
 </ul>
-<p class="leg-n">Le gris signale une lacune de nos données, jamais une absence de philosophie ou d’activité scientifique. L’affiliation au CIAP est indiquée séparément, fiche par fiche.</p>'''
+<p class="leg-n">Le gris signale une lacune de nos données, jamais une absence de philosophie ou d’activité scientifique. <b>Affiliation au CIAP</b> : {"aucune décision du bureau n’est encore documentée dans ces données ; elle sera indiquée séparément, après validation" if not STATS['ciap'] else f"{STATS['ciap']} sociétés affiliées (décisions validées par le bureau)"}.</p>
+<p class="leg-n">{STATS['res']} ressources web vérifiées dans {STATS['res_pays']} pays · données du 30 décembre 2026 · passer sur un pays pour le détail.</p>'''
 
 # ------------------------------------------------------------------ carte de l'accueil (2e diapositive)
-# Même carte que l'annuaire et l'Observatoire (frontières, Madagascar), colorée d'après data/institutions.json :
-# rouge = société nationale figurant au répertoire officiel de la FISP (vérifié) ; jaune = société ou institution identifiée.
-# Aucune affiliation n'est inventée : un pays sans fiche reste neutre.
-def pays_inst():
-    m = {}
-    for x in INST:
-        for p in re.split(r'\s*·\s*', x['pays']): m.setdefault(p, []).append(x)
-    return m
-
 def carte_hero(en=False):
-    svg = (R / 'assets/carte-reseau.svg').read_text(encoding='utf-8')
+    svg = (R / 'assets/carte-afrique.svg').read_text(encoding='utf-8')
     svg = re.sub(r'<style>.*?</style>', '', svg, flags=re.S)
-    mp = pays_inst(); k = [0]
-    def rep(m):
-        t = m.group(0); n = re.search(r'data-c="([^"]+)"', t)
-        xs = mp.get(n.group(1)) if n else None
-        if not xs: return re.sub(r'class="[^"]*"', 'class="c nd"', t)
-        fisp = any(x['affiliation_fisp'] == 'membre_verifie' for x in xs)
-        k[0] += 1
-        noms = ' | '.join(x['nom'] + (' — FISP' if x['affiliation_fisp'] == 'membre_verifie' else '') for x in xs)
-        t = re.sub(r'class="[^"]*"', f'class="c {"fisp" if fisp else "encours"}" style="--i:{k[0]}"', t)
-        return t.replace('<path', f'<path tabindex="0" role="button" data-tip="{esc(noms)}" aria-label="{esc(pays(n.group(1), en))} : {esc(noms)}"', 1)
-    svg = re.sub(r'<path[^>]*>', rep, svg)
+    svg = colorer(svg, en, True)
     lab = (lambda f, e: e) if en else (lambda f, e: f)
     extra = f'''<g class="hm-diaspo" aria-hidden="true">
   <path d="M40,190 C-30,170 -80,230 -110,300"/><text x="-112" y="322">{lab("Caraïbes · Amériques", "Caribbean · Americas")}</text>
@@ -232,9 +251,9 @@ def carte_hero(en=False):
   <g class="hm-pt proj" transform="translate(475,259)"><circle r="4.5"/><circle class="halo" r="4.5"/><text x="-10" y="-12" text-anchor="end">{lab("Addis-Abeba 2028 (projet)", "Addis Ababa 2028 (project)")}</text></g>
 </g>'''
     svg = svg.replace('</svg>', extra + '</svg>')
-    svg = re.sub(r'<svg [^>]*viewBox="[^"]*"', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -45 830 715" class="hm-svg" role="img" aria-label="{lab("Carte : sociétés de philosophie identifiées en Afrique ; passer sur un pays pour voir la société", "Map: philosophy societies identified in Africa; hover over a country to see the society")}"', svg, count=1)
-    leg = (f'<ul class="hm-leg"><li><i class="k fisp"></i>{lab("Société affiliée à la FISP (répertoire officiel)", "Society affiliated to FISP (official directory)")}</li>'
-           f'<li><i class="k encours"></i>{lab("Société ou institution identifiée", "Society or institution identified")}</li>'
+    svg = re.sub(r'<svg [^>]*viewBox="[^"]*"', f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="-120 -45 830 715" class="hm-svg" role="img" aria-label="{lab("Carte : présence philosophique en Afrique (sociétés affiliées à la FISP, initiatives et ressources recensées) ; passer sur un pays pour le détail", "Map: philosophical presence in Africa (FISP-affiliated societies, initiatives and resources listed); hover over a country for details")}"', svg, count=1)
+    leg = (f'<ul class="hm-leg"><li><i class="k fisp"></i>{lab("Société affiliée à la FISP (répertoire officiel)", "FISP-affiliated society (official directory)")}</li>'
+           f'<li><i class="k encours"></i>{lab("Initiative, institution ou ressource recensée", "Initiative, institution or resource listed")}</li>'
            f'<li><i class="k nd"></i>{lab("Pas encore de donnée", "No data yet")}</li></ul>')
     return (f'<div class="hm" data-href="observatoire.html">{svg}<div class="hm-tip" role="status" aria-live="polite" hidden></div>{leg}'
             f'<a class="hm-more lk" href="observatoire.html">{lab("Explorer l’Observatoire →", "Explore the Observatory →")}</a></div>')
@@ -819,6 +838,7 @@ if __name__ == '__main__':
         f'{n_} sites de départements, sociétés, centres de recherche, collectifs et réseaux, classés par pays, avec lien direct et date de vérification.': f'{n_} websites of departments, societies, research centres, student groups and networks, by country, with direct link and date checked.',
         'Départements, sociétés, centres de recherche, collectifs et réseaux : leurs sites web sont réunis, pays par pays, dans le répertoire numérique du CIAP.': 'Departments, societies, research centres, student groups and networks: their websites are gathered, country by country, in the IACP digital directory.'})
     anglais.HABILLAGE.append((carte_hero(), carte_hero(True)))
+    anglais.HABILLAGE.append((carte_obs(), carte_obs(True)))
     for n in anglais.en_pages(): PAGES.append(anglais.traduire(n)[0])
     techniques()
     print(len(PAGES), 'pages')
