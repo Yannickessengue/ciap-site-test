@@ -259,6 +259,31 @@ def carte_hero(en=False):
             f'<a class="hm-more lk" href="observatoire.html">{lab("Explorer l’Observatoire →", "Explore the Observatory →")}</a></div>')
 
 # ------------------------------------------------------------------ accueil
+# Message du président (1er janvier 2027) : bloc d'accueil ; le texte intégral est sur circulaire-2027.html (page statique)
+PRESIDENT = '''<section class="pres" id="message-du-president" aria-labelledby="pres-h">
+  <div class="wrap pres-grid">
+    <figure>
+      <img src="assets/circulaire-2027/Elimane-Kane.jpg" alt="Abdoulaye Élimane Kane, président du CIAP" width="600" height="399">
+      <figcaption>Photo : SenePlus/Badji</figcaption>
+    </figure>
+    <div>
+      <div class="eyebrow">Message du président · 1ᵉʳ janvier 2027</div>
+      <h2 id="pres-h">Le CIAP : pour un réseau panafricain de philosophie</h2>
+      <p class="lead">Fondé à Cotonou le 3 janvier 1973 à l’initiative de Paulin J. Hountondji et de collègues de plusieurs pays africains, le Conseil interafricain de philosophie (CIAP) a pour vocation de renforcer les échanges et les collaborations scientifiques entre les philosophes du continent.</p>
+      <p class="sig">Pr Abdoulaye Élimane Kane, président du Conseil Inter-Africain de Philosophie</p>
+      <div class="pres-links">
+        <a class="btn" href="circulaire-2027.html">Lire le message complet</a>
+        <a class="btn ghost" href="circulaire-2027.html#voeux">Vœux 2027</a>
+      </div>
+    </div>
+    <a class="pres-voeux" href="circulaire-2027.html#voeux">
+      <img src="assets/circulaire-2027/Voeux-2027.png" alt="Carte de vœux 2027 du CIAP : Bonne année 2027" width="3000" height="1800" loading="lazy">
+      <span>La carte de vœux 2027 du CIAP</span>
+    </a>
+  </div>
+</section>
+'''
+
 def accueil():
     s = (ORIG / 'index.html').read_text(encoding='utf-8')
     hero = re.search(r'<section class="hero">.*?</section>', s, re.S).group(0)
@@ -303,7 +328,7 @@ def accueil():
   </div>
 </section>'''
     evs = ''.join(ev_row(e) for e in sort_ev(EVTS)[:4])
-    ajout = f'''
+    ajout = '\n' + PRESIDENT.rstrip('\n') + f'''
 <section class="difband" id="diffusion" aria-labelledby="dif-h">
   <div class="wrap difband-in">
     <div><div class="eyebrow">African Philosophy Diffusion</div><h2 id="dif-h">Diffusion scientifique <em>en philosophie africaine</em></h2>
@@ -822,7 +847,7 @@ def anciennes():
 
 def techniques():
     excl = {'espace-membres.html'}
-    urls = ''.join(f'<url><loc>{SITE}/{p[:-10] if p.endswith("index.html") else p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in PAGES if p not in excl)
+    urls = ''.join(f'<url><loc>{SITE}/{p[:-10] if p.endswith("index.html") else p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in list(PAGES) + ['circulaire-2027.html'] if p not in excl)
     (R / 'sitemap.xml').write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n', encoding='utf-8')
     (R / 'robots.txt').write_text(f'User-agent: *\nDisallow: /espace-membres.html\nDisallow: /src/\nDisallow: /tools/\nDisallow: /imports/\nDisallow: /lettres/\nDisallow: /test-nouvelles.html\n\nSitemap: {SITE}/sitemap.xml\n', encoding='utf-8')
 

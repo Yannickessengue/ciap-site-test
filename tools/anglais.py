@@ -45,6 +45,8 @@ def traduire(name):
         fr_src = fr
         fr = re.sub(r'<main id="top">.*</main>', lambda m: '<main id="top">\n' + x['main'] + '\n</main>', fr, count=1, flags=re.S)
     else: fr_src = fr
+    # le message du président (1er janvier 2027) n'existe qu'en français sur l'accueil : pas de bloc dans la version anglaise
+    fr = re.sub(r'<section class="pres" id="message-du-president".*?</section>\n', '', fr, count=1, flags=re.S)
     def rep_text(m):
         a, t, b = m.group(1), m.group(2), m.group(3)
         k = t.strip()

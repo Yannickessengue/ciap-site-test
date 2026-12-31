@@ -167,10 +167,13 @@ def date_art(a):
     if len(mois) == 1: return f'{mois[0]}-02-01'   # numéro de relance de Conséquence : février 2026
     return f'{mois[1]}-{MOIS_N[mois[0]]:02d}-{int(jour) if jour.isdigit() else 1:02d}'
 
+# actualités écrites en HTML (message du président du 1er janvier 2027)
+NW_BRUTS = ['''<article class="nw" data-t="Vie du Conseil"><div class="nwd"><b>1</b><span>janvier 2027</span></div><div><span class="tag p">Vie du Conseil</span><h3>Le CIAP : pour un réseau panafricain de philosophie</h3><p>Circulaire du Pr Abdoulaye Élimane Kane, président du CIAP, aux responsables des départements, facultés, instituts et sociétés de philosophie d’Afrique, accompagnée des vœux du Conseil pour 2027. Versions française, anglaise, espagnole et portugaise.</p><a href="circulaire-2027.html">Lire le message du président →</a></div></article>''']
+
 def actualites_html(s):
     # actualités : toutes les publications, de la plus récente à la plus ancienne
     m = re.search(r'<div id="news">(.*?)</div>\s*</div>\s*<aside', s, re.S)
-    arts = re.findall(r'<article class="nw".*?</article>', m.group(1), re.S) + [article(*a) for a in ACTUS]
+    arts = re.findall(r'<article class="nw".*?</article>', m.group(1), re.S) + [article(*a) for a in ACTUS] + NW_BRUTS
     arts.sort(key=date_art, reverse=True)
     return s[:m.start(1)] + ''.join(arts) + s[m.end(1):]
 
