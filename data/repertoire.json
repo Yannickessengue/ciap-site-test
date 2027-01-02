@@ -1676,6 +1676,33 @@
     "date": "2027-01-02",
     "note": null
    }
+  },
+  {
+   "category": "dept",
+   "category_fr": "Université et département",
+   "category_en": "University and department",
+   "recorded_on": "2027-01-02",
+   "status": "source_documentee",
+   "fisp_member": null,
+   "link_type": "Site institutionnel",
+   "id": "national-open-university-of-nigeria-department-of-philosophy",
+   "name": "National Open University of Nigeria (NOUN)",
+   "unit": "Faculty of Arts / Department of Philosophy",
+   "country_fr": "Nigeria",
+   "country_en": "Nigeria",
+   "region_fr": "Ouest",
+   "region_en": "West",
+   "language": "EN",
+   "url": "https://foa.nou.edu.ng/department-of-philosophy/",
+   "domain": "foa.nou.edu.ng",
+   "summary_fr": "Département de philosophie de la Faculté des arts, en enseignement ouvert et à distance.",
+   "summary_en": "Faculty of Arts Department of Philosophy, in open and distance learning.",
+   "source_url": "https://foa.nou.edu.ng/ba-philosophy/",
+   "verification": {
+    "statut": "verifie",
+    "date": "2027-01-02",
+    "note": "vérifié dans l’index du moteur de recherche (site injoignable en direct)"
+   }
   }
  ],
  "note": "Répertoire des ressources numériques (CIAP). Seules les fiches au statut « verifie » sont publiées. fisp_member null = non renseigné ; le référencement ne vaut pas affiliation au CIAP."

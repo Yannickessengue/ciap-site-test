@@ -329,6 +329,291 @@
      "par": "secrétariat (veille)"
     }
    ]
+  },
+  {
+   "id": "morocco-in-africa-2027",
+   "titre": "Morocco in Africa: Politics, Economy, and Diplomacy",
+   "titre_original": "Morocco in Africa: Politics, Economy, and Diplomacy",
+   "type": "colloque",
+   "organisateur": "Chaire Complexities ∞ Humanities (UM6P) et Department of Africana and American Studies et Kansas African Studies Center (University of Kansas)",
+   "date_debut": "2027-03-25",
+   "date_fin": "2027-03-26",
+   "date_texte": null,
+   "lieu": "UM6P, Ben Guerir, et University of Kansas, Lawrence, ou en ligne (Zoom)",
+   "pays": "Maroc",
+   "region": "nord",
+   "modalite": "mixte",
+   "langues": [
+    "en"
+   ],
+   "presentation": "Symposium sur les relations historiques, intellectuelles, culturelles, économiques et diplomatiques du Maroc avec l’Afrique. Appel à communications ouvert jusqu’au 15 janvier 2027 : résumé en anglais de 300 mots au plus, au format PDF (titre, nom, courriel et rattachement).",
+   "resume_fr": "Symposium sur les relations historiques, intellectuelles, culturelles, économiques et diplomatiques du Maroc avec l’Afrique. Appel à communications ouvert jusqu’au 15 janvier 2027 : résumé en anglais de 300 mots au plus, au format PDF (titre, nom, courriel et rattachement).",
+   "resume_en": "Symposium on Morocco’s historical, intellectual, cultural, economic and diplomatic relations with Africa. Call for papers open until 15 January 2027: abstract in English of up to 300 words, as a PDF (title, name, email and affiliation).",
+   "disciplines": [
+    "etudes_africaines",
+    "interdisciplinaire"
+   ],
+   "echeance": "2027-01-15",
+   "sources": [
+    {
+     "url": "https://kasc.ku.edu/morocco-africa-symposium-2027",
+     "libelle": "Appel à communications (site officiel, University of Kansas)",
+     "libelle_en": "Call for papers (official website, University of Kansas)"
+    }
+   ],
+   "lien_officiel": "https://kasc.ku.edu/morocco-africa-symposium-2027",
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "statut_publication": "a_valider",
+   "statut_validation": "en_attente",
+   "date_validation": null,
+   "valide_par": null,
+   "date_verification": "2027-01-02",
+   "historique": [
+    {
+     "date": "2027-01-02",
+     "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
+     "par": "secrétariat (veille)"
+    }
+   ]
+  },
+  {
+   "id": "aygs-2027-maseru",
+   "titre": "21st Africa Young Graduates and Scholars (AYGS) Conference",
+   "titre_original": "21st Africa Young Graduates and Scholars (AYGS) Conference",
+   "type": "colloque",
+   "organisateur": "Human Sciences Research Council (HSRC) et National University of Lesotho (NUL)",
+   "date_debut": "2027-03-03",
+   "date_fin": "2027-03-05",
+   "date_texte": null,
+   "lieu": "Maseru (lieu précis à annoncer)",
+   "pays": "Lesotho",
+   "region": "australe",
+   "modalite": "presentiel",
+   "langues": [
+    "en"
+   ],
+   "presentation": "21e conférence des jeunes diplômés et chercheurs africains : État développemental, intégration régionale, gouvernance et innovation. Résumés de 300 mots au plus jusqu’au 15 janvier 2027 ; ouverte aux étudiants de master et de doctorat, postdoctorants et jeunes chercheurs africains. Texte complet de 6 000 à 8 000 mots attendu le 29 janvier ; masterclasses en ligne obligatoires les 3, 10 et 17 février 2027.",
+   "resume_fr": "21e conférence des jeunes diplômés et chercheurs africains : État développemental, intégration régionale, gouvernance et innovation. Résumés de 300 mots au plus jusqu’au 15 janvier 2027 ; ouverte aux étudiants de master et de doctorat, postdoctorants et jeunes chercheurs africains. Texte complet de 6 000 à 8 000 mots attendu le 29 janvier ; masterclasses en ligne obligatoires les 3, 10 et 17 février 2027.",
+   "resume_en": "21st conference of young African graduates and scholars: developmental state, regional integration, governance and innovation. Abstracts of up to 300 words by 15 January 2027; open to master’s and doctoral students, postdocs and early-career African scholars. Full paper of 6,000–8,000 words due 29 January; compulsory online masterclasses on 3, 10 and 17 February 2027.",
+   "disciplines": [
+    "etudes_africaines",
+    "interdisciplinaire"
+   ],
+   "echeance": "2027-01-15",
+   "sources": [
+    {
+     "url": "https://hsrc.ac.za/wp-content/uploads/2026/12/AYGS-2027-Call-for-Abstracts.pdf",
+     "libelle": "Appel à résumés (PDF officiel, HSRC)",
+     "libelle_en": "Call for abstracts (official PDF, HSRC)"
+    }
+   ],
+   "lien_officiel": "https://hsrc.ac.za/wp-content/uploads/2026/12/AYGS-2027-Call-for-Abstracts.pdf",
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "statut_publication": "a_valider",
+   "statut_validation": "en_attente",
+   "date_validation": null,
+   "valide_par": null,
+   "date_verification": "2027-01-02",
+   "historique": [
+    {
+     "date": "2027-01-02",
+     "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
+     "par": "secrétariat (veille)"
+    }
+   ]
+  },
+  {
+   "id": "ecole-epreuve-terrain-cjb-2027",
+   "titre": "L’école à l’épreuve du terrain : vécus, négociations et subjectivités au Maroc et en Afrique francophone",
+   "titre_original": "L’école à l’épreuve du terrain : vécus, négociations et subjectivités au Maroc et en Afrique francophone",
+   "type": "colloque",
+   "organisateur": "Centre Jacques Berque",
+   "date_debut": "2027-03-18",
+   "date_fin": "2027-03-19",
+   "date_texte": null,
+   "lieu": "Centre Jacques Berque, Rabat, et à distance",
+   "pays": "Maroc",
+   "region": "nord",
+   "modalite": "mixte",
+   "langues": [
+    "fr",
+    "ar",
+    "en"
+   ],
+   "presentation": "Colloque international sur les pratiques éducatives, les subjectivités, les hiérarchies linguistiques et les approches décoloniales des savoirs. Propositions jusqu’au 20 janvier 2027 : un seul fichier Word (titre, résumé de 500 mots au plus, cinq mots-clés, notice biographique de 150 mots au plus), évaluation en double aveugle. Participation gratuite ; frais de voyage et d’hébergement à la charge des participants.",
+   "resume_fr": "Colloque international sur les pratiques éducatives, les subjectivités, les hiérarchies linguistiques et les approches décoloniales des savoirs. Propositions jusqu’au 20 janvier 2027 : un seul fichier Word (titre, résumé de 500 mots au plus, cinq mots-clés, notice biographique de 150 mots au plus), évaluation en double aveugle. Participation gratuite ; frais de voyage et d’hébergement à la charge des participants.",
+   "resume_en": "International conference on educational practices, subjectivities, language hierarchies and decolonial approaches to knowledge. Proposals by 20 January 2027: a single Word file (title, abstract of up to 500 words, five keywords, bio of up to 150 words), double-blind review. Free participation; travel and accommodation at participants’ expense.",
+   "disciplines": [
+    "etudes_africaines",
+    "interdisciplinaire"
+   ],
+   "echeance": "2027-01-20",
+   "sources": [
+    {
+     "url": "https://www.cjb.ma/evenement/appel-a-communication-colloque-international-lecole-a-lepreuve-du-terrain-vecus-negociations-et-subjectivites-au-maroc-et-en-afrique-francophone/",
+     "libelle": "Appel à communications (site officiel, Centre Jacques Berque)",
+     "libelle_en": "Call for papers (official website, Centre Jacques Berque)"
+    }
+   ],
+   "lien_officiel": "https://www.cjb.ma/evenement/appel-a-communication-colloque-international-lecole-a-lepreuve-du-terrain-vecus-negociations-et-subjectivites-au-maroc-et-en-afrique-francophone/",
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "statut_publication": "a_valider",
+   "statut_validation": "en_attente",
+   "date_validation": null,
+   "valide_par": null,
+   "date_verification": "2027-01-02",
+   "historique": [
+    {
+     "date": "2027-01-02",
+     "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
+     "par": "secrétariat (veille)"
+    }
+   ]
+  },
+  {
+   "id": "philosophy-technology-society-ku-2027",
+   "titre": "2027 Philosophy, Technology and Society Workshop",
+   "titre_original": "2027 Philosophy, Technology and Society Workshop",
+   "type": "atelier",
+   "organisateur": "University of Kansas (i2s Research)",
+   "date_debut": "2027-02-19",
+   "date_fin": "2027-05-08",
+   "date_texte": null,
+   "lieu": "University of Kansas, Lawrence, et en ligne",
+   "pays": "États-Unis",
+   "region": "ameriques",
+   "modalite": "mixte",
+   "langues": [
+    "en"
+   ],
+   "presentation": "Atelier sur la « Global Africa » comme cadre pour penser la technologie, l’éthique, l’IA et la société en Afrique et dans ses diasporas, y compris les traditions philosophiques africaines. Résumés de 250 à 1 000 mots jusqu’au 31 janvier 2027 ; deux rencontres obligatoires les 19 février et 8 mai 2027 ; article d’environ 6 000 mots attendu le 20 août 2027.",
+   "resume_fr": "Atelier sur la « Global Africa » comme cadre pour penser la technologie, l’éthique, l’IA et la société en Afrique et dans ses diasporas, y compris les traditions philosophiques africaines. Résumés de 250 à 1 000 mots jusqu’au 31 janvier 2027 ; deux rencontres obligatoires les 19 février et 8 mai 2027 ; article d’environ 6 000 mots attendu le 20 août 2027.",
+   "resume_en": "Workshop on “Global Africa” as a framework for technology, ethics, AI and society across Africa and its diasporas, including African philosophical traditions. Abstracts of 250–1,000 words by 31 January 2027; two compulsory meetings on 19 February and 8 May 2027; paper of about 6,000 words due 20 August 2027.",
+   "disciplines": [
+    "philosophie_africaine",
+    "ethique",
+    "interdisciplinaire"
+   ],
+   "echeance": "2027-01-31",
+   "sources": [
+    {
+     "url": "https://i2s-research.ku.edu/2027-philosophy-technology-and-society-workshop",
+     "libelle": "Appel (site officiel, University of Kansas)",
+     "libelle_en": "Call (official website, University of Kansas)"
+    }
+   ],
+   "lien_officiel": "https://i2s-research.ku.edu/2027-philosophy-technology-and-society-workshop",
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "statut_publication": "a_valider",
+   "statut_validation": "en_attente",
+   "date_validation": null,
+   "valide_par": null,
+   "date_verification": "2027-01-02",
+   "historique": [
+    {
+     "date": "2027-01-02",
+     "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
+     "par": "secrétariat (veille)"
+    }
+   ]
+  },
+  {
+   "id": "global-african-religiosity-ku-2027",
+   "titre": "Global Expressions of African Religiosity",
+   "titre_original": "Global Expressions of African Religiosity",
+   "type": "colloque",
+   "organisateur": "University of Kansas",
+   "date_debut": "2027-04-01",
+   "date_fin": "2027-04-02",
+   "date_texte": null,
+   "lieu": "University of Kansas, Lawrence, et en ligne",
+   "pays": "États-Unis",
+   "region": "ameriques",
+   "modalite": "mixte",
+   "langues": [
+    "en"
+   ],
+   "presentation": "Colloque sur les traditions religieuses africaines et diasporiques, leurs transformations, circulations, rituels et médias numériques. Résumés (250 mots au plus, notice de 100 mots au plus) et propositions de panels de 3 ou 4 communications jusqu’au 15 février 2027. Participation gratuite.",
+   "resume_fr": "Colloque sur les traditions religieuses africaines et diasporiques, leurs transformations, circulations, rituels et médias numériques. Résumés (250 mots au plus, notice de 100 mots au plus) et propositions de panels de 3 ou 4 communications jusqu’au 15 février 2027. Participation gratuite.",
+   "resume_en": "Conference on African and diasporic religious traditions, their transformations, circulations, rituals and digital media. Abstracts (up to 250 words, bio up to 100 words) and panel proposals of 3–4 papers by 15 February 2027. Free participation.",
+   "disciplines": [
+    "etudes_africaines",
+    "interdisciplinaire"
+   ],
+   "echeance": "2027-02-15",
+   "sources": [
+    {
+     "url": "https://global.ku.edu/conference-global-expressions-african-religiosity",
+     "libelle": "Appel (site officiel, University of Kansas)",
+     "libelle_en": "Call (official website, University of Kansas)"
+    }
+   ],
+   "lien_officiel": "https://global.ku.edu/conference-global-expressions-african-religiosity",
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "statut_publication": "a_valider",
+   "statut_validation": "en_attente",
+   "date_validation": null,
+   "valide_par": null,
+   "date_verification": "2027-01-02",
+   "historique": [
+    {
+     "date": "2027-01-02",
+     "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
+     "par": "secrétariat (veille)"
+    }
+   ]
+  },
+  {
+   "id": "aswad-2027-houston",
+   "titre": "ASWAD 2027 — 14th Biennial Conference: The Global Gulf South Has Something to Say: the Future of African Diaspora Studies",
+   "titre_original": "ASWAD 2027 — 14th Biennial Conference: The Global Gulf South Has Something to Say: the Future of African Diaspora Studies",
+   "type": "congres",
+   "organisateur": "Association for the Study of the Worldwide African Diaspora (ASWAD), University of Houston-Downtown",
+   "date_debut": "2027-11-10",
+   "date_fin": "2027-11-14",
+   "date_texte": null,
+   "lieu": "University of Houston-Downtown, Houston",
+   "pays": "États-Unis",
+   "region": "ameriques",
+   "modalite": "presentiel",
+   "langues": [
+    "en"
+   ],
+   "presentation": "14e congrès biennal de l’ASWAD sur l’avenir des études de la diaspora africaine : ontologies, épistémologies et religions africaines, justice environnementale, savoirs et technologie. Propositions jusqu’au 15 février 2027, réservées aux membres à jour de l’ASWAD ; portail de soumission annoncé, à consulter sur le site de l’organisateur.",
+   "resume_fr": "14e congrès biennal de l’ASWAD sur l’avenir des études de la diaspora africaine : ontologies, épistémologies et religions africaines, justice environnementale, savoirs et technologie. Propositions jusqu’au 15 février 2027, réservées aux membres à jour de l’ASWAD ; portail de soumission annoncé, à consulter sur le site de l’organisateur.",
+   "resume_en": "ASWAD’s 14th biennial conference on the future of African diaspora studies: Africana ontologies, epistemologies and religions, environmental justice, knowledge and technology. Proposals by 15 February 2027, for current ASWAD members only; submission portal forthcoming, see the organiser’s website.",
+   "disciplines": [
+    "etudes_africaines",
+    "interdisciplinaire"
+   ],
+   "echeance": "2027-02-15",
+   "sources": [
+    {
+     "url": "https://www.aswadiaspora.org/2027-14th-biennial-conference",
+     "libelle": "Appel (site officiel, ASWAD)",
+     "libelle_en": "Call (official website, ASWAD)"
+    }
+   ],
+   "lien_officiel": "https://www.aswadiaspora.org/2027-14th-biennial-conference",
+   "lien_inscription": null,
+   "statut_evenement": "confirme",
+   "statut_publication": "a_valider",
+   "statut_validation": "en_attente",
+   "date_validation": null,
+   "valide_par": null,
+   "date_verification": "2027-01-02",
+   "historique": [
+    {
+     "date": "2027-01-02",
+     "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
+     "par": "secrétariat (veille)"
+    }
+   ]
   }
  ]
 }
