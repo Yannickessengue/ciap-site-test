@@ -1,7 +1,7 @@
 {
  "schema": "ciap.directory.v1",
  "scope": "Afrique — continent et îles",
- "date": "2026-12-30",
+ "date": "2027-01-02",
  "entries": [
   {
    "id": "azanian-philosophical-society-aps-afrique-du-sud-south-africa",
@@ -1622,6 +1622,60 @@
    "recorded_on": "2026-12-30",
    "region_fr": "Nord",
    "region_en": "North"
+  },
+  {
+   "category": "dept",
+   "category_fr": "Université et département",
+   "category_en": "University and department",
+   "recorded_on": "2027-01-02",
+   "status": "source_documentee",
+   "fisp_member": null,
+   "link_type": "Site institutionnel",
+   "id": "american-international-university-west-africa-philosophy-politics-economics",
+   "name": "American International University West Africa (AIUWA)",
+   "unit": "College of Management & Information Technology / BSc Philosophy, Politics & Economics",
+   "country_fr": "Gambie",
+   "country_en": "The Gambia",
+   "region_fr": "Ouest",
+   "region_en": "West",
+   "language": "EN",
+   "url": "https://www.aiu.edu.gm/cmit/contact.html",
+   "domain": "www.aiu.edu.gm",
+   "summary_fr": "Licence interdisciplinaire en philosophie, politique et économie ; pas de département de philosophie autonome.",
+   "summary_en": "Interdisciplinary degree in philosophy, politics and economics; no stand-alone philosophy department.",
+   "source_url": "https://aiu.edu.gm/cmit/philosophy-politics-and-economics.html",
+   "verification": {
+    "statut": "verifie",
+    "date": "2027-01-02",
+    "note": "Programme interdisciplinaire, non département autonome."
+   }
+  },
+  {
+   "category": "dept",
+   "category_fr": "Université et département",
+   "category_en": "University and department",
+   "recorded_on": "2027-01-02",
+   "status": "source_documentee",
+   "fisp_member": null,
+   "link_type": "Site institutionnel",
+   "id": "universite-cadi-ayyad-marrakech-flsh-departement-de-philosophie",
+   "name": "Université Cadi Ayyad, Marrakech",
+   "unit": "Faculté des Lettres et des Sciences Humaines / Département de philosophie",
+   "country_fr": "Maroc",
+   "country_en": "Morocco",
+   "region_fr": "Nord",
+   "region_en": "North",
+   "language": "FR / AR",
+   "url": "https://flsh.uca.ma/philosophie-et-psychologie/",
+   "domain": "flsh.uca.ma",
+   "summary_fr": "Département de philosophie de la Faculté des lettres et des sciences humaines de Marrakech.",
+   "summary_en": "Philosophy Department of the Faculty of Letters and Human Sciences, Marrakech.",
+   "source_url": "https://flsh.uca.ma/philosophie-et-psychologie/",
+   "verification": {
+    "statut": "verifie",
+    "date": "2027-01-02",
+    "note": null
+   }
   }
  ],
  "note": "Répertoire des ressources numériques (CIAP). Seules les fiches au statut « verifie » sont publiées. fisp_member null = non renseigné ; le référencement ne vaut pas affiliation au CIAP."
