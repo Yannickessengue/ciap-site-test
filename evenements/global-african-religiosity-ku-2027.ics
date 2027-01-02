@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:global-african-religiosity-ku-2027@ciapphilo.org
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270401
+DTEND;VALUE=DATE:20270403
+SUMMARY:Global Expressions of African Religiosity
+LOCATION:University of Kansas, Lawrence, et en ligne, États-Unis
+URL:https://global.ku.edu/conference-global-expressions-african-religiosity
+END:VEVENT
+END:VCALENDAR

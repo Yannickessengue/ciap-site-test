@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:philosophy-technology-society-ku-2027@ciapphilo.org
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270219
+DTEND;VALUE=DATE:20270509
+SUMMARY:2027 Philosophy, Technology and Society Workshop
+LOCATION:University of Kansas, Lawrence, et en ligne, États-Unis
+URL:https://i2s-research.ku.edu/2027-philosophy-technology-and-society-workshop
+END:VEVENT
+END:VCALENDAR

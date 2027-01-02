@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:aswad-2027-houston@ciapphilo.org
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20271110
+DTEND;VALUE=DATE:20271115
+SUMMARY:ASWAD 2027 — 14th Biennial Conference: The Global Gulf South Has Something to Say: the Future of African Diaspora Studies
+LOCATION:University of Houston-Downtown, Houston, États-Unis
+URL:https://www.aswadiaspora.org/2027-14th-biennial-conference
+END:VEVENT
+END:VCALENDAR

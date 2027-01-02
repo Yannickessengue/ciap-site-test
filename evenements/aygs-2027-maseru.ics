@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:aygs-2027-maseru@ciapphilo.org
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270303
+DTEND;VALUE=DATE:20270306
+SUMMARY:21st Africa Young Graduates and Scholars (AYGS) Conference
+LOCATION:Maseru (lieu précis à annoncer), Lesotho
+URL:https://hsrc.ac.za/wp-content/uploads/2026/12/AYGS-2027-Call-for-Abstracts.pdf
+END:VEVENT
+END:VCALENDAR

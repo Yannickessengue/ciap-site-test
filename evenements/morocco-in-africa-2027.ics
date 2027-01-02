@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:morocco-in-africa-2027@ciapphilo.org
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270325
+DTEND;VALUE=DATE:20270327
+SUMMARY:Morocco in Africa: Politics, Economy, and Diplomacy
+LOCATION:UM6P, Ben Guerir, et University of Kansas, Lawrence, ou en ligne (Zoom), Maroc
+URL:https://kasc.ku.edu/morocco-africa-symposium-2027
+END:VEVENT
+END:VCALENDAR

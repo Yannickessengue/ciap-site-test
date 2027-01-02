@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CIAP//Agenda//FR
+BEGIN:VEVENT
+UID:ecole-epreuve-terrain-cjb-2027@ciapphilo.org
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270318
+DTEND;VALUE=DATE:20270320
+SUMMARY:L’école à l’épreuve du terrain : vécus, négociations et subjectivités au Maroc et en Afrique francophone
+LOCATION:Centre Jacques Berque, Rabat, et à distance, Maroc
+URL:https://www.cjb.ma/evenement/appel-a-communication-colloque-international-lecole-a-lepreuve-du-terrain-vecus-negociations-et-subjectivites-au-maroc-et-en-afrique-francophone/
+END:VEVENT
+END:VCALENDAR

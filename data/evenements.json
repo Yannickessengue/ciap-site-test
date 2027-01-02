@@ -364,16 +364,21 @@
    "lien_officiel": "https://kasc.ku.edu/morocco-africa-symposium-2027",
    "lien_inscription": null,
    "statut_evenement": "confirme",
-   "statut_publication": "a_valider",
-   "statut_validation": "en_attente",
-   "date_validation": null,
-   "valide_par": null,
+   "statut_publication": "publie",
+   "statut_validation": "valide",
+   "date_validation": "2027-01-02",
+   "valide_par": "CIAP (validation de Yannick, 2 janvier 2027)",
    "date_verification": "2027-01-02",
    "historique": [
     {
      "date": "2027-01-02",
      "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
      "par": "secrétariat (veille)"
+    },
+    {
+     "date": "2027-01-02",
+     "action": "validation et publication",
+     "par": "CIAP"
     }
    ]
   },
@@ -411,16 +416,21 @@
    "lien_officiel": "https://hsrc.ac.za/wp-content/uploads/2026/12/AYGS-2027-Call-for-Abstracts.pdf",
    "lien_inscription": null,
    "statut_evenement": "confirme",
-   "statut_publication": "a_valider",
-   "statut_validation": "en_attente",
-   "date_validation": null,
-   "valide_par": null,
+   "statut_publication": "publie",
+   "statut_validation": "valide",
+   "date_validation": "2027-01-02",
+   "valide_par": "CIAP (validation de Yannick, 2 janvier 2027)",
    "date_verification": "2027-01-02",
    "historique": [
     {
      "date": "2027-01-02",
      "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
      "par": "secrétariat (veille)"
+    },
+    {
+     "date": "2027-01-02",
+     "action": "validation et publication",
+     "par": "CIAP"
     }
    ]
   },
@@ -460,16 +470,21 @@
    "lien_officiel": "https://www.cjb.ma/evenement/appel-a-communication-colloque-international-lecole-a-lepreuve-du-terrain-vecus-negociations-et-subjectivites-au-maroc-et-en-afrique-francophone/",
    "lien_inscription": null,
    "statut_evenement": "confirme",
-   "statut_publication": "a_valider",
-   "statut_validation": "en_attente",
-   "date_validation": null,
-   "valide_par": null,
+   "statut_publication": "publie",
+   "statut_validation": "valide",
+   "date_validation": "2027-01-02",
+   "valide_par": "CIAP (validation de Yannick, 2 janvier 2027)",
    "date_verification": "2027-01-02",
    "historique": [
     {
      "date": "2027-01-02",
      "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
      "par": "secrétariat (veille)"
+    },
+    {
+     "date": "2027-01-02",
+     "action": "validation et publication",
+     "par": "CIAP"
     }
    ]
   },
@@ -508,16 +523,21 @@
    "lien_officiel": "https://i2s-research.ku.edu/2027-philosophy-technology-and-society-workshop",
    "lien_inscription": null,
    "statut_evenement": "confirme",
-   "statut_publication": "a_valider",
-   "statut_validation": "en_attente",
-   "date_validation": null,
-   "valide_par": null,
+   "statut_publication": "publie",
+   "statut_validation": "valide",
+   "date_validation": "2027-01-02",
+   "valide_par": "CIAP (validation de Yannick, 2 janvier 2027)",
    "date_verification": "2027-01-02",
    "historique": [
     {
      "date": "2027-01-02",
      "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
      "par": "secrétariat (veille)"
+    },
+    {
+     "date": "2027-01-02",
+     "action": "validation et publication",
+     "par": "CIAP"
     }
    ]
   },
@@ -555,16 +575,21 @@
    "lien_officiel": "https://global.ku.edu/conference-global-expressions-african-religiosity",
    "lien_inscription": null,
    "statut_evenement": "confirme",
-   "statut_publication": "a_valider",
-   "statut_validation": "en_attente",
-   "date_validation": null,
-   "valide_par": null,
+   "statut_publication": "publie",
+   "statut_validation": "valide",
+   "date_validation": "2027-01-02",
+   "valide_par": "CIAP (validation de Yannick, 2 janvier 2027)",
    "date_verification": "2027-01-02",
    "historique": [
     {
      "date": "2027-01-02",
      "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
      "par": "secrétariat (veille)"
+    },
+    {
+     "date": "2027-01-02",
+     "action": "validation et publication",
+     "par": "CIAP"
     }
    ]
   },
@@ -602,16 +627,21 @@
    "lien_officiel": "https://www.aswadiaspora.org/2027-14th-biennial-conference",
    "lien_inscription": null,
    "statut_evenement": "confirme",
-   "statut_publication": "a_valider",
-   "statut_validation": "en_attente",
-   "date_validation": null,
-   "valide_par": null,
+   "statut_publication": "publie",
+   "statut_validation": "valide",
+   "date_validation": "2027-01-02",
+   "valide_par": "CIAP (validation de Yannick, 2 janvier 2027)",
    "date_verification": "2027-01-02",
    "historique": [
     {
      "date": "2027-01-02",
      "action": "ajout depuis la veille du 2 janvier 2027, vérifié sur le site de l’organisateur",
      "par": "secrétariat (veille)"
+    },
+    {
+     "date": "2027-01-02",
+     "action": "validation et publication",
+     "par": "CIAP"
     }
    ]
   }
